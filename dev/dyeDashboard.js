@@ -18,8 +18,9 @@ let currentShotNote = '';
 function formatShotDate(timestamp) {
     const date = new Date(timestamp);
     const now = new Date();
-    const diffMs = now - date;
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    // Calendar days in local time, not 24-hour periods (#51). Math.round absorbs 23/25-hour DST days.
+    const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const diffDays = Math.round((startOfDay(now) - startOfDay(date)) / (1000 * 60 * 60 * 24));
 
     let label;
     if (diffDays === 0) label = 'Today';
@@ -70,7 +71,8 @@ async function renderLastShot() {
 
     // Header
     const { label, full } = formatShotDate(shot.timestamp);
-    if (labelEl) labelEl.textContent = `Last Shot: ${label}`;
+    // Only the newest shot is the "Last" one; an older one paged back to is just "Shot" (#51).
+    if (labelEl) labelEl.textContent = `${currentShotIndex === 0 ? 'Last Shot' : 'Shot'}: ${label}`;
     if (dateEl) dateEl.textContent = full;
 
     // Lazy-load measurements if not included in list response
@@ -409,8 +411,10 @@ function renderNextShot() {
             let info = coffeeRoaster ? `Roasted by ${coffeeRoaster}` : '';
             if (roastDate) {
                 const rd = new Date(roastDate);
-                const diffDays = Math.floor((new Date() - rd) / (1000 * 60 * 60 * 24));
-                const dateStr = rd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                const now = new Date();
+                // roastDate is saved as UTC midnight (toISOString of a date input), so read its day in UTC (dye2#44, #51).
+                const diffDays = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate())) / 86400000);
+                const dateStr = rd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
                 info += info ? ` on ${dateStr} (${diffDays} days off-roast)` : `${dateStr} (${diffDays} days off-roast)`;
             }
             roastInfoEl.textContent = info;

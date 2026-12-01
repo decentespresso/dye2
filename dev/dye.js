@@ -29,8 +29,9 @@ function formatRoastDate(batch) {
     if (!batch || !batch.roastDate) return '';
     const roastDate = new Date(batch.roastDate);
     const now = new Date();
-    const diffDays = Math.floor((now - roastDate) / (1000 * 60 * 60 * 24));
-    const dateStr = roastDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    // roastDate is saved as UTC midnight (toISOString of a date input), so read its day in UTC (dye2#44, #51).
+    const diffDays = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(roastDate.getUTCFullYear(), roastDate.getUTCMonth(), roastDate.getUTCDate())) / 86400000);
+    const dateStr = roastDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
     return `${dateStr} (${diffDays} days off-roast)`;
 }
 

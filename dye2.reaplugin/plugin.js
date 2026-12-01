@@ -7244,7 +7244,8 @@ async function renderLastShot() {
   // don't move, and so a filter that narrows to exactly one match (a real, working filter)
   // doesn't look indistinguishable from an unfiltered single-shot history.
   const pos = shotsTotal > 0 ? ' (' + (currentShotIndex + 1) + '/' + shotsTotal + ')' : '';
-  if (labelEl) labelEl.textContent = 'Last Shot: ' + label + pos;
+  // Only the newest shot is the "Last" one; an older one paged back to is just "Shot" (#51).
+  if (labelEl) labelEl.textContent = (currentShotIndex === 0 ? 'Last Shot: ' : 'Shot: ') + label + pos;
   if (dateEl) dateEl.textContent = full;
 
   const wf = shot.workflow || {};
