@@ -320,7 +320,8 @@ function plotHistoricalShot(measurements, workflow) {
       var scaleTs = new Date(s.timestamp || dp.timestamp);
       if (shotEndTime && scaleTs > shotEndTime) continue;
       var st = (scaleTs - shotStartTime) / 1000;
-      if (st >= 0) {
+      // A repeated scale reading carries the same timestamp: skip it rather than plot 0 (#52).
+      if (st >= 0 && st > lastScaleTime) {
         var wChange = 0;
         if (lastScaleTime > 0 && st > lastScaleTime) {
           var dt  = st - lastScaleTime;
