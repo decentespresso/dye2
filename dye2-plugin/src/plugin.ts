@@ -10,6 +10,7 @@ import { renderRoastersPage } from "./pages/roasters";
 import { renderAddBeanPage } from "./pages/add-bean";
 import { renderDashboardPage } from "./pages/dashboard";
 import { renderEchartsAsset } from "./utils/echarts-asset";
+import { decrementBatchForShot } from "./utils/batch-weight";
 import { renderEditShotPage } from "./pages/edit-shot";
 import { renderAutoFavsPage } from "./pages/auto-favs";
 import { renderAutoFavEditPage } from "./pages/auto-fav-edit";
@@ -62,6 +63,8 @@ export default function createPlugin(host: PluginHost): PluginInstance {
   // Push on the `changed` websocket endpoint (manifest api). The skin re-reads its
   // surfaces on any push but only the DYE strip's KV data when the push is NOT
   // {"what":"skin"} (plugin-surfaces-ui.js onPush), so KV changes push "workflow".
+  let batchWeightQueue: Promise<void> = Promise.resolve();
+
   function announce(payload: Record<string, unknown>): void {
     try {
       host.emit("changed", payload);
@@ -506,6 +509,13 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     onEvent(event: PluginEvent) {
       if (event.name === "shotStored") {
         refreshRecents();
+        if (typeof fetch === "function") {
+          // ponytail: serialised so an import's burst of events means one shot fetch in flight, not thousands.
+          batchWeightQueue = batchWeightQueue
+            .then(() => decrementBatchForShot(fetch, API, event.payload && event.payload.id))
+            .then((wrote) => { if (wrote) announce({ what: "workflow" }); })
+            .catch((e: unknown) => log(`batch weight update failed: ${e instanceof Error ? e.message : String(e)}`));
+        }
       } else if (event.name === "shotUpdated") {
         // The workflow, the rpm annotation and the rating feed the recents; a note edit does not.
         // A missing or unreadable patch refreshes (fail safe). The event carries the edited shot.

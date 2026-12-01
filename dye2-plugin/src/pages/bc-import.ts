@@ -115,8 +115,8 @@ function bcBatchCreatePayload(batch) {
 }
 
 function bcBatchUpdatePayload(batch) {
-  // weightRemaining is left alone on update: the tablet decrements it per shot, and
-  // Beanconqueror's own idea of what is left is staler than that.
+  // weightRemaining is left alone on update: DYE2 decrements it per shot (plugin.ts
+  // shotStored -> utils/batch-weight.ts), and Beanconqueror's figure is staler.
   const p = Object.assign({}, batch);
   delete p.weightRemaining;
   return p;

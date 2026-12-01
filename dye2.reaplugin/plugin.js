@@ -8888,6 +8888,37 @@ window.addEventListener('pageshow', async function(e) {
 		};
 	}
 	//#endregion
+	//#region src/utils/batch-weight.ts
+	var handled = /* @__PURE__ */ new Set();
+	var round1 = (n) => Math.round(n * 10) / 10;
+	/** Resolves true when a batch was written. */
+	async function decrementBatchForShot(fetchFn, base, shotId, now = Date.now()) {
+		if (typeof shotId !== "string" || !shotId || handled.has(shotId)) return false;
+		handled.add(shotId);
+		const sr = await fetchFn(`${base}/shots/${encodeURIComponent(shotId)}`);
+		if (!sr.ok) return false;
+		const shot = await sr.json();
+		const ctx = shot && shot.workflow && shot.workflow.context || {};
+		const batchId = ctx.beanBatchId;
+		if (!batchId) return false;
+		const dose = (shot.annotations && shot.annotations.actualDoseWeight) ?? ctx.targetDoseWeight;
+		if (typeof dose !== "number" || !(dose > 0)) return false;
+		if (!(now - Date.parse(shot.timestamp) < 900 * 1e3)) return false;
+		const br = await fetchFn(`${base}/bean-batches/${encodeURIComponent(batchId)}`);
+		if (br.status === 404) return false;
+		if (!br.ok) throw new Error(`HTTP ${br.status} reading batch`);
+		const batch = await br.json();
+		const cur = batch && (batch.weightRemaining ?? batch.weight);
+		if (typeof cur !== "number") return false;
+		const pr = await fetchFn(`${base}/bean-batches/${encodeURIComponent(batchId)}`, {
+			method: "PUT",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ weightRemaining: Math.max(0, round1(cur - dose)) })
+		});
+		if (!pr.ok) throw new Error(`HTTP ${pr.status} writing batch`);
+		return true;
+	}
+	//#endregion
 	//#region src/pages/edit-shot.ts
 	var styles$4 = `
   ${stepperCss()}
@@ -14554,8 +14585,8 @@ function bcBatchCreatePayload(batch) {
 }
 
 function bcBatchUpdatePayload(batch) {
-  // weightRemaining is left alone on update: the tablet decrements it per shot, and
-  // Beanconqueror's own idea of what is left is staler than that.
+  // weightRemaining is left alone on update: DYE2 decrements it per shot (plugin.ts
+  // shotStored -> utils/batch-weight.ts), and Beanconqueror's figure is staler.
   const p = Object.assign({}, batch);
   delete p.weightRemaining;
   return p;
@@ -15241,6 +15272,7 @@ bcInit();
 				log(`recent-favs refresh failed: ${e instanceof Error ? e.message : String(e)}`);
 			});
 		}
+		let batchWeightQueue = Promise.resolve();
 		function announce(payload) {
 			try {
 				host.emit("changed", payload);
@@ -15708,8 +15740,12 @@ bcInit();
 				log("DYE2 plugin unloaded");
 			},
 			onEvent(event) {
-				if (event.name === "shotStored") refreshRecents();
-				else if (event.name === "shotUpdated") {
+				if (event.name === "shotStored") {
+					refreshRecents();
+					if (typeof fetch === "function") batchWeightQueue = batchWeightQueue.then(() => decrementBatchForShot(fetch, API, event.payload && event.payload.id)).then((wrote) => {
+						if (wrote) announce({ what: "workflow" });
+					}).catch((e) => log(`batch weight update failed: ${e instanceof Error ? e.message : String(e)}`));
+				} else if (event.name === "shotUpdated") {
 					if (shotPatchAffectsRecents(event.payload && event.payload.patch)) {
 						noteShotUpdated(event.payload && event.payload.shot);
 						refreshRecents();
