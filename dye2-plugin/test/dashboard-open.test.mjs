@@ -136,6 +136,14 @@ assert.equal(shotPatchAffectsRecents('{"annotations":{"espressoNotes":"x"}}'), f
   const navFn = stripComments(dash.slice(dash.indexOf("function setupShotNavigation(")));
   assert.ok(navFn.slice(0, navFn.indexOf("\n}\n")).includes("ensureShotsPage()"),
     "stepping to a newer shot waits for the real window");
+  // The Same Beans toggle is a pure flag flip: the no-bean guard must only gate turning ON,
+  // or a Same Beans view could never flip back to All Shots (the compound
+  // "!sameBeanFilter && !!ctx.coffeeName" swallowed the toggle-off).
+  const navBody = navFn.slice(0, navFn.indexOf("\n}\n"));
+  assert.ok(navBody.includes("if (!sameBeanFilter && !ctx.coffeeName) return;"),
+    "the no-bean guard only gates turning on");
+  assert.ok(navBody.includes("sameBeanFilter = !sameBeanFilter;"),
+    "the same-beans toggle is a pure flag flip");
 }
 
 // 7. The late measurements write must locate its row by id, not by a captured index: the array

@@ -1236,8 +1236,10 @@ function setupShotNavigation() {
     clearShotFilters(false);
     const shot = shots[currentShotIndex];
     const ctx = (shot && shot.workflow && shot.workflow.context) || {};
-    // Can't filter "same beans" if the current shot has no bean — stay in All Shots.
-    sameBeanFilter = !sameBeanFilter && !!ctx.coffeeName;
+    // Can't filter "same beans" if the current shot has no bean — stay in All Shots. Only
+    // gates turning ON: toggling OFF from an existing Same Beans view must still work.
+    if (!sameBeanFilter && !ctx.coffeeName) return;
+    sameBeanFilter = !sameBeanFilter;
     // Label shows the CURRENT state being viewed, not the action.
     if (sameBeanFilter) {
       // Roaster too: the same coffee name from two roasters is two different coffees.
