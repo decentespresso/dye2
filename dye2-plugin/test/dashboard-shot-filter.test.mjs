@@ -64,3 +64,27 @@ env.set({
 assert.deepEqual(env.build(''), { grinderId: 'g1', minEnjoyment: 8 }, 'rating composes with the other fields too');
 
 console.log('ok   search popup: dsfBuildFilter composes free text and picked fields');
+
+// The typed-filter narrowing inside setupFilterCombo's paintDrop. Extracted and run for real
+// (not grepped) so a change to the match rule has to stay case-insensitive and substring:
+// "square" and "RED" both have to find "Square Mile Red Brick".
+{
+  const sig = 'function paintDrop(query) {';
+  const body = dash.slice(dash.indexOf(sig) + sig.length);
+  const lines = body.slice(0, body.indexOf('drop.innerHTML'));
+  const narrow = new Function('cache', 'query', lines + 'return matches;');
+  const cache = [
+    { label: 'Square Mile Red Brick' },
+    { label: 'Hasbean Jailbreak' },
+    { label: 'Square Mile Sweetshop' },
+  ];
+  assert.equal(narrow(cache, '').length, 3, 'empty query shows the whole list');
+  assert.equal(narrow(cache, '   ').length, 3, 'whitespace only is not a query');
+  assert.deepEqual(narrow(cache, 'square').map(o => o.label),
+    ['Square Mile Red Brick', 'Square Mile Sweetshop'], 'typing narrows, case-insensitively');
+  assert.deepEqual(narrow(cache, 'RED').map(o => o.label), ['Square Mile Red Brick'],
+    'matches mid-label, not just the start');
+  assert.deepEqual(narrow(cache, 'oatmilk'), [], 'no match is an empty list, not everything');
+}
+
+console.log('ok   search popup: typing narrows a combo dropdown');

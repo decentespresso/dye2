@@ -6379,7 +6379,7 @@ function shotWeights(shot) {
 		return `<div>
     <div class="text-[var(--low-contrast-white)] text-[18px] mb-[6px]">${label}</div>
     <div class="dye-name-combo">
-      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" readonly autocomplete="off" placeholder="Any ${label.toLowerCase()}">
+      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" autocomplete="off" placeholder="Any ${label.toLowerCase()}">
       <!-- Clears just this field -- shown only once it holds a pick, see setupFilterCombo. -->
       <button id="dye-filter-${field}-x" class="hidden" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:22px;line-height:1;cursor:pointer">×</button>
       <div id="dye-filter-${field}-drop" class="dye-name-drop"></div>
@@ -7428,12 +7428,13 @@ function setupShotNavigation() {
 
   if (sameBeansBtn) sameBeansBtn.addEventListener('click', async () => {
     closeShotSearchPopup();
-    clearShotFilters(false);
     const shot = shots[currentShotIndex];
     const ctx = (shot && shot.workflow && shot.workflow.context) || {};
     // Can't filter "same beans" if the current shot has no bean — stay in All Shots. Only
     // gates turning ON: toggling OFF from an existing Same Beans view must still work.
+    // Before clearShotFilters, which leaves the list unreloaded on the promise that we reload it.
     if (!sameBeanFilter && !ctx.coffeeName) return;
+    clearShotFilters(false);
     sameBeanFilter = !sameBeanFilter;
     // Label shows the CURRENT state being viewed, not the action.
     if (sameBeanFilter) {
@@ -7450,29 +7451,35 @@ function setupShotNavigation() {
   });
 }
 
-// Pick-only combobox for the shot filter drawer: readonly input (tap to browse the full
-// list, same reasoning as the Barista/Drinker fields' readonly -- no keyboard needed to pick
-// something that already exists), mousedown-select so the pick lands before blur closes the
-// drop (see AI_UI_NOTES.md's combo pattern). Returns a handle to reset the field from outside.
+// Type-to-filter combobox for the shot filter drawer: tap to browse the full list, or type
+// to narrow it. Mousedown-select so the pick lands before blur closes the drop (see
+// AI_UI_NOTES.md's combo pattern). Returns a handle to reset the field from outside.
 function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
   const input = document.getElementById(inputId);
   const drop = document.getElementById(dropId);
   const xBtn = document.getElementById(inputId.replace(/-input$/, '-x'));
   if (!input || !drop) return { clear() {} };
   let cache = null;
+  // The label of the pick that landed. The box doubles as the query field, so typing and
+  // then tapping away has to put the pick's own text back -- the filter state never changed.
+  let picked = '';
 
   function setValue(value) {
+    picked = value;
     input.value = value;
     if (xBtn) xBtn.classList.toggle('hidden', !value);
   }
 
-  async function openDrop() {
-    if (!cache) { try { cache = await loadOptions(); } catch (e) { console.warn('filter options failed for', inputId, e); cache = []; } }
+  // Substring, case-insensitive, on the same label the row shows -- the bean labels are
+  // "<roaster> <name>", so typing either half narrows to it.
+  function paintDrop(query) {
+    const q = (query || '').trim().toLowerCase();
+    const matches = q ? cache.filter(o => o.label.toLowerCase().includes(q)) : cache;
     drop.innerHTML = '';
-    if (!cache.length) {
+    if (!matches.length) {
       drop.insertAdjacentHTML('beforeend', '<div class="dye-name-empty">No matches</div>');
     } else {
-      cache.slice(0, 50).forEach(opt => {
+      matches.slice(0, 50).forEach(opt => {
         const row = document.createElement('div');
         row.className = 'dye-name-opt';
         row.textContent = opt.label;
@@ -7488,14 +7495,26 @@ function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
     drop.classList.add('open');
   }
 
+  async function openDrop(query) {
+    if (!cache) { try { cache = await loadOptions(); } catch (e) { console.warn('filter options failed for', inputId, e); cache = []; } }
+    paintDrop(query);
+  }
+
   // click as well as focus: once a pick lands, mousedown's preventDefault (needed so the
   // pick registers before blur tears the drop down) keeps the input focused, so a second tap
   // on an already-focused field fires no new focus event and would otherwise never reopen
   // the drop -- the same reason dashboard.ts's own Barista/Drinker field and auto-fav-edit's
   // combo both wire their open trigger to click rather than relying on focus alone.
-  input.addEventListener('focus', openDrop);
-  input.addEventListener('click', openDrop);
-  input.addEventListener('blur', () => setTimeout(() => drop.classList.remove('open'), 150));
+  // select() on open so the first keystroke replaces a landed pick instead of appending to
+  // it (which would filter on "<pick><char>" and match nothing).
+  input.addEventListener('focus', () => { input.select(); openDrop(''); });
+  input.addEventListener('click', () => { input.select(); openDrop(''); });
+  // Each keystroke re-filters the already-loaded list -- no refetch, cache is in hand.
+  input.addEventListener('input', () => openDrop(input.value));
+  input.addEventListener('blur', () => setTimeout(() => {
+    drop.classList.remove('open');
+    if (input.value !== picked) input.value = picked;   // typed-but-never-picked: undo it
+  }, 150));
   // Clears just this field, independent of the popup's own "Clear filters" (everything).
   if (xBtn) xBtn.addEventListener('click', () => {
     setValue('');
