@@ -286,6 +286,18 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     }
   }
 
+  // Only the context a recipe apply may write (Streamline's `dye.applyRecipe` writer). The live
+  // context also carries other plugins' extras (beanJournal, streamlineBean), lockRatio, the note
+  // and finalBeverageType; a saved body holding any of them made the skin refuse the whole apply.
+  const SAVED_CONTEXT = ["targetDoseWeight", "targetYield", "grinderSetting", "coffeeName", "coffeeRoaster",
+    "beanBatchId", "baristaName", "drinkerName", "grinderId", "grinderModel"];
+  const SAVED_EXTRAS = ["rpm", "feedRate", "basketId", "basketName", "dye"];
+  function savedContext(ctx: any, extras: any): any {
+    const pick = (from: any, keys: string[]) =>
+      Object.fromEntries(keys.filter((k) => from && from[k] !== undefined).map((k) => [k, from[k]]));
+    return { ...pick(ctx, SAVED_CONTEXT), extras: pick(extras, SAVED_EXTRAS) };
+  }
+
   // "Save to recipes": a new recipe from the live workflow, selected at once.
   // ponytail: writes the row directly; its `workflow` is the live one trimmed, exactly what an
   // apply would re-PUT, so dev-api.ts buildRecipeWorkflow is not ported here.
@@ -330,7 +342,7 @@ export default function createPlugin(host: PluginHost): PluginInstance {
         profileTitle: wf.profile && wf.profile.title, profileSnapshot: wf.profile,
         dashboardVariables,
         workflow: {
-          context: { ...ctx, extras },
+          context: savedContext(ctx, extras),
           profile: wf.profile,
           steamSettings: wf.steamSettings, hotWaterData: wf.hotWaterData, rinseData: wf.rinseData,
         },

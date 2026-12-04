@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../dye2.reaplugin/plugin.js', import.meta.url), 'utf8');
-const wf = { context: { coffeeName: 'Ethiopia', extras: {} }, profile: { title: 'Adaptive', steps: [] } };
+const wf = { context: { coffeeName: 'Ethiopia', finalBeverageType: 'milk',
+  extras: { rpm: 500, note: 'n', lockRatio: true, beanJournal: { gear: {} }, streamlineBean: {} } },
+  profile: { title: 'Adaptive', steps: [] } };
 
 async function save(recipes, body) {
   const kv = { recipes };
@@ -33,6 +35,11 @@ const held = [1, 2, 3, 4, 5].map((n) => ({ id: 'r' + n, name: 'R' + n, stripSlot
   assert.equal(rows.length, 6);
   assert.equal(rows[5].stripSlot, null, 'new recipe is library-only');
   assert.deepEqual(rows.slice(0, 5).map((r) => r.stripSlot), [1, 2, 3, 4, 5], 'no other row changed slot');
+  // Only what a recipe apply may write is saved: Streamline refuses an apply carrying anything else.
+  const ctx = rows[5].workflow.context;
+  assert.equal(ctx.coffeeName, 'Ethiopia');
+  assert.equal(ctx.finalBeverageType, undefined);
+  assert.deepEqual(Object.keys(ctx.extras).sort(), ['dye', 'rpm']);
 }
 {
   const { rows } = await save([{ id: 'a', stripSlot: null }], { name: 'X' });

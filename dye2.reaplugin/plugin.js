@@ -15901,6 +15901,32 @@ bcInit();
 				});
 			}
 		}
+		const SAVED_CONTEXT = [
+			"targetDoseWeight",
+			"targetYield",
+			"grinderSetting",
+			"coffeeName",
+			"coffeeRoaster",
+			"beanBatchId",
+			"baristaName",
+			"drinkerName",
+			"grinderId",
+			"grinderModel"
+		];
+		const SAVED_EXTRAS = [
+			"rpm",
+			"feedRate",
+			"basketId",
+			"basketName",
+			"dye"
+		];
+		function savedContext(ctx, extras) {
+			const pick = (from, keys) => Object.fromEntries(keys.filter((k) => from && from[k] !== void 0).map((k) => [k, from[k]]));
+			return {
+				...pick(ctx, SAVED_CONTEXT),
+				extras: pick(extras, SAVED_EXTRAS)
+			};
+		}
 		async function handleSaveRecipe(request) {
 			if (typeof fetch !== "function") return json(request, 503, { error: "no api permission" });
 			let wf = await liveWorkflow();
@@ -15958,10 +15984,7 @@ bcInit();
 					profileSnapshot: wf.profile,
 					dashboardVariables,
 					workflow: {
-						context: {
-							...ctx,
-							extras
-						},
+						context: savedContext(ctx, extras),
 						profile: wf.profile,
 						steamSettings: wf.steamSettings,
 						hotWaterData: wf.hotWaterData,
