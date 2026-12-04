@@ -11,7 +11,7 @@ assert.deepEqual(skinSurfaces("tile-line", ctx), [
   { id: "grinder", kind: "tile-line", tile: "grind", text: "EG-1" },
 ]);
 assert.deepEqual(skinSurfaces("tile-hint", { grinderModel: "EG-1" }).map((s) => s.id), ["grinder"]);
-assert.deepEqual(skinSurfaces("header", ctx), [{ id: "names", kind: "header-button", label: "Ethiopia Guji · EG-1" }]);
+assert.deepEqual(skinSurfaces("header", ctx), [{ id: "names", kind: "header-button", label: "Ethiopia Guji", text: "EG-1" }]);
 assert.deepEqual(skinSurfaces("header", { grinderModel: "EG-1" }), [{ id: "names", kind: "header-button", label: "EG-1" }]);
 // Info row: the stock row's layout; default is everything in stock order.
 const row = skinSurfaces("strip", ctx)[0];

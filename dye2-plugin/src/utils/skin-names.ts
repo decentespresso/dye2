@@ -7,7 +7,7 @@ export const SKIN_LOCATIONS = [
   { id: "off", label: "Off", sub: "Nothing is added to the main page." },
   { id: "tile-line", label: "Under tile labels", sub: "Coffee under the Dose label, grinder under the Grind label." },
   { id: "tile-hint", label: "Under tile values", sub: "Small pills under the Dose and Grind values." },
-  { id: "header", label: "Header button", sub: "One button in the header: coffee · grinder." },
+  { id: "header", label: "Header button", sub: "One button in the header: coffee, with the grinder under it." },
   { id: "strip", label: "Info row", sub: "Your own info row: pick and order what it shows." },
 ] as const;
 
@@ -48,8 +48,9 @@ export function skinSurfaces(location: unknown, ctx: any, strip?: unknown): any[
     }
     case "header":
       if (!coffee && !grinder) return [];
-      // The skin draws only `label` (`text` is a tooltip), so both names go on the one line.
-      return [{ id: "names", kind: "header-button", label: [coffee, grinder].filter(Boolean).join(" · ") }];
+      // Coffee on top, grinder under it (the skin draws `text` as a smaller second line), so the
+      // button grows taller in its own height instead of wider.
+      return [{ id: "names", kind: "header-button", label: coffee || grinder, ...(coffee && grinder && { text: grinder }) }];
     case "strip": {
       const names: Record<string, string> = { coffee, grinder };
       // A name with nothing loaded is left out, like the tile surfaces. `row` lays the cells out

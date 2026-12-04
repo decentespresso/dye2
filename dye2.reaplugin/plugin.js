@@ -8966,7 +8966,7 @@ window.addEventListener('pageshow', async function(e) {
 		{
 			id: "header",
 			label: "Header button",
-			sub: "One button in the header: coffee · grinder."
+			sub: "One button in the header: coffee, with the grinder under it."
 		},
 		{
 			id: "strip",
@@ -9037,7 +9037,8 @@ window.addEventListener('pageshow', async function(e) {
 				return [{
 					id: "names",
 					kind: "header-button",
-					label: [coffee, grinder].filter(Boolean).join(" · ")
+					label: coffee || grinder,
+					...coffee && grinder && { text: grinder }
 				}];
 			case "strip": {
 				const names = {
@@ -9128,12 +9129,15 @@ window.addEventListener('pageshow', async function(e) {
   .pv-hint { font-size: 12px; line-height: 15px; margin-top: 2px; padding: 0 7px; border-radius: 9999px; border: 1px solid var(--mimoja-blue); max-width: 120px; }
   .pv-sys { flex-shrink: 0; }
   /* The skin's plugin header button: the system pill, 135-260px, one ellipsised line. */
-  .pv-hbtn { min-width: 135px; max-width: 260px; padding: 0 22px; line-height: 33px; text-align: center;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
+  .pv-hbtn { min-width: 135px; max-width: 260px; padding: 0 22px; text-align: center; flex-shrink: 0;
+    flex-direction: column; justify-content: center; line-height: 1.15; }
+  .pv-hbtn > * { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-hbtn b { font-weight: 600; font-size: 12px; }
+  .pv-hbtn small { font-weight: 500; font-size: 9.5px; }
   .pv-info b { color: var(--mimoja-blue); font-weight: 600; }
   .pv[data-loc="tile-line"] .pv-line,
   .pv[data-loc="tile-hint"] .pv-hint { display: block; }
-  .pv[data-loc="header"] .pv-hbtn { display: block; }
+  .pv[data-loc="header"] .pv-hbtn { display: flex; }
   .pv-info.pv-strip { display: none; }
   .pv[data-loc="strip"] .pv-info.pv-strip { display: flex; }
   .pv[data-loc="strip"] .pv-info.pv-normal { display: none; }
@@ -9207,7 +9211,7 @@ window.addEventListener('pageshow', async function(e) {
 		5
 	].map(() => `<div class="pv-fav"></div>`).join("")}
         </div>
-        <span class="pv-name pv-sys pv-hbtn" data-name="header" data-max="24"></span>
+        <span class="pv-name pv-sys pv-hbtn"><b data-name="coffee" data-max="24"></b><small data-name="grinder" data-max="40"></small></span>
         <span class="pv-sys">DYE</span><span class="pv-sys">Settings</span><span class="pv-sys">Sleep</span>
       </div>
       <div class="pv-body">
@@ -9305,9 +9309,8 @@ function markSelected() {
 }
 
 function paintNames() {
-  const all = { ...names, header: [names.coffee, names.grinder].filter(Boolean).join(' · ') };
   document.querySelectorAll('#dye-pv [data-name]').forEach(el => {
-    el.textContent = all[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
+    el.textContent = names[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
   });
 }
 
