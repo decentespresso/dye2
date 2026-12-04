@@ -24,7 +24,7 @@ const styles = `
     border: 2px solid var(--profile-button-outline-color); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
   .pv { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; transform-origin: top left;
     background: var(--box-color); color: var(--text-primary); font-size: 15px; display: flex; flex-direction: column; }
-  .pv-header { height: 110px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  .pv-header { height: 110px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 24px 0 12px;
     background: var(--bgmain-color); border-bottom: 1px solid var(--profile-button-outline-color); }
   .pv-pfr { display: flex; flex-direction: column; gap: 4px; margin-right: 4px; }
   .pv-pfr span { width: 28px; height: 28px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
@@ -326,7 +326,9 @@ async function initializeDisplaySettings() {
   markSelected();
   renderStripItems();
   fitPreview();
-  window.addEventListener('resize', fitPreview);
+  // The panel also narrows without a window resize (a scrollbar appearing), so watch the frame.
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitPreview).observe(document.getElementById('dye-pv-frame'));
+  else window.addEventListener('resize', fitPreview);
   loadPreviewNames();
 
   document.querySelectorAll('.dye-opt').forEach(btn =>
