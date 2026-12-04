@@ -20,7 +20,6 @@ const styles = `
   /* Preview: Streamline's main page (index.html), drawn at its own 1280x800 layout and scaled
      to the panel by fitPreview(). Pixel values are the skin's, read off the real page. */
   .pv-wrap { font-family: 'Inter', sans-serif; }
-  .pv-caption { font-size: 18px; color: var(--text-primary); opacity: 0.7; margin-top: 10px; }
   .pv-frame { position: relative; width: 100%; overflow: hidden; border-radius: 14px;
     border: 2px solid var(--profile-button-outline-color); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
   .pv { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; transform-origin: top left;
@@ -180,7 +179,6 @@ const preview = `
       </div>
     </div>
     </div>
-    <div id="dye-pv-caption" class="pv-caption"></div>
   </div>`;
 
 const content = `
@@ -316,9 +314,6 @@ async function loadPreviewNames() {
   const live = { coffee: (ctx.coffeeName || '').trim(), grinder: (ctx.grinderModel || '').trim() };
   names = { coffee: live.coffee || 'Kieni AA', grinder: live.grinder || 'Niche Zero' };
   paintNames();
-  document.getElementById('dye-pv-caption').textContent = live.coffee || live.grinder
-    ? 'Preview with what is loaded now. A missing name is left off the main page.'
-    : 'Preview with sample names: no coffee or grinder is loaded right now.';
 }
 
 async function initializeDisplaySettings() {
