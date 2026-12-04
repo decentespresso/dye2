@@ -66,16 +66,14 @@ const styles = `
   .pv-name { display: none; color: var(--mimoja-blue); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pv-line { font-size: 13px; line-height: 17px; max-width: 100%; }
   .pv-hint { font-size: 12px; line-height: 15px; margin-top: 2px; padding: 0 7px; border-radius: 9999px; border: 1px solid var(--mimoja-blue); max-width: 120px; }
-  .pv-hbtn { flex-direction: column; justify-content: center; height: 46px; padding: 0 16px; border-radius: 9999px;
-    border: 1.5px solid var(--mimoja-blue); flex-shrink: 0; max-width: 220px; line-height: 17px; font-size: 14px; }
   .pv-sys { flex-shrink: 0; }
-  .pv-hbtn { width: max-content; }
-  .pv-hbtn > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pv-hbtn small { font-size: 12px; font-weight: 500; }
+  /* The skin's plugin header button: the system pill, 135-260px, one ellipsised line. */
+  .pv-hbtn { min-width: 135px; max-width: 260px; padding: 0 22px; line-height: 33px; text-align: center;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
   .pv-info b { color: var(--mimoja-blue); font-weight: 600; }
   .pv[data-loc="tile-line"] .pv-line,
   .pv[data-loc="tile-hint"] .pv-hint { display: block; }
-  .pv[data-loc="header"] .pv-hbtn { display: flex; }
+  .pv[data-loc="header"] .pv-hbtn { display: block; }
   .pv-info.pv-strip { display: none; }
   .pv[data-loc="strip"] .pv-info.pv-strip { display: flex; }
   .pv[data-loc="strip"] .pv-info.pv-normal { display: none; }
@@ -133,7 +131,7 @@ const preview = `
         <div id="dye-pv-favs" style="display:flex;gap:10px;flex:1;min-width:0">
           ${[1, 2, 3, 4, 5].map(() => `<div class="pv-fav"></div>`).join("")}
         </div>
-        <span class="pv-name pv-hbtn"><span data-name="coffee" data-max="24"></span><small data-name="grinder" data-max="40"></small></span>
+        <span class="pv-name pv-sys pv-hbtn" data-name="header" data-max="24"></span>
         <span class="pv-sys">DYE</span><span class="pv-sys">Settings</span><span class="pv-sys">Sleep</span>
       </div>
       <div class="pv-body">
@@ -225,8 +223,9 @@ function markSelected() {
 }
 
 function paintNames() {
+  const all = { ...names, header: [names.coffee, names.grinder].filter(Boolean).join(' · ') };
   document.querySelectorAll('#dye-pv [data-name]').forEach(el => {
-    el.textContent = names[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
+    el.textContent = all[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
   });
 }
 
