@@ -170,7 +170,12 @@ DYE2 exposes a push channel: the `changed` websocket endpoint,
 recipe/favourite is applied (not `"skin"`: the skin only re-reads its DYE strip's KV
 data for pushes other than `{"what":"skin"}`). A push means "something
 changed, re-read"; it carries no data. Streamline discovers it through the `skin`
-endpoint (`{"version":1,"surfaces":[],"live":{"endpoint":"changed"}}`).
+endpoint (`{"version":1,"surfaces":[...],"live":{"endpoint":"changed"}}`).
+
+`skinDisplay` (`{ "location": "off"|"tile-line"|"tile-hint"|"header"|"strip" }`, absent = off),
+written by the `display-settings` page, picks where `skin` puts the live workflow's
+`context.coffeeName` / `context.grinderModel` (`src/utils/skin-names.ts`). Whenever either name
+changes in a `workflowUpdated` event the plugin pushes `{ "what": "skin" }`.
 
 Writes made by DYE2's *browser pages* (editing a recipe, say) are not pushed — they
 don't pass through the plugin runtime — so a consumer should still re-`GET` the key on

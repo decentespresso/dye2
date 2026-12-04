@@ -11,6 +11,8 @@ import { renderAddBeanPage } from "./pages/add-bean";
 import { renderDashboardPage } from "./pages/dashboard";
 import { renderEchartsAsset } from "./utils/echarts-asset";
 import { decrementBatchForShot } from "./utils/batch-weight";
+import { skinSurfaces } from "./utils/skin-names";
+import { renderDisplaySettingsPage } from "./pages/display-settings";
 import { renderEditShotPage } from "./pages/edit-shot";
 import { renderAutoFavsPage } from "./pages/auto-favs";
 import { renderAutoFavEditPage } from "./pages/auto-fav-edit";
@@ -172,8 +174,18 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     announce({ what: "workflow" });
   }
 
+  // Recipe A -> B (or any bean/grinder change) moves the names the skin shows: push so it
+  // re-reads `skin` now instead of on its minute poll.
+  let lastNames: string | null = null;
+
   let chain: Promise<void> = Promise.resolve();
   function trackWorkflow(wf: any, cold = false): void {
+    const ctx = (wf && wf.context) || {};
+    const names = JSON.stringify([ctx.coffeeName, ctx.grinderModel]);
+    if (names !== lastNames) {
+      lastNames = names;
+      announce({ what: "skin" });
+    }
     if (typeof fetch !== "function" || typeof host.storage !== "function") return;
     chain = chain
       .then(() => workflowChanged(wf, cold))
@@ -209,6 +221,24 @@ export default function createPlugin(host: PluginHost): PluginInstance {
       }
     }
     return body;
+  }
+
+  // The skin gives this 2 s; both reads are local. A failed read just shows no names.
+  async function handleSkin(request: HttpRequest): Promise<HttpResponse> {
+    const answer = { version: 1, surfaces: [] as any[], live: { endpoint: "changed" } };
+    if (typeof fetch !== "function") return json(request, 200, answer);
+    try {
+      const res = await fetch(`${API}/store/${NS}/skinDisplay`);
+      const display = res.ok ? await res.json() : null;
+      const location = display && display.location;
+      if (location && location !== "off") {
+        const wf = await liveWorkflow();
+        answer.surfaces = skinSurfaces(location, wf && wf.context);
+      }
+    } catch (e) {
+      log(`skin read failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    return json(request, 200, answer);
   }
 
   // GET answers the derived selection { kind, id, modified } | null. When both a recipe and a
@@ -632,8 +662,12 @@ export default function createPlugin(host: PluginHost): PluginInstance {
 
         // Streamline surface discovery: no surfaces (the F/R strip is the skin's own
         // code), just the live socket so the skin re-reads when `changed` pushes.
+        // Plus the coffee/grinder names wherever the user put them (display-settings page).
         case "skin":
-          return json(request, 200, { version: 1, surfaces: [], live: { endpoint: "changed" } });
+          return handleSkin(request);
+
+        case "display-settings":
+          return renderDisplaySettingsPage(request);
 
         // Not a page: the local ECharts bundle for the dashboard chart.
         case "echarts":

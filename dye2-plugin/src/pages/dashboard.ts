@@ -328,6 +328,7 @@ function buildContent(): string { return `
               <div class="dye-dash-dropdown-item" id="dye-settings-favourites">Favourites</div>
               <div class="dye-dash-dropdown-item" id="dye-settings-recipes">Recipes</div>
               <div class="dye-dash-dropdown-item" id="dye-settings-equipment">Equipment</div>
+              <div class="dye-dash-dropdown-item" id="dye-settings-display">Main Page Display</div>
             </div>
           </div>
           <div class="relative">
@@ -2496,6 +2497,7 @@ function wireDashboardControls() {
   document.getElementById('dye-settings-favourites')?.addEventListener('click', () => { window.location.href = '/api/v1/plugins/dye2.reaplugin/auto-favs'; });
   document.getElementById('dye-settings-recipes')?.addEventListener('click', openRecipes);
   document.getElementById('dye-settings-equipment')?.addEventListener('click', () => { window.location.href = '/api/v1/plugins/dye2.reaplugin/equipment'; });
+  document.getElementById('dye-settings-display')?.addEventListener('click', () => { window.location.href = '/api/v1/plugins/dye2.reaplugin/display-settings'; });
   setupVisualizerDropdown();
   setupVisualizerModal();
   checkVisualizerLoggedIn().catch(e => console.warn(e));

@@ -111,6 +111,11 @@
       "data": {}
     },
     {
+      "id": "display-settings",
+      "type": "http",
+      "data": {}
+    },
+    {
       "id": "skin",
       "type": "http",
       "data": {}

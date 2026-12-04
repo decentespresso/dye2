@@ -230,6 +230,8 @@ change meant the machine's state became the recipe (dye2#30, #31, #33).
   no-storage path runs all three passes directly.
 - `host.emit('changed', ...)` on the `changed` websocket endpoint tells Streamline to re-read. A
   payload of `{"what":"skin"}` refreshes only its surfaces, so KV changes push something else.
+- `skin` answers coffee/grinder name surfaces from the live workflow at the location in KV
+  `skinDisplay` (`src/utils/skin-names.ts`, page `display-settings`); a name change pushes `{"what":"skin"}`.
 
 ## Shots
 
