@@ -37,7 +37,6 @@ const styles = `
   .pv-fav.on { background: var(--mimoja-blue); color: var(--on-accent); border-color: var(--mimoja-blue); font-weight: 600; }
   .pv-sys { height: 36px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid var(--mimoja-blue);
     color: var(--mimoja-blue); font-size: 15px; font-weight: 500; display: flex; align-items: center; }
-  .pv-sq { width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--mimoja-blue); }
   .pv-body { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
   .pv-left { background: var(--bgmain-color); border-right: 1px solid var(--profile-button-outline-color); overflow: hidden; }
   .pv-sec { padding: 14px 18px 12px 25px; border-bottom: 1px solid var(--profile-button-outline-color); display: flex; flex-direction: column; gap: 12px; }
@@ -70,7 +69,7 @@ const styles = `
   .pv-hint { font-size: 12px; line-height: 15px; margin-top: 2px; padding: 0 7px; border-radius: 9999px; border: 1px solid var(--mimoja-blue); max-width: 120px; }
   .pv-hbtn { flex-direction: column; justify-content: center; height: 46px; padding: 0 16px; border-radius: 9999px;
     border: 1.5px solid var(--mimoja-blue); flex-shrink: 0; max-width: 220px; line-height: 17px; font-size: 14px; }
-  .pv-sys, .pv-sq { flex-shrink: 0; }
+  .pv-sys { flex-shrink: 0; }
   .pv-hbtn { width: max-content; }
   .pv-hbtn > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pv-hbtn small { font-size: 12px; font-weight: 500; }
@@ -136,7 +135,7 @@ const preview = `
           ${[1, 2, 3, 4, 5].map(() => `<div class="pv-fav"></div>`).join("")}
         </div>
         <span class="pv-name pv-hbtn"><span data-name="coffee" data-max="24"></span><small data-name="grinder" data-max="40"></small></span>
-        <span class="pv-sys">DYE</span><span class="pv-sys">Settings</span><span class="pv-sys">Sleep</span><span class="pv-sq"></span>
+        <span class="pv-sys">DYE</span><span class="pv-sys">Settings</span><span class="pv-sys">Sleep</span>
       </div>
       <div class="pv-body">
         <div class="pv-left">
