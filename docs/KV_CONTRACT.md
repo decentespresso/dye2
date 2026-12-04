@@ -172,7 +172,9 @@ data for pushes other than `{"what":"skin"}`). A push means "something
 changed, re-read"; it carries no data. Streamline discovers it through the `skin`
 endpoint (`{"version":1,"surfaces":[...],"live":{"endpoint":"changed"}}`).
 
-`skinDisplay` (`{ "location": "off"|"tile-line"|"tile-hint"|"header"|"strip" }`, absent = off),
+`skinDisplay` (`{ "location": "off"|"tile-line"|"tile-hint"|"header"|"strip", "strip"?: string[] }`, absent = off;
+`strip` is the info row's items that are on, in order, from `coffee`, `grinder`, `waterTemp`, `steamTemp`,
+`tank`, `clock`, `weight` — absent = all of them; the last three need a Streamline with those strip cells),
 written by the `display-settings` page, picks where `skin` puts the live workflow's
 `context.coffeeName` / `context.grinderModel` (`src/utils/skin-names.ts`). Whenever either name
 changes in a `workflowUpdated` event the plugin pushes `{ "what": "skin" }`.

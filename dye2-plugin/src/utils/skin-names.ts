@@ -8,14 +8,35 @@ export const SKIN_LOCATIONS = [
   { id: "tile-line", label: "Under tile labels", sub: "Coffee under the Dose label, grinder under the Grind label." },
   { id: "tile-hint", label: "Under tile values", sub: "Small pills under the Dose and Grind values." },
   { id: "header", label: "Header button", sub: "One button in the header: coffee, with the grinder below it." },
-  { id: "strip", label: "Info row", sub: "Replaces the Water / Steam / Tank / Clock / Weight row." },
+  { id: "strip", label: "Info row", sub: "Your own info row: pick and order what it shows." },
 ] as const;
+
+// The info row's items: the names, plus Streamline's built-in cells for what the stock row shows
+// (steamTemp/tank/clock need a Streamline that knows them; an older one drops just those).
+export const STRIP_ITEMS = [
+  { id: "coffee", label: "Coffee" },
+  { id: "grinder", label: "Grinder" },
+  { id: "waterTemp", label: "Water" },
+  { id: "steamTemp", label: "Steam" },
+  { id: "tank", label: "Tank" },
+  { id: "clock", label: "Clock" },
+  { id: "weight", label: "Weight" },
+] as const;
+export const DEFAULT_STRIP = STRIP_ITEMS.map((i) => i.id) as string[];
+const STRIP_COLUMNS = 9;
+
+// Known ids, in the stored order, no repeats; missing/garbage -> everything, default order.
+export function stripItems(stored: unknown): string[] {
+  if (!Array.isArray(stored)) return DEFAULT_STRIP;
+  const known = new Set(DEFAULT_STRIP);
+  return stored.filter((id, i) => typeof id === "string" && known.has(id) && stored.indexOf(id) === i);
+}
 
 export type SkinLocation = (typeof SKIN_LOCATIONS)[number]["id"];
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 
-export function skinSurfaces(location: unknown, ctx: any): any[] {
+export function skinSurfaces(location: unknown, ctx: any, strip?: unknown): any[] {
   const coffee = str(ctx && ctx.coffeeName);
   const grinder = str(ctx && ctx.grinderModel);
   switch (location) {
@@ -30,10 +51,21 @@ export function skinSurfaces(location: unknown, ctx: any): any[] {
       if (!coffee && !grinder) return [];
       return [{ id: "names", kind: "header-button", label: coffee || grinder, ...(coffee && grinder && { text: grinder }) }];
     case "strip": {
-      const cells: any[] = [];
-      if (coffee) cells.push({ label: "Coffee", text: coffee, col: 1, span: 5 });
-      if (grinder) cells.push({ label: "Grinder", text: grinder, col: 6, span: 4 });
-      return cells.length ? [{ id: "names", kind: "shot-strip", show: "always", cells }] : [];
+      const names: Record<string, string> = { coffee, grinder };
+      // A name with nothing loaded is left out, like the tile surfaces.
+      const cells: any[] = stripItems(strip)
+        .filter((id) => !(id in names) || names[id])
+        .map((id) => (id in names ? { label: id === "coffee" ? "Coffee" : "Grinder", text: names[id] } : { cell: id }));
+      if (!cells.length) return [];
+      // One column each; the spare columns go to the names first (up to 3 wide), then one more
+      // to the others in order. Explicit, so the skin's own fill never shrinks a name.
+      const spans = cells.map(() => 1);
+      let spare = STRIP_COLUMNS - cells.length;
+      for (let pass = 0; pass < 2; pass++) cells.forEach((c, i) => { if (c.text && spare > 0) { spans[i]++; spare--; } });
+      cells.forEach((c, i) => { if (!c.text && spare > 0) { spans[i]++; spare--; } });
+      let col = 1;
+      cells.forEach((c, i) => { c.col = col; c.span = spans[i]; col += spans[i]; });
+      return [{ id: "names", kind: "shot-strip", show: "always", cells }];
     }
     default:
       return [];

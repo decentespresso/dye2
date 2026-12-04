@@ -1,6 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
-import { SKIN_LOCATIONS } from "../utils/skin-names";
+import { SKIN_LOCATIONS, STRIP_ITEMS } from "../utils/skin-names";
 
 // Where Streamline's main page shows the loaded coffee and grinder names. The choice is the
 // KV key `skinDisplay` ({ location }); plugin.ts `skin` reads it on every skin read.
@@ -39,7 +39,7 @@ const styles = `
   .pv-ctrl-row { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; }
   .pv-btn { width: 40px; height: 40px; border-radius: 8px; background: var(--field-bg); display: flex; align-items: center; justify-content: center; font-weight: 700; opacity: 0.8; }
   .pv-val { font-weight: 700; }
-  .pv-right { display: flex; flex-direction: column; }
+  .pv-right { display: flex; flex-direction: column; min-width: 0; }
   .pv-info { display: flex; gap: 18px; padding: 12px 16px; border-bottom: 1px solid var(--profile-button-outline-color); font-weight: 600; white-space: nowrap; overflow: hidden; }
   .pv-info span { opacity: 0.55; }
   .pv-chart { flex: 1; padding: 14px; }
@@ -54,6 +54,27 @@ const styles = `
   .pv-strip { gap: 28px; }
   .pv-info.pv-strip span { opacity: 1; }
   .pv-strip b { color: var(--mimoja-blue); }
+  .pv-strip i { font-style: normal; color: var(--text-primary); }
+
+  /* Info row item list: on/off, then move up/down within the on items. */
+  .dye-hidden { display: none !important; }
+  .dye-si {
+    display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 12px;
+    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
+    font-family: 'Inter', sans-serif; font-size: 20px; color: var(--text-primary);
+  }
+  .dye-si:not(.dye-si-on) .dye-si-name { opacity: 0.5; }
+  .dye-si-name { flex: 1; font-weight: 600; }
+  .dye-si-check {
+    width: 36px; height: 36px; border-radius: 8px; border: 2px solid var(--profile-button-outline-color);
+    background: transparent; color: var(--on-accent); font-size: 22px; font-weight: 700; cursor: pointer;
+  }
+  .dye-si-on .dye-si-check { background: var(--mimoja-blue); border-color: var(--mimoja-blue); }
+  .dye-si-move {
+    width: 48px; height: 40px; border-radius: 10px; border: none; background: var(--field-bg);
+    color: var(--text-primary); font-size: 18px; cursor: pointer;
+  }
+  .dye-si-move:disabled { opacity: 0.25; cursor: default; }
   .pv[data-loc="tile-line"] .pv-line,
   .pv[data-loc="tile-hint"] .pv-hint { display: block; }
   .pv[data-loc="header"] .pv-hbtn { display: flex; }
@@ -101,7 +122,7 @@ const preview = `
         </div>
         <div class="pv-right">
           <div class="pv-info pv-normal"><span>Water 92°</span><span>Steam 140°</span><span>Tank 1.2 l</span><span>9:41</span><span>0.0 g</span></div>
-          <div class="pv-info pv-strip"><span>Coffee <b data-name="coffee" data-max="16"></b></span><span>Grinder <b data-name="grinder" data-max="16"></b></span></div>
+          <div id="dye-pv-strip" class="pv-info pv-strip"></div>
           <div class="pv-chart">
             <svg viewBox="0 0 300 120" preserveAspectRatio="none" fill="none" stroke-width="2">
               <polyline points="0,115 40,110 70,40 140,35 220,45 300,50" stroke="var(--dye-chart-green)"/>
@@ -126,6 +147,10 @@ const content = `
     <div class="flex flex-col gap-[16px] w-[520px] shrink-0">
       <div class="text-[20px] text-[var(--text-primary)]">Show the loaded coffee and grinder names on Streamline's main page:</div>
       ${options}
+      <div id="dye-strip-items" class="dye-hidden">
+        <div class="text-[20px] font-semibold text-[var(--text-primary)] mb-[8px]">Info row items</div>
+        <div id="dye-strip-list" class="flex flex-col gap-[8px]"></div>
+      </div>
       <div id="dye-opt-error" class="dye-opt-error"></div>
     </div>
     <div class="flex-1 min-w-0">${preview}</div>
@@ -135,58 +160,106 @@ const content = `
 
 const pageScript = `
 const SKIN_KEY_URL = API_BASE_URL + '/store/dye2.reaplugin/skinDisplay';
+const STRIP_ITEMS = ${JSON.stringify(STRIP_ITEMS)};
+const DEFAULT_STRIP = STRIP_ITEMS.map(i => i.id);
+// Sample values for the stock readings in the preview; the names are the live ones.
+const SAMPLE = { waterTemp: '92°', steamTemp: '140°', tank: '1.2 l', clock: '9:41', weight: '0.0 g' };
 
-function markSelected(loc) {
+let loc = 'off';
+let strip = DEFAULT_STRIP.slice(); // the info row's items that are on, in order
+let names = { coffee: 'Kieni AA', grinder: 'Niche Zero' };
+
+const itemLabel = id => (STRIP_ITEMS.find(i => i.id === id) || {}).label || id;
+
+function markSelected() {
   document.querySelectorAll('.dye-opt').forEach(b => b.classList.toggle('dye-opt-on', b.dataset.loc === loc));
   const pv = document.getElementById('dye-pv');
   if (pv) pv.dataset.loc = loc;
+  document.getElementById('dye-strip-items').classList.toggle('dye-hidden', loc !== 'strip');
+}
+
+function paintNames() {
+  document.querySelectorAll('#dye-pv [data-name]').forEach(el => {
+    el.textContent = names[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
+  });
+}
+
+// The on items first (their order), then the off ones (stock order).
+function renderStripItems() {
+  const list = document.getElementById('dye-strip-list');
+  const rows = strip.concat(DEFAULT_STRIP.filter(id => !strip.includes(id)));
+  list.innerHTML = rows.map(id => {
+    const on = strip.includes(id), i = strip.indexOf(id);
+    return '<div class="dye-si' + (on ? ' dye-si-on' : '') + '">' +
+      '<button class="dye-si-check" data-act="toggle" data-id="' + id + '">' + (on ? '✓' : '') + '</button>' +
+      '<span class="dye-si-name">' + esc(itemLabel(id)) + '</span>' +
+      '<button class="dye-si-move" data-act="up" data-id="' + id + '"' + (on && i > 0 ? '' : ' disabled') + '>▲</button>' +
+      '<button class="dye-si-move" data-act="down" data-id="' + id + '"' + (on && i < strip.length - 1 ? '' : ' disabled') + '>▼</button>' +
+    '</div>';
+  }).join('');
+  document.getElementById('dye-pv-strip').innerHTML = strip.map(id =>
+    id === 'coffee' || id === 'grinder'
+      ? '<span>' + itemLabel(id) + ' <b data-name="' + id + '" data-max="16"></b></span>'
+      : '<span>' + itemLabel(id) + ' <i>' + SAMPLE[id] + '</i></span>').join('');
+  paintNames();
+}
+
+async function save(next) {
+  const err = document.getElementById('dye-opt-error');
+  err.textContent = '';
+  const prev = { loc, strip };
+  loc = next.loc; strip = next.strip;
+  markSelected(); renderStripItems();
+  try {
+    const res = await fetch(SKIN_KEY_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ location: loc, strip }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  } catch (e) {
+    loc = prev.loc; strip = prev.strip;
+    markSelected(); renderStripItems();
+    err.textContent = 'Save failed: ' + e.message;
+  }
 }
 
 // The preview's names: what is loaded now, cut to each surface's limit as the skin cuts them.
-async function fillPreviewNames() {
+async function loadPreviewNames() {
   let ctx = {};
   try {
     const res = await fetch(API_BASE_URL + '/workflow');
     if (res.ok) ctx = ((await res.json()) || {}).context || {};
   } catch (e) { console.warn('workflow read failed', e); }
   const live = { coffee: (ctx.coffeeName || '').trim(), grinder: (ctx.grinderModel || '').trim() };
-  const names = { coffee: live.coffee || 'Kieni AA', grinder: live.grinder || 'Niche Zero' };
-  document.querySelectorAll('#dye-pv [data-name]').forEach(el => {
-    el.textContent = names[el.dataset.name].slice(0, Number(el.dataset.max) || 40);
-  });
+  names = { coffee: live.coffee || 'Kieni AA', grinder: live.grinder || 'Niche Zero' };
+  paintNames();
   document.getElementById('dye-pv-caption').textContent = live.coffee || live.grinder
     ? 'Preview with what is loaded now. A missing name is left off the main page.'
     : 'Preview with sample names: no coffee or grinder is loaded right now.';
 }
 
 async function initializeDisplaySettings() {
-  let loc = 'off';
   try {
     const res = await fetch(SKIN_KEY_URL);
     const val = res.ok ? await res.json() : null;
     if (val && typeof val.location === 'string') loc = val.location;
+    if (val && Array.isArray(val.strip)) strip = val.strip.filter((id, i) => DEFAULT_STRIP.includes(id) && val.strip.indexOf(id) === i);
   } catch (e) { console.warn('skinDisplay read failed', e); }
-  markSelected(loc);
-  fillPreviewNames();
+  markSelected();
+  renderStripItems();
+  loadPreviewNames();
 
-  document.querySelectorAll('.dye-opt').forEach(btn => btn.addEventListener('click', async () => {
-    const err = document.getElementById('dye-opt-error');
-    err.textContent = '';
-    const prev = loc;
-    loc = btn.dataset.loc;
-    markSelected(loc);
-    try {
-      const res = await fetch(SKIN_KEY_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ location: loc }),
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-    } catch (e) {
-      loc = prev;
-      markSelected(loc);
-      err.textContent = 'Save failed: ' + e.message;
-    }
-  }));
+  document.querySelectorAll('.dye-opt').forEach(btn =>
+    btn.addEventListener('click', () => save({ loc: btn.dataset.loc, strip })));
+
+  document.getElementById('dye-strip-list').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const id = b.dataset.id, i = strip.indexOf(id), next = strip.slice();
+    if (b.dataset.act === 'toggle') { if (i >= 0) next.splice(i, 1); else next.push(id); }
+    else { const j = b.dataset.act === 'up' ? i - 1 : i + 1; [next[i], next[j]] = [next[j], next[i]]; }
+    save({ loc, strip: next });
+  });
 
   document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
 }

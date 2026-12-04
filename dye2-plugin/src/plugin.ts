@@ -233,7 +233,7 @@ export default function createPlugin(host: PluginHost): PluginInstance {
       const location = display && display.location;
       if (location && location !== "off") {
         const wf = await liveWorkflow();
-        answer.surfaces = skinSurfaces(location, wf && wf.context);
+        answer.surfaces = skinSurfaces(location, wf && wf.context, display.strip);
       }
     } catch (e) {
       log(`skin read failed: ${e instanceof Error ? e.message : String(e)}`);
