@@ -9095,44 +9095,70 @@ window.addEventListener('pageshow', async function(e) {
   .dye-opt-sub { font-size: 18px; opacity: 0.7; margin-top: 4px; }
   .dye-opt-error { color: var(--danger-text); font-size: 18px; }
 
-  /* Preview: a schematic of Streamline's main page, not a screenshot. Only the parts a name
-     can land on are drawn; the selected location's surfaces are shown, the rest hidden. */
-  .pv-wrap { font-family: 'Inter', sans-serif; color: var(--text-primary); }
-  .pv-caption { font-size: 18px; opacity: 0.7; margin-top: 10px; }
-  .pv {
-    border: 2px solid var(--profile-button-outline-color); border-radius: 18px; overflow: hidden;
-    background: var(--bgmain-color); font-size: 21px;
-  }
-  .pv-header {
-    display: flex; align-items: center; gap: 10px; padding: 12px 18px; height: 80px;
-    background: var(--box-color); border-bottom: 1px solid var(--profile-button-outline-color);
-  }
-  .pv-ghost { height: 40px; border-radius: 9999px; background: var(--field-bg); }
-  .pv-dot { width: 40px; height: 40px; border-radius: 9999px; background: var(--field-bg); }
-  .pv-body { display: grid; grid-template-columns: 4fr 8fr; }
-  .pv-left { padding: 18px 16px; display: flex; flex-direction: column; gap: 22px; border-right: 1px solid var(--profile-button-outline-color); }
-  .pv-tile { display: grid; grid-template-columns: 78px 1fr; align-items: start; gap: 6px; }
-  .pv-label { font-weight: 700; padding-top: 6px; }
-  .pv-ctrl { display: flex; flex-direction: column; align-items: center; }
-  .pv-ctrl-row { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; }
-  .pv-btn { width: 40px; height: 40px; border-radius: 8px; background: var(--field-bg); display: flex; align-items: center; justify-content: center; font-weight: 700; opacity: 0.8; }
-  .pv-val { font-weight: 700; }
+  /* Preview: Streamline's main page (index.html), drawn at its own 1280x800 layout and scaled
+     to the panel by fitPreview(). Pixel values are the skin's, read off the real page. */
+  .pv-wrap { font-family: 'Inter', sans-serif; }
+  .pv-caption { font-size: 18px; color: var(--text-primary); opacity: 0.7; margin-top: 10px; }
+  .pv-frame { position: relative; width: 100%; overflow: hidden; border-radius: 14px;
+    border: 2px solid var(--profile-button-outline-color); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .pv { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; transform-origin: top left;
+    background: var(--box-color); color: var(--text-primary); font-size: 15px; display: flex; flex-direction: column; }
+  .pv-header { height: 110px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--bgmain-color); border-bottom: 1px solid var(--profile-button-outline-color); }
+  .pv-pfr { display: flex; flex-direction: column; gap: 4px; margin-right: 4px; }
+  .pv-pfr span { width: 28px; height: 28px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--mimoja-blue); background: var(--button-grey); }
+  .pv-pfr span.on { background: var(--mimoja-blue); color: var(--on-accent); }
+  .pv-fav { flex: 0 1 150px; min-width: 0; height: 60px; border-radius: 10px; border: 1.5px solid var(--profile-button-outline-color);
+    background: var(--box-color); color: var(--mimoja-blue); font-size: 15px; font-weight: 500; line-height: 18px;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px; overflow: hidden; }
+  .pv-fav.on { background: var(--mimoja-blue); color: var(--on-accent); border-color: var(--mimoja-blue); font-weight: 600; }
+  .pv-sys { height: 36px; padding: 0 20px; border-radius: 9999px; border: 1.5px solid var(--mimoja-blue);
+    color: var(--mimoja-blue); font-size: 15px; font-weight: 500; display: flex; align-items: center; }
+  .pv-sq { width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--mimoja-blue); }
+  .pv-body { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
+  .pv-left { background: var(--bgmain-color); border-right: 1px solid var(--profile-button-outline-color); overflow: hidden; }
+  .pv-sec { padding: 14px 18px 12px 25px; border-bottom: 1px solid var(--profile-button-outline-color); display: flex; flex-direction: column; gap: 12px; }
+  .pv-tile { display: grid; grid-template-columns: 100px 1fr; align-items: center; }
+  .pv-label { font-size: 17px; font-weight: 700; color: var(--mimoja-blue); align-self: center; }
+  .pv-ctrl { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; justify-items: center; }
+  .pv-btn { width: 48px; height: 48px; border-radius: 10px; background: var(--button-grey);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-primary); }
+  .pv-mid { display: flex; flex-direction: column; align-items: center; }
+  .pv-val { font-size: 17px; font-weight: 700; }
+  .pv-sub { font-size: 12px; font-weight: 600; }
+  .pv-presets { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-primary-disabled); padding-right: 6px; }
   .pv-right { display: flex; flex-direction: column; min-width: 0; }
-  .pv-info { display: flex; gap: 18px; padding: 12px 16px; border-bottom: 1px solid var(--profile-button-outline-color); font-weight: 600; white-space: nowrap; overflow: hidden; }
-  .pv-info span { opacity: 0.55; }
-  .pv-chart { flex: 1; padding: 14px; }
-  .pv-chart svg { width: 100%; height: 100%; height: 200px; }
+  .pv-top { padding: 18px 26px 10px; border-bottom: 1px solid var(--profile-button-outline-color); }
+  .pv-title { display: flex; align-items: center; gap: 12px; }
+  .pv-title b { font-size: 20px; color: var(--mimoja-blue); }
+  .pv-ib { width: 46px; height: 28px; border-radius: 6px; border: 1.5px solid var(--profile-button-outline-color); }
+  .pv-ready { margin-left: auto; font-size: 20px; font-weight: 700; color: #0CA581; }
+  .pv-info { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-size: 14px; white-space: nowrap; overflow: hidden; }
+  .pv-info span { color: var(--text-primary-disabled); font-weight: 600; }
+  .pv-info i { font-style: normal; font-family: 'NotoSansMono', ui-monospace, monospace; font-weight: 600; color: var(--text-primary); }
+  .pv-info .pv-push { margin-left: auto; }
+  .pv-chart { flex: 1; padding: 12px 26px 12px 20px; min-height: 0; }
+  .pv-chart svg { width: 100%; height: 100%; }
 
-  /* The name surfaces. */
+  /* The name surfaces, in the skin's own look: a line under the label (like "Time | Flow"), a pill
+     under the value, a header button before the system ones, the info row's own cells. */
   .pv-name { display: none; color: var(--mimoja-blue); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pv-line { font-size: 17px; max-width: 100%; grid-column: 1 / -1; }
-  .pv-hint { font-size: 17px; margin-top: 4px; padding: 1px 8px; border-radius: 9999px; border: 1.5px solid var(--mimoja-blue); max-width: 100%; }
-  .pv-hbtn { flex-direction: column; justify-content: center; padding: 2px 14px; height: 60px; border-radius: 14px; border: 2px solid var(--mimoja-blue); max-width: 300px; line-height: 1.2; }
-  .pv-hbtn small { font-size: 16px; font-weight: 500; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; }
-  .pv-strip { gap: 28px; }
-  .pv-info.pv-strip span { opacity: 1; }
-  .pv-strip b { color: var(--mimoja-blue); }
-  .pv-strip i { font-style: normal; color: var(--text-primary); }
+  .pv-line { font-size: 13px; line-height: 17px; max-width: 100%; }
+  .pv-hint { font-size: 12px; line-height: 15px; margin-top: 2px; padding: 0 7px; border-radius: 9999px; border: 1px solid var(--mimoja-blue); max-width: 120px; }
+  .pv-hbtn { flex-direction: column; justify-content: center; height: 46px; padding: 0 16px; border-radius: 9999px;
+    border: 1.5px solid var(--mimoja-blue); flex-shrink: 0; max-width: 220px; line-height: 17px; font-size: 14px; }
+  .pv-sys, .pv-sq { flex-shrink: 0; }
+  .pv-hbtn { width: max-content; }
+  .pv-hbtn > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-hbtn small { font-size: 12px; font-weight: 500; }
+  .pv-info b { color: var(--mimoja-blue); font-weight: 600; }
+  .pv[data-loc="tile-line"] .pv-line,
+  .pv[data-loc="tile-hint"] .pv-hint { display: block; }
+  .pv[data-loc="header"] .pv-hbtn { display: flex; }
+  .pv-info.pv-strip { display: none; }
+  .pv[data-loc="strip"] .pv-info.pv-strip { display: flex; }
+  .pv[data-loc="strip"] .pv-info.pv-normal { display: none; }
 
   /* Info row item list: on/off, then move up/down within the on items. */
   .dye-hidden { display: none !important; }
@@ -9153,27 +9179,23 @@ window.addEventListener('pageshow', async function(e) {
     color: var(--text-primary); font-size: 18px; cursor: pointer;
   }
   .dye-si-move:disabled { opacity: 0.25; cursor: default; }
-  .pv[data-loc="tile-line"] .pv-line,
-  .pv[data-loc="tile-hint"] .pv-hint { display: block; }
-  .pv[data-loc="header"] .pv-hbtn { display: flex; }
-  .pv-info.pv-strip { display: none; }
-  .pv[data-loc="strip"] .pv-info.pv-strip { display: flex; }
-  .pv[data-loc="strip"] .pv-info.pv-normal { display: none; }
 `;
 	var options = SKIN_LOCATIONS.map((o) => `
     <button class="dye-opt" data-loc="${o.id}">
       <div class="dye-opt-name">${o.label}</div>
       <div class="dye-opt-sub">${o.sub}</div>
     </button>`).join("");
-	var tile = (label, value, name) => `
-      <div class="pv-tile">
-        <div class="pv-label">${label}</div>
-        <div class="pv-ctrl">
-          <div class="pv-ctrl-row"><span class="pv-btn">-</span><span class="pv-val">${value}</span><span class="pv-btn">+</span></div>
-          ${name ? `<span class="pv-name pv-hint" data-name="${name}" data-max="24"></span>` : ""}
-        </div>
-        ${name ? `<span class="pv-name pv-line" data-name="${name}" data-max="40"></span>` : ""}
-      </div>`;
+	var tile = (label, v, value, name, sub = "") => `
+        <div class="pv-tile">
+          <div><div class="pv-label">${label}</div>${name ? `<span class="pv-name pv-line" data-name="${name}" data-max="40"></span>` : ""}</div>
+          <div class="pv-ctrl">
+            <span class="pv-btn">&minus;</span>
+            <div class="pv-mid"><span class="pv-val" data-v="${v}">${value}</span>${sub ? `<span class="pv-sub" data-v="${v}-sub">${sub}</span>` : ""}
+              ${name ? `<span class="pv-name pv-hint" data-name="${name}" data-max="24"></span>` : ""}</div>
+            <span class="pv-btn">+</span>
+          </div>
+        </div>`;
+	var presets = (vals) => `<div class="pv-presets">${vals.map((p) => `<span>${p}</span>`).join("")}</div>`;
 	var content$3 = `
 <div class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col">
   <div class="flex justify-between items-center px-[38px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[134px] shrink-0">
@@ -9194,33 +9216,91 @@ window.addEventListener('pageshow', async function(e) {
     </div>
     <div class="flex-1 min-w-0">${`
   <div class="pv-wrap">
+    <div id="dye-pv-frame" class="pv-frame">
     <div id="dye-pv" class="pv" data-loc="off">
       <div class="pv-header">
-        <span class="pv-ghost" style="width:110px"></span>
-        <span class="pv-ghost" style="width:110px"></span>
-        <span class="pv-ghost" style="width:110px"></span>
-        <span style="flex:1"></span>
-        <span class="pv-name pv-hbtn"><span class="pv-name" style="display:block;color:inherit" data-name="coffee" data-max="24"></span><small data-name="grinder" data-max="40"></small></span>
-        <span class="pv-dot"></span><span class="pv-dot"></span>
+        <div class="pv-pfr"><span>P</span><span>F</span><span class="on">R</span></div>
+        <div id="dye-pv-favs" style="display:flex;gap:10px;flex:1;min-width:0">
+          ${[
+		1,
+		2,
+		3,
+		4,
+		5
+	].map(() => `<div class="pv-fav"></div>`).join("")}
+        </div>
+        <span class="pv-name pv-hbtn"><span data-name="coffee" data-max="24"></span><small data-name="grinder" data-max="40"></small></span>
+        <span class="pv-sys">DYE</span><span class="pv-sys">Settings</span><span class="pv-sys">Sleep</span><span class="pv-sq"></span>
       </div>
       <div class="pv-body">
         <div class="pv-left">
-          ${tile("Grind", "6.5", "grinder")}
-          ${tile("Dose", "18g", "coffee")}
-          ${tile("Drink", "36g")}
-          ${tile("Brew", "93°")}
+          <div class="pv-sec">
+            ${tile("Grind", "grind", "6.5", "grinder")}
+            ${tile("Dose", "dose", "18.0g", "coffee")}
+            ${tile("Drink", "yield", "36.0g", void 0, "(1:2.00)")}
+            ${presets([
+		"18:36",
+		"20:40",
+		"18:67",
+		"18:69"
+	])}
+          </div>
+          <div class="pv-sec">
+            ${tile("Brew", "brew", "93°c")}
+            ${presets([
+		"75°c",
+		"80°c",
+		"85°c",
+		"92°c"
+	])}
+          </div>
+          <div class="pv-sec">
+            ${tile("Steam", "steam", "15s")}
+            ${presets([
+		"15s",
+		"30s",
+		"45s",
+		"67s"
+	])}
+          </div>
+          <div class="pv-sec" style="border-bottom:none">
+            ${tile("Flush", "flush", "5s")}
+          </div>
         </div>
         <div class="pv-right">
-          <div class="pv-info pv-normal"><span>Water 92°</span><span>Steam 140°</span><span>Tank 1.2 l</span><span>9:41</span><span>0.0 g</span></div>
-          <div id="dye-pv-strip" class="pv-info pv-strip"></div>
+          <div class="pv-top">
+            <div class="pv-title"><b data-v="profile">Profile</b><span class="pv-ib"></span><span class="pv-ib"></span><span class="pv-ready">Ready</span></div>
+            <div class="pv-info pv-normal"><span>Water <i>90.0°c</i></span><span>Steam <i>150°c</i></span><span>Tank <i>1453ml</i></span><span>Clock <i data-v="clock">9:41</i></span><span class="pv-push">Weight <i>0.0g</i></span></div>
+            <div id="dye-pv-strip" class="pv-info pv-strip"></div>
+          </div>
           <div class="pv-chart">
-            <svg viewBox="0 0 300 120" preserveAspectRatio="none" fill="none" stroke-width="2">
-              <polyline points="0,115 40,110 70,40 140,35 220,45 300,50" stroke="var(--dye-chart-green)"/>
-              <polyline points="0,118 40,100 70,70 140,72 220,78 300,82" stroke="var(--dye-chart-blue)"/>
+            <svg viewBox="0 0 900 420" preserveAspectRatio="none" fill="none">
+              <g stroke="var(--profile-button-outline-color)" stroke-width="1">
+                ${[
+		0,
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7,
+		8,
+		9,
+		10
+	].map((i) => `<line x1="20" x2="900" y1="${10 + i * 38}" y2="${10 + i * 38}"/>`).join("")}
+              </g>
+              <g stroke-width="2.5">
+                <polyline stroke="#FF97A1" points="20,240 120,236 200,224 280,150 360,128 460,122 600,126 900,130"/>
+                <polyline stroke="#17C29A" points="20,390 90,380 150,320 230,250 290,200 330,260 380,300 440,210 520,170 640,166 900,174"/>
+                <polyline stroke="#0358CF" points="20,380 60,250 110,170 170,150 260,175 320,190 370,330 410,350 470,320 600,312 900,300"/>
+                <polyline stroke="#E9D3C3" points="20,390 300,388 400,370 520,330 640,300 760,290 900,286"/>
+              </g>
             </svg>
           </div>
         </div>
       </div>
+    </div>
     </div>
     <div id="dye-pv-caption" class="pv-caption"></div>
   </div>`}</div>
@@ -9232,7 +9312,7 @@ const SKIN_KEY_URL = API_BASE_URL + '/store/dye2.reaplugin/skinDisplay';
 const STRIP_ITEMS = ${JSON.stringify(STRIP_ITEMS)};
 const DEFAULT_STRIP = STRIP_ITEMS.map(i => i.id);
 // Sample values for the stock readings in the preview; the names are the live ones.
-const SAMPLE = { waterTemp: '92°', steamTemp: '140°', tank: '1.2 l', clock: '9:41', weight: '0.0 g' };
+const SAMPLE = { waterTemp: '90.0°c', steamTemp: '150°c', tank: '1453ml', clock: '9:41', weight: '0.0g' };
 
 let loc = 'off';
 let strip = DEFAULT_STRIP.slice(); // the info row's items that are on, in order
@@ -9269,7 +9349,7 @@ function renderStripItems() {
   document.getElementById('dye-pv-strip').innerHTML = strip.map(id =>
     id === 'coffee' || id === 'grinder'
       ? '<span>' + itemLabel(id) + ' <b data-name="' + id + '" data-max="16"></b></span>'
-      : '<span>' + itemLabel(id) + ' <i>' + SAMPLE[id] + '</i></span>').join('');
+      : '<span' + (id === 'weight' ? ' class="pv-push"' : '') + '>' + itemLabel(id) + ' <i>' + SAMPLE[id] + '</i></span>').join('');
   paintNames();
 }
 
@@ -9292,13 +9372,48 @@ async function save(next) {
   }
 }
 
-// The preview's names: what is loaded now, cut to each surface's limit as the skin cuts them.
+// The preview is drawn at the skin's 1280x800 and scaled to whatever width the panel has.
+function fitPreview() {
+  const frame = document.getElementById('dye-pv-frame');
+  const k = frame.clientWidth / 1280;
+  document.getElementById('dye-pv').style.transform = 'scale(' + k + ')';
+  frame.style.height = Math.round(800 * k) + 'px';
+}
+
+function setV(key, text) {
+  document.querySelectorAll('#dye-pv [data-v="' + key + '"]').forEach(el => { el.textContent = text; });
+}
+
+// The preview's names and numbers: what is loaded now (names cut to each surface's limit as
+// the skin cuts them), and the R strip's recipes in the header.
 async function loadPreviewNames() {
-  let ctx = {};
+  let wf = {};
   try {
     const res = await fetch(API_BASE_URL + '/workflow');
-    if (res.ok) ctx = ((await res.json()) || {}).context || {};
+    if (res.ok) wf = (await res.json()) || {};
   } catch (e) { console.warn('workflow read failed', e); }
+  const ctx = wf.context || {};
+  const num = v => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
+  const dose = num(ctx.targetDoseWeight), out = num(ctx.targetYield), grind = num(ctx.grinderSetting);
+  if (grind !== null) setV('grind', String(Math.round(grind * 10) / 10));
+  if (dose !== null) setV('dose', dose.toFixed(1) + 'g');
+  if (out !== null) setV('yield', out.toFixed(1) + 'g');
+  if (dose && out !== null) setV('yield-sub', '(1:' + (out / dose).toFixed(2) + ')');
+  if (wf.profile && wf.profile.title) setV('profile', wf.profile.title);
+  const now = new Date();
+  SAMPLE.clock = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  setV('clock', SAMPLE.clock);
+  renderStripItems();
+  try {
+    const recipes = await kvGetArray('recipes');
+    const rid = ctx.extras && ctx.extras.dye && ctx.extras.dye.recipeId;
+    const slots = document.querySelectorAll('#dye-pv-favs .pv-fav');
+    for (let n = 1; n <= 5; n++) {
+      const r = recipes.find(x => x && x.stripSlot === n);
+      slots[n - 1].textContent = r ? (r.name || r.title || '') : '';
+      slots[n - 1].classList.toggle('on', !!(r && rid && String(r.id) === String(rid)));
+    }
+  } catch (e) { console.warn('recipes read failed', e); }
   const live = { coffee: (ctx.coffeeName || '').trim(), grinder: (ctx.grinderModel || '').trim() };
   names = { coffee: live.coffee || 'Kieni AA', grinder: live.grinder || 'Niche Zero' };
   paintNames();
@@ -9316,6 +9431,8 @@ async function initializeDisplaySettings() {
   } catch (e) { console.warn('skinDisplay read failed', e); }
   markSelected();
   renderStripItems();
+  fitPreview();
+  window.addEventListener('resize', fitPreview);
   loadPreviewNames();
 
   document.querySelectorAll('.dye-opt').forEach(btn =>
