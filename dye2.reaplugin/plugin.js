@@ -3154,8 +3154,14 @@ async function initializeDyeBeans() {
   selectedBeanId = sessionStorage.getItem('dye_selectedBeanId') || null;
   // ?return=<route> → caller (e.g. recipe-edit) wants the pick handed back via the
   // dye_selectedBean* keys, not written to the active workflow. Navigate there on confirm.
+  // ?apply=1 beside it inverts that: write the workflow as usual, then go to ?return=.
+  // That is what a tap on the Streamline main page's coffee name needs (the plugin's ui
+  // router sends it) --
+  // it has nowhere to hand a pick back to, it just wants the bean changed and the user
+  // returned to the page they tapped.
   rememberReturn();
-  const returnTo = pickerReturn();
+  const applyHere = new URLSearchParams(location.search).get('apply') === '1';
+  const returnTo = applyHere ? null : pickerReturn();
   let currentSort = 'recent';
 
   try {
@@ -9028,6 +9034,14 @@ window.addEventListener('pageshow', async function(e) {
 		return stored.filter((id, i) => typeof id === "string" && known.has(id) && stored.indexOf(id) === i);
 	}
 	var str = (v) => typeof v === "string" ? v.trim() : "";
+	var OPEN_BEANS = {
+		type: "open",
+		view: "beans"
+	};
+	var OPEN_GRINDER = {
+		type: "open",
+		view: "grinder"
+	};
 	function skinSurfaces(location, ctx, strip) {
 		const coffee = str(ctx && ctx.coffeeName);
 		const grinder = str(ctx && ctx.grinderModel);
@@ -9039,13 +9053,15 @@ window.addEventListener('pageshow', async function(e) {
 					id: "coffee",
 					kind: location,
 					tile: "dose",
-					text: coffee
+					text: coffee,
+					action: OPEN_BEANS
 				});
 				if (grinder) out.push({
 					id: "grinder",
 					kind: location,
 					tile: "grind",
-					text: grinder
+					text: grinder,
+					action: OPEN_GRINDER
 				});
 				return out;
 			}
@@ -9055,7 +9071,8 @@ window.addEventListener('pageshow', async function(e) {
 					id: "names",
 					kind: "header-button",
 					label: coffee || grinder,
-					...coffee && grinder && { text: grinder }
+					...coffee && grinder && { text: grinder },
+					action: coffee ? OPEN_BEANS : OPEN_GRINDER
 				}];
 			case "strip": {
 				const names = {
@@ -15963,6 +15980,23 @@ bcInit();
 			}
 			return json(request, 200, answer);
 		}
+		const SKIN_VIEWS = {
+			beans: (ret) => "bean-picker" + (ret ? `?apply=1&return=${encodeURIComponent(ret)}` : ""),
+			grinder: () => "grinders"
+		};
+		function skinOpenRedirect(request) {
+			const q = request.query || {};
+			const build = SKIN_VIEWS[q.view] || (() => "dashboard");
+			return {
+				requestId: request.requestId,
+				status: 302,
+				headers: {
+					Location: build(typeof q.returnTo === "string" ? q.returnTo : ""),
+					"Content-Type": "text/plain"
+				},
+				body: ""
+			};
+		}
 		async function handleSelection(request) {
 			if (typeof fetch !== "function") return json(request, 503, { error: "no api permission" });
 			if (request.method !== "GET") {
@@ -16392,6 +16426,7 @@ bcInit();
 					case "record": return handleRecord(request);
 					case "save-recipe": return handleSaveRecipe(request);
 					case "skin": return handleSkin(request);
+					case "ui": return skinOpenRedirect(request);
 					case "display-settings": return renderDisplaySettingsPage(request);
 					case "echarts": return renderEchartsAsset(request);
 					default: return {

@@ -116,6 +116,10 @@
       "data": {}
     },
     {
+      "id": "ui","type": "http",
+      "data": {}
+    },
+    {
       "id": "skin",
       "type": "http",
       "data": {}

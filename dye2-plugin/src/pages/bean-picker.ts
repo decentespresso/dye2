@@ -191,8 +191,14 @@ async function initializeDyeBeans() {
   selectedBeanId = sessionStorage.getItem('dye_selectedBeanId') || null;
   // ?return=<route> → caller (e.g. recipe-edit) wants the pick handed back via the
   // dye_selectedBean* keys, not written to the active workflow. Navigate there on confirm.
+  // ?apply=1 beside it inverts that: write the workflow as usual, then go to ?return=.
+  // That is what a tap on the Streamline main page's coffee name needs (the plugin's ui
+  // router sends it) --
+  // it has nowhere to hand a pick back to, it just wants the bean changed and the user
+  // returned to the page they tapped.
   rememberReturn();
-  const returnTo = pickerReturn();
+  const applyHere = new URLSearchParams(location.search).get('apply') === '1';
+  const returnTo = applyHere ? null : pickerReturn();
   let currentSort = 'recent';
 
   try {

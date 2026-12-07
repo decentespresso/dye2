@@ -241,6 +241,31 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     return json(request, 200, answer);
   }
 
+  // Where each skin surface's tap goes. Keys are the `view` ids skinSurfaces() emits.
+  // bean-picker gets the skin page as ?return= plus ?apply=1, which tells it to write the
+  // workflow and *then* return (its plain ?return= hands the pick back unwritten, which is
+  // what recipe-edit wants and the opposite of what a tap from the main page wants).
+  // grinders writes on tap and exits with history.back(), so it needs neither.
+  const SKIN_VIEWS: Record<string, (ret: string) => string> = {
+    beans: (ret) => "bean-picker" + (ret ? `?apply=1&return=${encodeURIComponent(ret)}` : ""),
+    grinder: () => "grinders",
+  };
+
+  // 302 rather than an HTML page with a script: nothing to render, and the Location header
+  // is relative to this endpoint's own path, so it resolves under the plugin on the tablet
+  // and under the dev server alike. An unknown view falls back to the dashboard instead of
+  // 404ing -- a newer skin asking for a view this build does not have still lands somewhere.
+  function skinOpenRedirect(request: HttpRequest): HttpResponse {
+    const q = request.query || {};
+    const build = SKIN_VIEWS[q.view] || (() => "dashboard");
+    return {
+      requestId: request.requestId,
+      status: 302,
+      headers: { Location: build(typeof q.returnTo === "string" ? q.returnTo : ""), "Content-Type": "text/plain" },
+      body: "",
+    };
+  }
+
   // GET answers the derived selection { kind, id, modified } | null. When both a recipe and a
   // matching favourite/recent are live, the recipe (the explicit id) wins.
   async function handleSelection(request: HttpRequest): Promise<HttpResponse> {
@@ -677,6 +702,16 @@ export default function createPlugin(host: PluginHost): PluginInstance {
         // Plus the coffee/grinder names wherever the user put them (display-settings page).
         case "skin":
           return handleSkin(request);
+
+        // The skin's `open` action always navigates to the endpoint named `ui` and nothing
+        // else (streamline_project settings/plugin-view.js `pluginUiUrl`), passing
+        // ?view=<id>&returnTo=<skin page>. So `ui` is a router: it 302s to the real page.
+        // A redirect, not a rendered page, so each page keeps its own URL -- its relative
+        // links ('roasters', 'add-bean') resolve against the plugin path either way, and a
+        // 302 leaves no extra history entry, so the pages that exit with history.back()
+        // (grinders' DONE) land back on the skin rather than on this route.
+        case "ui":
+          return skinOpenRedirect(request);
 
         case "display-settings":
           return renderDisplaySettingsPage(request);

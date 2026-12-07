@@ -35,6 +35,14 @@ export type SkinLocation = (typeof SKIN_LOCATIONS)[number]["id"];
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 
+// Tapping a name opens the page that changes it. Both route through the plugin's `ui`
+// endpoint, the only one the skin's `open` action can reach (it builds the URL itself from
+// the plugin id; `view` is all we get to choose). `presentation` is left at the default
+// `page`, so the picker gets the whole screen the way it does from DYE2's own dashboard --
+// an overlay would need the embed/ready/close protocol these pages do not speak.
+const OPEN_BEANS = { type: "open", view: "beans" } as const;
+const OPEN_GRINDER = { type: "open", view: "grinder" } as const;
+
 export function skinSurfaces(location: unknown, ctx: any, strip?: unknown): any[] {
   const coffee = str(ctx && ctx.coffeeName);
   const grinder = str(ctx && ctx.grinderModel);
@@ -42,17 +50,23 @@ export function skinSurfaces(location: unknown, ctx: any, strip?: unknown): any[
     case "tile-line":
     case "tile-hint": {
       const out: any[] = [];
-      if (coffee) out.push({ id: "coffee", kind: location, tile: "dose", text: coffee });
-      if (grinder) out.push({ id: "grinder", kind: location, tile: "grind", text: grinder });
+      if (coffee) out.push({ id: "coffee", kind: location, tile: "dose", text: coffee, action: OPEN_BEANS });
+      if (grinder) out.push({ id: "grinder", kind: location, tile: "grind", text: grinder, action: OPEN_GRINDER });
       return out;
     }
     case "header":
       if (!coffee && !grinder) return [];
       // Coffee on top, grinder under it (the skin draws `text` as a smaller second line), so the
       // button grows taller in its own height instead of wider.
-      return [{ id: "names", kind: "header-button", label: coffee || grinder, ...(coffee && grinder && { text: grinder }) }];
+      // One button for both names, so one destination: whichever name is on the label line.
+      // (The skin draws no second tap target for `text`.)
+      return [{ id: "names", kind: "header-button", label: coffee || grinder, ...(coffee && grinder && { text: grinder }),
+                action: coffee ? OPEN_BEANS : OPEN_GRINDER }];
     case "strip": {
       const names: Record<string, string> = { coffee, grinder };
+      // No action here: `shot-strip` cells take none (plugin-surfaces.js parseStrip keeps only
+      // cell/label/text/colour), so the info row's names are display-only however the rest of
+      // the surfaces behave. Users who want a tappable name need one of the other locations.
       // A name with nothing loaded is left out, like the tile surfaces. `row` lays the cells out
       // like the stock row (its flow, gap and grey labels); Water and Weight drop the "/ goal"
       // the stock row never shows, and Weight sits at the right edge as it does there.
