@@ -120,7 +120,31 @@ function setupNameCombo(field, cfg) {
       .then(l => { ncCache[field] = merge(l, seedList()); return ncCache[field]; })
       .catch(() => null);
   }
-  function closeDrop() { drop.classList.remove('open'); }
+  // A tap anywhere that is not the list, the field or its pencil closes the list. Registered
+  // only while it is open, in capture and on pointerdown/mousedown, so it closes on the same
+  // gesture that an option pick would have used — and is torn down again on close.
+  let outsideClose = null;
+  function closeDrop() {
+    drop.classList.remove('open');
+    if (outsideClose) {
+      document.removeEventListener('pointerdown', outsideClose, true);
+      document.removeEventListener('mousedown', outsideClose, true);
+      outsideClose = null;
+    }
+  }
+  function watchOutside() {
+    if (outsideClose) return;
+    outsideClose = (ev) => {
+      if (drop.contains(ev.target) || ev.target === input || (pencil && pencil.contains(ev.target))) return;
+      closeDrop();
+    };
+    // Next task, so the tap that opened the list does not immediately close it again.
+    setTimeout(() => {
+      if (!outsideClose) return;
+      document.addEventListener('pointerdown', outsideClose, true);
+      document.addEventListener('mousedown', outsideClose, true);
+    }, 0);
+  }
   function commitTyping() { input.readOnly = true; closeDrop(); commit(input.value.trim()); }
 
   // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
@@ -185,6 +209,7 @@ function setupNameCombo(field, cfg) {
     }
     drop.classList.add('open');
     ncPlace(drop);
+    watchOutside();
   }
 
   // showAll on open: the field is pre-filled with the current name, so filtering by it would
