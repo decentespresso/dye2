@@ -42,11 +42,18 @@ const ctx = { coffeeName: 'Ethiopia Guji', grinderModel: 'EG-1' };
 const emitted = new Set();
 SKIN_LOCATIONS.forEach(({ id }) => skinSurfaces(id, ctx).forEach((s) => {
   if (s.action) emitted.add(s.action.view);
+  // The info row carries its actions one level down, on the cells.
+  (s.cells || []).forEach((c) => { if (c.action) emitted.add(c.action.view); });
 }));
 assert.deepEqual([...emitted].sort(), Object.keys(views).sort(), 'every emitted view has a route');
 // Both destinations are actually reachable from some location -- a route no surface emits is
 // dead code, and a name with no route is a dead tap.
 assert.ok(emitted.has('beans') && emitted.has('grinder'), 'both pages are reachable');
+// Every location that draws a name draws a tappable one -- the whole point of the feature.
+SKIN_LOCATIONS.filter(({ id }) => id !== 'off').forEach(({ id }) => {
+  const taps = skinSurfaces(id, ctx).flatMap((s) => [s.action, ...(s.cells || []).map((c) => c.action)]).filter(Boolean);
+  assert.ok(taps.length, `${id} has at least one tap target`);
+});
 
 // 302 with no body: the redirect carries everything, and each page keeps its own URL so its
 // relative links and its history.back() still work.

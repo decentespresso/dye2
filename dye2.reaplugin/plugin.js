@@ -9081,7 +9081,8 @@ window.addEventListener('pageshow', async function(e) {
 				};
 				const cells = stripItems(strip).filter((id) => !(id in names) || names[id]).map((id) => id in names ? {
 					label: id === "coffee" ? "Coffee" : "Grinder",
-					text: names[id]
+					text: names[id],
+					action: id === "coffee" ? OPEN_BEANS : OPEN_GRINDER
 				} : {
 					cell: id,
 					...(id === "waterTemp" || id === "weight") && { goal: false },

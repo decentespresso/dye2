@@ -64,18 +64,21 @@ export function skinSurfaces(location: unknown, ctx: any, strip?: unknown): any[
                 action: coffee ? OPEN_BEANS : OPEN_GRINDER }];
     case "strip": {
       const names: Record<string, string> = { coffee, grinder };
-      // No action here: `shot-strip` cells take none (plugin-surfaces.js parseStrip keeps only
-      // cell/label/text/colour), so the info row's names are display-only however the rest of
-      // the surfaces behave. Users who want a tappable name need one of the other locations.
       // A name with nothing loaded is left out, like the tile surfaces. `row` lays the cells out
       // like the stock row (its flow, gap and grey labels); Water and Weight drop the "/ goal"
       // the stock row never shows, and Weight sits at the right edge as it does there.
       // An older Streamline ignores layout/goal/end and lays the same cells on its grid.
+      // Our own two cells are tap targets like the names in every other location; the stock
+      // cells beside them (Water, Steam, Tank, Clock, Weight) are Streamline's readings, not
+      // ours, so they stay inert. A cell action is open/call only -- an older Streamline that
+      // does not know about cell actions drops the field and still draws the reading
+      // (plugin-surfaces.js parseStripCell), so this needs no version check.
       const cells: any[] = stripItems(strip)
         .filter((id) => !(id in names) || names[id])
         .map((id) =>
           id in names
-            ? { label: id === "coffee" ? "Coffee" : "Grinder", text: names[id] }
+            ? { label: id === "coffee" ? "Coffee" : "Grinder", text: names[id],
+                action: id === "coffee" ? OPEN_BEANS : OPEN_GRINDER }
             : { cell: id, ...((id === "waterTemp" || id === "weight") && { goal: false }), ...(id === "weight" && { end: true }) },
         );
       return cells.length ? [{ id: "names", kind: "shot-strip", show: "always", layout: "row", cells }] : [];

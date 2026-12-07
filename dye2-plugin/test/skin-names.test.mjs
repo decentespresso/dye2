@@ -29,9 +29,11 @@ assert.deepEqual(row.cells[2], { cell: "waterTemp", goal: false });
 const some = skinSurfaces("strip", { coffeeName: "Kenya" }, ["clock", "grinder", "coffee", "clock", "bogus"])[0].cells;
 assert.deepEqual(some.map((c) => c.cell || c.label), ["clock", "Coffee"]);
 assert.deepEqual(skinSurfaces("strip", ctx, []), []);
-// The info row's cells carry no action -- shot-strip cells cannot hold one, so a name there
-// stays display-only and must not grow a field the skin would drop.
-assert.deepEqual(row.cells.filter((c) => "action" in c), []);
+// The info row's own two cells are tap targets too (Streamline gained cell actions in
+// plugin-surfaces 03c75b9); its built-in readings are not ours to make tappable.
+assert.deepEqual(row.cells.map((c) => c.action), [BEANS, GRINDER, ...Array(5).fill(undefined)]);
+assert.deepEqual(skinSurfaces("strip", ctx, ["grinder", "coffee"])[0].cells.map((c) => c.action),
+  [GRINDER, BEANS], "the action follows the name, not the slot");
 // Recipe A -> B: the answer follows whatever context is live now.
 assert.equal(skinSurfaces("tile-line", { coffeeName: "Kenya", grinderModel: "Niche" })[0].text, "Kenya");
 console.log("skin-names: ok");
