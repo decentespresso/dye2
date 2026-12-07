@@ -287,3 +287,21 @@ console.log('ok   the recipe rail shows the whole library, slotted first');
   assert.ok(!code.includes("'/api/v1/plugins/dye2.reaplugin/changed'"), 'and not the http route');
 }
 console.log('ok   the dashboard opens the changed socket on the websocket route');
+
+// 11. The Last Shot column's Beans and Grinder readouts are tap targets into the same two
+// pages the Next Shot column links to. Both are rewritten by renderLastShot on every step,
+// so the listeners must sit on the persistent container (innerHTML replaces only children)
+// and be wired once from wireDashboardControls -- a handler no one calls is dead code.
+{
+  const code = stripComments(dash);
+  const fn = code.slice(code.indexOf('function setupLastShotLinks()'));
+  const body = fn.slice(0, fn.indexOf('\n}\n'));
+  assert.ok(/dye-shot-beans[\s\S]*?'bean-picker'/.test(body), 'the beans readout opens the bean picker');
+  assert.ok(/dye-shot-grinder[\s\S]*?'grinders'/.test(body), 'the grinder readout opens the grinders page');
+  assert.ok(code.includes('setupLastShotLinks();'), 'and the wiring actually runs');
+  // cursor-pointer is the affordance the page's other tap targets use; without it these
+  // two read as the plain text they used to be.
+  assert.ok(/id="dye-shot-beans"[^>]*cursor-pointer/.test(dash), 'beans readout looks tappable');
+  assert.ok(/id="dye-shot-grinder"[^>]*cursor-pointer/.test(dash), 'grinder readout looks tappable');
+}
+console.log('ok   the Last Shot beans and grinder open their pickers');

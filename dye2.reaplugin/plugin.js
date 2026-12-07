@@ -6477,13 +6477,13 @@ function shotWeights(shot) {
         <div class="flex flex-col gap-[14px] shrink-0">
           <div id="dye-shot-profile" class="text-[var(--text-primary)] font-semibold text-[24px] leading-[1.2] truncate">—</div>
           <div id="dye-shot-stats" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
-          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate">—</div>
+          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate cursor-pointer" title="Choose beans for the next shot">—</div>
         </div>
 
         <div class="h-[2px] bg-[var(--profile-button-outline-color)] shrink-0"></div>
 
         <div class="flex flex-col gap-[14px] shrink-0">
-          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
+          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
           <div class="flex items-center gap-[24px]">
             <div id="dye-shot-barista" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
             <div class="flex items-center gap-[8px]" id="dye-star-rating">
@@ -8416,6 +8416,22 @@ function setupBeanCard() {
   card.addEventListener('click', () => { window.location.href = 'bean-picker'; });
 }
 
+// The Last Shot column's Beans and Grinder readouts open the same two pages the Next Shot
+// column's Beans card and Grind label do -- they were the only coffee/grinder names on the
+// page that weren't tappable, which reads as inconsistent when the ones opposite them are.
+// Both pages write the LIVE workflow (next shot), not the shot being reviewed: bean-picker's
+// confirm PUTs context.coffeeName/coffeeRoaster/beanBatchId, a grinder tap on /grinders PUTs
+// context.grinderId/grinderModel/grinderSetting + extras.rpm. Returning re-reads it either
+// way -- bean-picker routes to 'dashboard' (full load), /grinders' DONE does history.back()
+// and the pageshow 'wake' handler below re-reads the workflow on a bfcache restore.
+// No ?return= for the same reason setupBeanCard needs none.
+function setupLastShotLinks() {
+  document.getElementById('dye-shot-beans')
+    ?.addEventListener('click', () => { window.location.href = 'bean-picker'; });
+  document.getElementById('dye-shot-grinder')
+    ?.addEventListener('click', () => { window.location.href = 'grinders'; });
+}
+
 // Tapping the Next Shot profile name opens the full picker. No ?return= — the picker's
 // own confirm writes profile into the live workflow, which is exactly what Next Shot
 // reads, so renderNextShot shows the new title when we land back here.
@@ -8699,6 +8715,7 @@ function wireDashboardControls() {
   setupDeleteShot();
   setupDoseControls();
   setupBeanCard();
+  setupLastShotLinks();
   setupProfileName();
   setupGrindLabel();
   setupBasketField();
