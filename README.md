@@ -1,6 +1,6 @@
 # DYE2
 
-DYE2 (Describe Your Espresso) is a plugin for [Decaid](https://github.com/decentespresso/decaid) — the tablet software for Decent Espresso machines. It manages coffee beans, roast batches, grinders and equipment, and adds a shot dashboard, auto-favourites and recipe editing on top of the stock DYE workflow.
+DYE2 (Describe Your Espresso) is a plugin for [Decaid](https://github.com/decentespresso/decaid) — the tablet software for Decent Espresso machines. It manages coffee beans, roast batches, grinders and equipment, and adds a shot dashboard, auto-favourites and recipe editing on top of the stock DYE workflow. It also puts the loaded coffee and grinder on Streamline's own main page, where tapping a name opens its picker.
 
 **This repo is the source of truth for DYE2.** Decaid downloads the latest DYE2 release when it builds and ships it as an asset; nothing here is edited inside Decaid's tree.
 
@@ -138,7 +138,8 @@ DYE2 declares 22 `api` entries, 21 http and one websocket; three are shown. Not 
 
 | Kind | Ids |
 |---|---|
-| HTML pages (15) | `dashboard`, `grinders`, `equipment`, `grinder-picker`, `basket-picker`, `bean-picker`, `roasters`, `add-bean`, `profile-picker`, `edit-shot`, `auto-favs`, `auto-fav-edit`, `recipe-edit`, `select-recipe`, `bc-import` |
+| HTML pages (16) | `dashboard`, `grinders`, `equipment`, `grinder-picker`, `basket-picker`, `bean-picker`, `roasters`, `add-bean`, `profile-picker`, `edit-shot`, `auto-favs`, `auto-fav-edit`, `recipe-edit`, `select-recipe`, `bc-import`, `display-settings` (where the Streamline main-page surfaces go) |
+| Redirect (1) | `ui` — the only route the skin's `open` action can reach, so a name tapped on Streamline's main page comes through here and is redirected to the bean or grinder picker (`utils/skin-names.ts`) |
 | JSON endpoints (5) | `selection` (GET the derived selection; POST is a compat shim), `record` (POST), `save-recipe` (POST), `recent-favs` (GET, recomputes recent auto-favourites), `skin` (GET, Streamline surface discovery: `{"version":1,"surfaces":[],"live":{"endpoint":"changed"}}`) |
 | Asset (1) | `echarts` — the vendored ECharts bundle as JavaScript |
 | WebSocket (1) | `changed` — a "re-read" push, `{"what":"workflow"}` |

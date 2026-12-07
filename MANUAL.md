@@ -14,18 +14,19 @@ then jump to **"How do I…?"** whenever you want to do something specific.
 1. [What DYE2 can do](#what-dye2-can-do)
 2. [Getting DYE2 on the tablet](#getting-dye2-on-the-tablet)
 3. [Your first five minutes](#your-first-five-minutes)
-4. [The dashboard](#the-dashboard)
-5. [How do I…?](#how-do-i)
-6. [Your coffee library](#your-coffee-library)
-7. [Grinders, baskets and other equipment](#grinders-baskets-and-other-equipment)
-8. [Recipes](#recipes)
-9. [Favourites](#favourites)
-10. [Editing a shot you already pulled](#editing-a-shot-you-already-pulled)
-11. [Importing from Beanconqueror](#importing-from-beanconqueror)
-12. [Visualizer](#visualizer)
-13. [Handy habits](#handy-habits)
-14. [Things that don't work yet](#things-that-dont-work-yet)
-15. [Glossary](#glossary)
+4. [On Streamline's main page](#on-streamlines-main-page)
+5. [The dashboard](#the-dashboard)
+6. [How do I…?](#how-do-i)
+7. [Your coffee library](#your-coffee-library)
+8. [Grinders, baskets and other equipment](#grinders-baskets-and-other-equipment)
+9. [Recipes](#recipes)
+10. [Favourites](#favourites)
+11. [Editing a shot you already pulled](#editing-a-shot-you-already-pulled)
+12. [Importing from Beanconqueror](#importing-from-beanconqueror)
+13. [Visualizer](#visualizer)
+14. [Handy habits](#handy-habits)
+15. [Things that don't work yet](#things-that-dont-work-yet)
+16. [Glossary](#glossary)
 
 ---
 
@@ -36,6 +37,8 @@ then jump to **"How do I…?"** whenever you want to do something specific.
 - **Find old shots fast.** Search by coffee, roaster, grinder, profile or rating.
 - **Plan your next shot.** Set the dose, drink weight, grind, RPM, profile, beans, basket,
   barista and drinker, all from one screen.
+- **See it on Streamline's own main page.** Your loaded coffee and grinder, where you choose
+  to put them — and tap a name there to change it.
 - **Save recipes.** Keep your favourite drinks as recipes and load one with a single tap.
 - **Get automatic favourites.** DYE2 watches your shot history and suggests the
   coffee + profile + grinder combinations you use and rate the most.
@@ -86,6 +89,28 @@ setups you like as **recipes**.
 
 ---
 
+## On Streamline's main page
+
+DYE2 can show the coffee and grinder you have loaded on Streamline's own main page, so you
+can see what's in the hopper without opening DYE2 at all. **Tap a coffee or grinder name
+there and its picker opens**, the same one DYE2 uses.
+
+Choose where it goes on the dashboard: `DYE Settings ⌃` → **Main Page Display**. Each choice
+is drawn as a live preview of the real page, so you can see it before you keep it:
+
+| Choice | What you get |
+| --- | --- |
+| `Off` | Nothing is added. |
+| `Under tile labels` | Coffee under the `Dose` label, grinder under the `Grind` label. |
+| `Under tile values` | Small pills under the `Dose` and `Grind` values. |
+| `Header button` | One button in the header: the coffee, with the grinder under it. |
+| `Info row` | Your own info row. Tick the items you want and use the up/down buttons to order them: `Coffee`, `Grinder`, `Water`, `Steam`, `Tank`, `Clock`, `Weight`. |
+
+`Steam`, `Tank` and `Clock` come from Streamline itself; on an older Streamline those three
+are simply left out of the row.
+
+---
+
 ## The dashboard
 
 ![The DYE2 dashboard](docs/manual-images/dashboard.jpg)
@@ -104,12 +129,12 @@ The dashboard is split down the middle:
 | `‹` and `›` | Step to older (`‹`) and newer (`›`) shots. Your whole history is reachable; older shots load as you get to them, so there may be a short pause now and then. Going past the oldest shot loops back to the newest. |
 | The magnifying glass | Opens the **shot search** (see "…find an old shot"). A small dot appears on it while a search is active. |
 | `All Shots` / `Same Beans` | Switches between every shot and only the shots made with the same coffee as the one on screen. **The button shows the mode you are in now.** |
-| Profile, drink, time, ratio, beans, grinder, barista, drinker | A read-only summary of that shot. To change any of it, use `Edit Shot`. |
+| Profile, drink, time, ratio, beans, grinder, barista, drinker | A summary of that shot. To change what the shot *recorded*, use `Edit Shot`. Tapping the **beans** or the **grinder** here is a shortcut for your **next** shot: it opens that picker and what you choose goes into the right half, not into the old shot. |
 | The five stars | Tap one to rate the shot. **It saves straight away.** |
 | `Read Note` | Shows the note saved with that shot. Greyed out if there's no note. |
 | `Edit Shot` | Opens the full shot editor. |
 | The `⌃` beside `Edit Shot` | A small menu with `Delete Shot` (asks first, **cannot be undone**). |
-| `DYE Settings ⌃` | Opens **Favourites**, **Recipes** or **Equipment**. |
+| `DYE Settings ⌃` | Opens **Favourites**, **Recipes**, **Equipment** or **Main Page Display**. |
 | `Visualizer ⌃` | `Upload to Visualizer` and `Visualizer Settings`. A green tick means you're logged in. |
 
 ### Right: Next Shot Planning
@@ -127,7 +152,7 @@ next shot.
 | `Grind` / `RPM` | Your grind setting and the grinder's speed. `−`/`+` move grind by 0.1 and RPM by 1. If your grinder has a minimum and maximum saved, the buttons stay inside that range. |
 | `Beans` | The coffee and its roaster. Tap to pick another coffee. |
 | `Basket` | The filter basket. Tap to pick another basket. |
-| `Barista` / `Drinker` | Tap and type a name. Names you've used before appear in a list underneath. |
+| `Barista` / `Drinker` | Tap the field for the names you've used before and pick one, or tap the **pencil** to type a new one. The list filters as you type, and closes if you tap anywhere else. |
 | `Add Note` | A note for the **next** shot. After you pull it, `Read Note` on the left shows it. |
 | History icon (top right) | **Undo.** Puts back the values you had before your last change. Tap again to redo. |
 | Clipboard icon (top right) | **Copy the shot on the left** into this panel — the quickest way to repeat a shot. |
@@ -298,12 +323,18 @@ itself stays as it was. When you've dialled in something you want to keep, long-
 recipe's button on the Streamline strip and choose **Save changes** — only the values you
 actually changed are written to the recipe.
 
+While a loaded recipe and your live settings have drifted apart, that recipe's button shows a
+small `*` — on the dashboard and on the Streamline strip. It's just a reminder that there is
+something to save; loading the recipe again, or saving the changes into it, clears it.
+
 ### Editing a recipe
 
 ![The recipe editor](docs/manual-images/recipe-editor.jpg)
 
 - **Left side** — recipe name, the coffee (**Assign Bean**; `See All Beans` for the full
   list), the profile (**Assign Profile**; `See All Profiles`), beverage, barista and drinker.
+  Beverage, barista and drinker offer what you've typed before: tap the field to pick, or the
+  pencil to type something new.
 - **Right side ("Dashboard Variables")** — dose, drink, brew temperature, steam, flush, hot
   water, grinder, grind, RPM, feed rate, basket and equipment.
 - **Machine Settings** (tap to open, at the bottom on the right) — steam temperature, milk
@@ -375,6 +406,8 @@ Tap `Edit Shot` on the dashboard.
 - **Left** — dose, drink, TDS and extraction yield (EY), and the coffee (tap it to change it).
 - **Right** — grinder, grind setting, RPM, feed rate, basket, equipment, barista, drinker,
   drinker notes (tap the pencil to write) and the star rating.
+- **Barista** and **Drinker** work as they do on the dashboard: tap for the names you've used
+  before, or the pencil to type a new one.
 - `‹ ›` in the top right move to another shot. Unlike the dashboard, they stop at the ends.
 
 Along the bottom:
