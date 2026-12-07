@@ -1,6 +1,6 @@
 // The user's real recipe shapes (device-bugs plan, FIX 2.1): does the `*` flip?
 import assert from 'node:assert/strict';
-import { recipeModified, deriveSelection } from '../src/utils/workflow-record.ts';
+import { recipeModified, deriveSelection, withMachineSettings, machineFields } from '../src/utils/workflow-record.ts';
 
 const wfBase = () => ({
   context: { targetDoseWeight: 18, targetYield: 36, grinderSetting: '20.30',
@@ -48,3 +48,32 @@ for (const [label, f] of [
   ['hotWaterMl', (w) => { w.hotWaterData.volume = 200; }],
 ]) assert.equal(recipeModified(legacy(), mk(f)), true, `legacy: ${label} moved -> modified`);
 console.log('ok   recipeModified / deriveSelection flip for the real recipe shapes');
+
+// The DE1-only flush pair (dye2: permanent ` *` on the tablet). No workflow carries flushTemp /
+// flushFlow — they are read from GET /machine/settings and overlaid (DE1_ONLY) — and the arm the
+// plugin takes at apply time holds the overlaid values. Comparing that arm against the raw
+// workflow's rinseData is comparing two different things: on the tablet the DE1 reported
+// flushTemp 25 while the live workflow's rinseData.targetTemperature was 90, so flushTempC read
+// as "moved since arming" from the apply's own first event and the pill starred for good.
+{
+  const de1 = { flushTemp: 25, flushFlow: 6 };
+  const live = wfBase();                       // rinseData.targetTemperature 25 here...
+  live.rinseData = { targetTemperature: 90, duration: 17, flow: 6 };   // ...90 as Decaid serves it
+  const armed = { ...machineFields(withMachineSettings(wfBase(), de1)), basketId: null };
+  assert.equal(armed.flushTempC, 25, 'the arm holds the DE1 value, not the workflow rinse temp');
+
+  assert.equal(
+    recipeModified(slotless(), withMachineSettings(live, de1), armed), false,
+    'overlaid live workflow: nothing moved, so no star',
+  );
+  // What the bug looked like, kept as the reason the overlay is not optional.
+  assert.equal(
+    recipeModified(slotless(), live, armed), true,
+    'raw workflow vs an overlaid arm: flushTempC reads as moved',
+  );
+  // A real flush change still stars a recipe that holds flushS.
+  const moved = withMachineSettings(live, { flushTemp: 25, flushFlow: 6 });
+  moved.rinseData = { ...moved.rinseData, duration: 25 };
+  assert.equal(recipeModified(legacy(), moved, armed), true, 'a held flush time still stars');
+}
+console.log('recipe-modified-real: ok');

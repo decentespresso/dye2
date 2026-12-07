@@ -15932,7 +15932,7 @@ bcInit();
 			const [recipes, favourites] = await Promise.all([known || kv("recipes"), kv("autoFavourites")]);
 			const hist = await recipeFor(recipeIdOf(wf), recipes);
 			const armed = baseline && baseline.id === recipeIdOf(wf) ? baseline.armedMachine : null;
-			return deriveSelection(wf, {
+			return deriveSelection(armed ? withMachineSettings(wf, await readMachineSettings(fetch, API)) : wf, {
 				recipes: hist ? recipes.concat(hist) : recipes,
 				favourites
 			}, armed);

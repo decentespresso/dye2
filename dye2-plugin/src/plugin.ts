@@ -112,7 +112,15 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     const [recipes, favourites] = await Promise.all([known || kv("recipes"), kv("autoFavourites")]);
     const hist = await recipeFor(recipeIdOf(wf), recipes);
     const armed = baseline && baseline.id === recipeIdOf(wf) ? baseline.armedMachine : null;
-    return deriveSelection(wf, { recipes: hist ? recipes.concat(hist) : recipes, favourites }, armed);
+    // Compare like for like. The arm above and the record path (workflow-record.ts
+    // recordWorkflow) both hold the DE1's own flush pair, overlaid from GET /machine/settings,
+    // because no workflow carries it (DE1_ONLY). Deriving off the raw workflow matched that arm
+    // against wf.rinseData instead, which is a different number on a real machine — on the
+    // tablet, DE1 flushTemp 25 against rinseData.targetTemperature 90 — so flushTempC read as
+    // "moved since arming" from the apply's own first event and every recipe pill wore a
+    // permanent ` *`.
+    const full = armed ? withMachineSettings(wf, await readMachineSettings(fetch, API)) : wf;
+    return deriveSelection(full, { recipes: hist ? recipes.concat(hist) : recipes, favourites }, armed);
   }
 
   // Apply-time baselines for record (dye2#23 adoption, brewC rule), keyed by the recipeId seen.
