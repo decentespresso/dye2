@@ -566,7 +566,14 @@ export async function resolveRecipeFromHistory(
   const data = await res.json();
   const items: AnyRecord[] = Array.isArray(data) ? data : (data && data.items) || [];
   const shot = items.find((s) => s && recipeIdOf(s.workflow) === recipeId);
-  return shot ? { id: recipeId, dashboardVariables: recipeFields(shot.workflow), workflow: shot.workflow } : null;
+  if (!shot) return null;
+  // Without the DE1-only pair. No workflow carries flushTemp / flushFlow (DE1_ONLY), so what
+  // sits in a shot's rinseData is not the machine's flush setting, and it cannot be compared
+  // against the overlaid live workflow the star is derived from (plugin.ts derive) — leaving it
+  // in put a permanent ` *` on every recipe resolved from history, with no KV row to clear it.
+  const dashboardVariables = recipeFields(shot.workflow);
+  for (const k of Object.keys(DE1_ONLY)) delete dashboardVariables[k];
+  return { id: recipeId, dashboardVariables, workflow: shot.workflow };
 }
 
 const GENERIC_PROFILE = /^(default|advanced|custom|profile|new|untitled)$/i;

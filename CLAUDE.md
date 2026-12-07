@@ -28,7 +28,7 @@ cd dye2-plugin
 npm run build    # vite (runs Tailwind itself) → ../dye2.reaplugin/plugin.js
 npm run serve    # dev server on :4444 + watch build; proxies /api/v1/* to localhost:8080
 npm run dev      # the watch build alone
-npm test         # 24 suites under test/ (the list lives in package.json)
+npm test         # 38 suites under test/ (the list lives in package.json)
 ```
 
 `dye2.reaplugin/` is generated **and committed** — rebuild and commit it with any source

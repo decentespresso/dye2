@@ -830,10 +830,14 @@ function applyDialing(d) {
 
 function setupControls() {
   // Shot nav
+  // flushNameCombos first: the blur commit is deferred 150ms, so a name still being typed when
+  // the arrow is tapped would otherwise land on the shot paged TO, not the one it was typed on.
   document.getElementById('es-prev-btn')?.addEventListener('click', () => {
+    flushNameCombos();
     if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
   });
   document.getElementById('es-next-btn')?.addEventListener('click', () => {
+    flushNameCombos();
     if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
   });
 

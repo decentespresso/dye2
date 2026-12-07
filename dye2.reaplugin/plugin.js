@@ -1038,7 +1038,15 @@ async function getRecipes() { return kvGetArray('recipes'); }
 // ponytail: still stops at 1000 shots; a names endpoint if history outgrows it.
 let namesScanPromise = null;
 function namesScan() {
-  if (!namesScanPromise) namesScanPromise = scanNames().catch(e => { namesScanPromise = null; throw e; });
+  if (!namesScanPromise) {
+    namesScanPromise = scanNames()
+      // A scan that never reached the shots must not be the answer for the rest of the page's
+      // life: scanNames catches its own requests and reports the failure by resolving null, so
+      // without this the memo pinned one unlucky request (a busy bridge at page load) and every
+      // combo stayed on its cached list until the next navigation.
+      .then(r => { if (r.baristaName == null) namesScanPromise = null; return r; })
+      .catch(e => { namesScanPromise = null; throw e; });
+  }
   return namesScanPromise;
 }
 async function scanNames() {
@@ -1068,20 +1076,17 @@ async function scanNames() {
   (await recipes).forEach(r => { if (r) { add('baristaName', r.barista); add('drinkerName', r.drinker); } });
   const out = {};
   for (const key of ['baristaName', 'drinkerName']) {
-    out[key] = [...seen[key].values()];
-    // Names are additive: fold in what this device already had so one unreachable request
-    // (bridge down mid-scan) cannot shrink the list, and only cache a scan that reached the
-    // shots at all — caching [] from a failed scan would blank every combo's instant list.
-    if (first != null) {
-      const merged = out[key].slice();
-      const lower = {};
-      merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
-      cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
-      out[key] = merged;
-      try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
-    } else {
-      out[key] = null;   // nothing authoritative to report; the combo keeps its seeded list
-    }
+    // Names are additive: fold in what this device already had, so one unreachable request
+    // cannot shrink the list. Cached either way — with the shots down the scan still collected
+    // every name the saved recipes carry, and dropping those left combos emptier than before.
+    const merged = [...seen[key].values()];
+    const lower = {};
+    merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
+    cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
+    try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
+    // null reports "the shots were unreachable, nothing authoritative here" — the caller keeps
+    // its seeded list and asks again later (namesScan drops the memo for the same reason).
+    out[key] = first != null ? merged : null;
   }
   return out;
 }
@@ -1092,12 +1097,24 @@ async function distinctNames(key) {
 }
 
 // The names this device saw last time, readable with no await at all, so a combo can paint its
-// list on the tap and swap in the fresh one when distinctNames() returns.
+// list on the tap and swap in the fresh one when distinctNames() returns. Reads edit-shot's
+// pre-combo stores too: names typed there that no shot carries are only in those keys.
+const LEGACY_NAME_STORES = { baristaName: 'dye_baristaNames', drinkerName: 'dye_drinkerNames' };
 function cachedNames(key) {
-  try {
-    const v = JSON.parse(localStorage.getItem('dye_names_' + key) || '[]');
-    return Array.isArray(v) ? v : [];
-  } catch (e) { return []; }
+  const out = [], seen = {};
+  const read = (k) => {
+    if (!k) return [];
+    try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  };
+  for (const list of [read('dye_names_' + key), read(LEGACY_NAME_STORES[key])]) {
+    list.forEach(n => {
+      const t = typeof n === 'string' ? n.trim() : '';
+      const lk = t.toLowerCase();
+      if (t && !seen[lk]) { seen[lk] = 1; out.push(t); }
+    });
+  }
+  return out;
 }
 
 // Remember a name the moment it is typed, so it is in the list before any shot carries it.
@@ -5694,7 +5711,10 @@ function setupNameCombo(field, cfg) {
   function fresh() {
     if (ncCache[field]) return null;
     return (cfg.load ? cfg.load() : Promise.resolve([]))
-      .then(l => { ncCache[field] = merge(l, seedList()); return ncCache[field]; })
+      // null = the scan could not reach the shots (dev-api distinctNames). Caching that would
+      // freeze the field on its seed for the rest of the page; leave the cache empty so the
+      // next open asks again.
+      .then(l => { if (!l) return null; ncCache[field] = merge(l, seedList()); return ncCache[field]; })
       .catch(() => null);
   }
   // A tap anywhere that is not the list, the field or its pencil closes the list. Registered
@@ -5722,22 +5742,40 @@ function setupNameCombo(field, cfg) {
       document.addEventListener('mousedown', outsideClose, true);
     }, 0);
   }
-  function commitTyping() { input.readOnly = true; closeDrop(); commit(input.value.trim()); }
+  // Removed here, not only when it fires: the blur commit (below) left one attached per edit,
+  // and each later click outside the field re-ran the commit.
+  let outsideTyping = null;
+  function dropOutsideTyping() {
+    if (!outsideTyping) return;
+    document.removeEventListener('click', outsideTyping);
+    outsideTyping = null;
+  }
+  function commitTyping() {
+    dropOutsideTyping();
+    input.readOnly = true;
+    closeDrop();
+    commit(input.value.trim());
+  }
 
   // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
   // first and ignore the rest of the same tap (a second event within 600ms).
-  let lastTap = 0;
+  let lastTap = 0, lastTapEl = null;
   function onTap(el, fn) {
     const handler = (ev) => {
       ev.preventDefault();
       const now = Date.now();
-      if (now - lastTap < 600) return;
-      lastTap = now;
+      // Per element, not per clock: collapsing every tap inside 600ms also swallowed the next
+      // deliberate one (pick a name, then the pencil to correct it).
+      if (el === lastTapEl && now - lastTap < 600) return;
+      lastTap = now; lastTapEl = el;
       // The click this tap still produces would land on whatever is under the finger once the
-      // drop has closed: swallow it.
-      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
+      // drop has closed: swallow that ONE click and stop listening. Holding the listener for
+      // the full 450ms ate the next tap too — pick a name, tap SAVE, nothing happened — so the
+      // timeout is only the backstop for a tap that produces no click at all.
+      const stop = () => { document.removeEventListener('click', swallow, true); clearTimeout(timer); };
+      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); stop(); };
       document.addEventListener('click', swallow, true);
-      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
+      const timer = setTimeout(stop, 450);
       fn(ev);
     };
     el.addEventListener('pointerdown', handler);
@@ -5752,12 +5790,13 @@ function setupNameCombo(field, cfg) {
     if (!keep) input.value = '';
     input.focus();
     if (keep) input.select();
-    setTimeout(() => document.addEventListener('click', function outside(ev2) {
-      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
-        commitTyping();
-        document.removeEventListener('click', outside);
-      }
-    }), 0);
+    setTimeout(() => {
+      dropOutsideTyping();
+      outsideTyping = (ev2) => {
+        if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) commitTyping();
+      };
+      document.addEventListener('click', outsideTyping);
+    }, 0);
   }
 
   function render(opts, q) {
@@ -5806,7 +5845,10 @@ function setupNameCombo(field, cfg) {
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
   input.addEventListener('blur', () => setTimeout(() => { if (!input.readOnly) commitTyping(); }, 150));
   ncPending.push(() => { if (!input.readOnly) commitTyping(); });
-  fresh();   // warm the list while the page is still settling, so the first tap is instant
+  // No warm-up scan here on purpose: the seed is what makes the first tap instant, and warming
+  // pulled up to 1000 shot summaries (each carrying a whole profile) through the bridge while
+  // the page was still loading and the machine was possibly mid-shot. The scan now starts on
+  // the first open, in the background, behind the seeded list.
 }
 // Render a value into the field. A re-render mid-edit would eat what is being typed, so a
 // field that is not readonly (i.e. has the keyboard) is left alone.
@@ -10526,10 +10568,14 @@ function applyDialing(d) {
 
 function setupControls() {
   // Shot nav
+  // flushNameCombos first: the blur commit is deferred 150ms, so a name still being typed when
+  // the arrow is tapped would otherwise land on the shot paged TO, not the one it was typed on.
   document.getElementById('es-prev-btn')?.addEventListener('click', () => {
+    flushNameCombos();
     if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
   });
   document.getElementById('es-next-btn')?.addEventListener('click', () => {
+    flushNameCombos();
     if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
   });
 
@@ -15822,11 +15868,14 @@ bcInit();
 		if (!res.ok) return null;
 		const data = await res.json();
 		const shot = (Array.isArray(data) ? data : data && data.items || []).find((s) => s && recipeIdOf(s.workflow) === recipeId);
-		return shot ? {
+		if (!shot) return null;
+		const dashboardVariables = recipeFields(shot.workflow);
+		for (const k of Object.keys(DE1_ONLY)) delete dashboardVariables[k];
+		return {
 			id: recipeId,
-			dashboardVariables: recipeFields(shot.workflow),
+			dashboardVariables,
 			workflow: shot.workflow
-		} : null;
+		};
 	}
 	var GENERIC_PROFILE = /^(default|advanced|custom|profile|new|untitled)$/i;
 	var MONTHS = [

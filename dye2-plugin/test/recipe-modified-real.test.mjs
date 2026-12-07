@@ -1,6 +1,6 @@
 // The user's real recipe shapes (device-bugs plan, FIX 2.1): does the `*` flip?
 import assert from 'node:assert/strict';
-import { recipeModified, deriveSelection, withMachineSettings, machineFields } from '../src/utils/workflow-record.ts';
+import { recipeModified, deriveSelection, withMachineSettings, machineFields, resolveRecipeFromHistory } from '../src/utils/workflow-record.ts';
 
 const wfBase = () => ({
   context: { targetDoseWeight: 18, targetYield: 36, grinderSetting: '20.30',
@@ -76,4 +76,27 @@ console.log('ok   recipeModified / deriveSelection flip for the real recipe shap
   moved.rinseData = { ...moved.rinseData, duration: 25 };
   assert.equal(recipeModified(legacy(), moved, armed), true, 'a held flush time still stars');
 }
+// A recipe whose KV row is gone is rebuilt from the shot that carried its id, and its
+// dashboardVariables come from that shot's own workflow -- raw, never overlaid. Keeping the
+// DE1-only flush pair in there put a permanent ` *` on it the moment the live workflow was
+// overlaid for comparison, with no row left for a save to clear.
+{
+  const de1 = { flushTemp: 25, flushFlow: 6 };
+  const shotWf = wfBase();
+  shotWf.rinseData = { targetTemperature: 90, duration: 17, flow: 6 };
+  shotWf.context.extras.dye.recipeId = 'hist-1';
+  const fakeFetch = async () => ({ ok: true, status: 200, json: async () => ({ items: [{ workflow: shotWf }] }) });
+  const row = await resolveRecipeFromHistory(fakeFetch, 'hist-1', 'http://x/api/v1');
+  assert.ok(row, 'the shot carrying the id resolves a row');
+  for (const k of ['flushTempC', 'flushFlowMls']) {
+    assert.ok(!(k in row.dashboardVariables), k + ' is not the shot\'s to report');
+  }
+  const live = { ...shotWf };
+  const armed = { ...machineFields(withMachineSettings(shotWf, de1)), basketId: null };
+  assert.equal(recipeModified(row, withMachineSettings(live, de1), armed), false, 'history row: no star');
+  // The flush TIME is a real workflow field, so a move in it still stars the row.
+  const moved = withMachineSettings({ ...live, rinseData: { ...live.rinseData, duration: 25 } }, de1);
+  assert.equal(recipeModified(row, moved, armed), true, 'a moved flush time still stars');
+}
+
 console.log('recipe-modified-real: ok');

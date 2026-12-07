@@ -117,7 +117,10 @@ function setupNameCombo(field, cfg) {
   function fresh() {
     if (ncCache[field]) return null;
     return (cfg.load ? cfg.load() : Promise.resolve([]))
-      .then(l => { ncCache[field] = merge(l, seedList()); return ncCache[field]; })
+      // null = the scan could not reach the shots (dev-api distinctNames). Caching that would
+      // freeze the field on its seed for the rest of the page; leave the cache empty so the
+      // next open asks again.
+      .then(l => { if (!l) return null; ncCache[field] = merge(l, seedList()); return ncCache[field]; })
       .catch(() => null);
   }
   // A tap anywhere that is not the list, the field or its pencil closes the list. Registered
@@ -145,22 +148,40 @@ function setupNameCombo(field, cfg) {
       document.addEventListener('mousedown', outsideClose, true);
     }, 0);
   }
-  function commitTyping() { input.readOnly = true; closeDrop(); commit(input.value.trim()); }
+  // Removed here, not only when it fires: the blur commit (below) left one attached per edit,
+  // and each later click outside the field re-ran the commit.
+  let outsideTyping = null;
+  function dropOutsideTyping() {
+    if (!outsideTyping) return;
+    document.removeEventListener('click', outsideTyping);
+    outsideTyping = null;
+  }
+  function commitTyping() {
+    dropOutsideTyping();
+    input.readOnly = true;
+    closeDrop();
+    commit(input.value.trim());
+  }
 
   // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
   // first and ignore the rest of the same tap (a second event within 600ms).
-  let lastTap = 0;
+  let lastTap = 0, lastTapEl = null;
   function onTap(el, fn) {
     const handler = (ev) => {
       ev.preventDefault();
       const now = Date.now();
-      if (now - lastTap < 600) return;
-      lastTap = now;
+      // Per element, not per clock: collapsing every tap inside 600ms also swallowed the next
+      // deliberate one (pick a name, then the pencil to correct it).
+      if (el === lastTapEl && now - lastTap < 600) return;
+      lastTap = now; lastTapEl = el;
       // The click this tap still produces would land on whatever is under the finger once the
-      // drop has closed: swallow it.
-      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
+      // drop has closed: swallow that ONE click and stop listening. Holding the listener for
+      // the full 450ms ate the next tap too — pick a name, tap SAVE, nothing happened — so the
+      // timeout is only the backstop for a tap that produces no click at all.
+      const stop = () => { document.removeEventListener('click', swallow, true); clearTimeout(timer); };
+      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); stop(); };
       document.addEventListener('click', swallow, true);
-      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
+      const timer = setTimeout(stop, 450);
       fn(ev);
     };
     el.addEventListener('pointerdown', handler);
@@ -175,12 +196,13 @@ function setupNameCombo(field, cfg) {
     if (!keep) input.value = '';
     input.focus();
     if (keep) input.select();
-    setTimeout(() => document.addEventListener('click', function outside(ev2) {
-      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
-        commitTyping();
-        document.removeEventListener('click', outside);
-      }
-    }), 0);
+    setTimeout(() => {
+      dropOutsideTyping();
+      outsideTyping = (ev2) => {
+        if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) commitTyping();
+      };
+      document.addEventListener('click', outsideTyping);
+    }, 0);
   }
 
   function render(opts, q) {
@@ -229,7 +251,10 @@ function setupNameCombo(field, cfg) {
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
   input.addEventListener('blur', () => setTimeout(() => { if (!input.readOnly) commitTyping(); }, 150));
   ncPending.push(() => { if (!input.readOnly) commitTyping(); });
-  fresh();   // warm the list while the page is still settling, so the first tap is instant
+  // No warm-up scan here on purpose: the seed is what makes the first tap instant, and warming
+  // pulled up to 1000 shot summaries (each carrying a whole profile) through the bridge while
+  // the page was still loading and the machine was possibly mid-shot. The scan now starts on
+  // the first open, in the background, behind the seeded list.
 }
 // Render a value into the field. A re-render mid-edit would eat what is being typed, so a
 // field that is not readonly (i.e. has the keyboard) is left alone.

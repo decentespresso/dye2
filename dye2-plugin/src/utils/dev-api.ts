@@ -573,7 +573,15 @@ async function getRecipes() { return kvGetArray('recipes'); }
 // ponytail: still stops at 1000 shots; a names endpoint if history outgrows it.
 let namesScanPromise = null;
 function namesScan() {
-  if (!namesScanPromise) namesScanPromise = scanNames().catch(e => { namesScanPromise = null; throw e; });
+  if (!namesScanPromise) {
+    namesScanPromise = scanNames()
+      // A scan that never reached the shots must not be the answer for the rest of the page's
+      // life: scanNames catches its own requests and reports the failure by resolving null, so
+      // without this the memo pinned one unlucky request (a busy bridge at page load) and every
+      // combo stayed on its cached list until the next navigation.
+      .then(r => { if (r.baristaName == null) namesScanPromise = null; return r; })
+      .catch(e => { namesScanPromise = null; throw e; });
+  }
   return namesScanPromise;
 }
 async function scanNames() {
@@ -603,20 +611,17 @@ async function scanNames() {
   (await recipes).forEach(r => { if (r) { add('baristaName', r.barista); add('drinkerName', r.drinker); } });
   const out = {};
   for (const key of ['baristaName', 'drinkerName']) {
-    out[key] = [...seen[key].values()];
-    // Names are additive: fold in what this device already had so one unreachable request
-    // (bridge down mid-scan) cannot shrink the list, and only cache a scan that reached the
-    // shots at all — caching [] from a failed scan would blank every combo's instant list.
-    if (first != null) {
-      const merged = out[key].slice();
-      const lower = {};
-      merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
-      cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
-      out[key] = merged;
-      try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
-    } else {
-      out[key] = null;   // nothing authoritative to report; the combo keeps its seeded list
-    }
+    // Names are additive: fold in what this device already had, so one unreachable request
+    // cannot shrink the list. Cached either way — with the shots down the scan still collected
+    // every name the saved recipes carry, and dropping those left combos emptier than before.
+    const merged = [...seen[key].values()];
+    const lower = {};
+    merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
+    cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
+    try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
+    // null reports "the shots were unreachable, nothing authoritative here" — the caller keeps
+    // its seeded list and asks again later (namesScan drops the memo for the same reason).
+    out[key] = first != null ? merged : null;
   }
   return out;
 }
@@ -627,12 +632,24 @@ async function distinctNames(key) {
 }
 
 // The names this device saw last time, readable with no await at all, so a combo can paint its
-// list on the tap and swap in the fresh one when distinctNames() returns.
+// list on the tap and swap in the fresh one when distinctNames() returns. Reads edit-shot's
+// pre-combo stores too: names typed there that no shot carries are only in those keys.
+const LEGACY_NAME_STORES = { baristaName: 'dye_baristaNames', drinkerName: 'dye_drinkerNames' };
 function cachedNames(key) {
-  try {
-    const v = JSON.parse(localStorage.getItem('dye_names_' + key) || '[]');
-    return Array.isArray(v) ? v : [];
-  } catch (e) { return []; }
+  const out = [], seen = {};
+  const read = (k) => {
+    if (!k) return [];
+    try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  };
+  for (const list of [read('dye_names_' + key), read(LEGACY_NAME_STORES[key])]) {
+    list.forEach(n => {
+      const t = typeof n === 'string' ? n.trim() : '';
+      const lk = t.toLowerCase();
+      if (t && !seen[lk]) { seen[lk] = 1; out.push(t); }
+    });
+  }
+  return out;
 }
 
 // Remember a name the moment it is typed, so it is in the list before any shot carries it.
