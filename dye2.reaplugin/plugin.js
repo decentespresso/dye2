@@ -1029,23 +1029,86 @@ async function getRecipes() { return kvGetArray('recipes'); }
 
 // Barista / Drinker names used before — saved recipes plus shot history — for the name combos.
 // Case-insensitive: "Mark" and "mark" keep the first seen.
-async function distinctNames(key) {
-  const out = new Map();
-  const add = (n) => { const t = typeof n === 'string' ? n.trim() : ''; if (t && !out.has(t.toLowerCase())) out.set(t.toLowerCase(), t); };
-  const recipeKey = key === 'baristaName' ? 'barista' : 'drinker';
-  (await getRecipes().catch(() => [])).forEach(r => add(r && r[recipeKey]));
-  // Decaid clamps limit to 100 (shots_handler.dart), so page through.
-  // ponytail: stops at 1000 shots (10 requests); a names endpoint or KV cache if history outgrows it.
-  for (let offset = 0; offset < 1000; offset += 100) {
-    const res = await getShots({ limit: 100, offset }).catch(() => null);
+//
+// Speed matters here: this is what a name dropdown waits on. Both keys come out of ONE pass,
+// memoised for the life of the page, and the shot pages (Decaid caps a page at 100,
+// shots_handler.dart) are fetched in parallel off the first page's \`total\` — a page with two
+// combos used to run two scans of ten sequential round trips each, which is seconds of empty
+// dropdown on the tablet.
+// ponytail: still stops at 1000 shots; a names endpoint if history outgrows it.
+let namesScanPromise = null;
+function namesScan() {
+  if (!namesScanPromise) namesScanPromise = scanNames().catch(e => { namesScanPromise = null; throw e; });
+  return namesScanPromise;
+}
+async function scanNames() {
+  const seen = { baristaName: new Map(), drinkerName: new Map() };
+  const add = (key, n) => {
+    const t = typeof n === 'string' ? n.trim() : '';
+    if (t && !seen[key].has(t.toLowerCase())) seen[key].set(t.toLowerCase(), t);
+  };
+  const recipes = getRecipes().catch(() => []);
+  const scan = (res) => {
     const items = Array.isArray(res) ? res : ((res && res.items) || []);
     items.forEach(s => {
       const ctx = (s.workflow && s.workflow.context) || {};
-      add(ctx[key] || (s.metadata && s.metadata[recipeKey]));
+      const meta = s.metadata || {};
+      add('baristaName', ctx.baristaName || meta.barista);
+      add('drinkerName', ctx.drinkerName || meta.drinker);
     });
-    if (items.length < 100) break;
+    return items.length;
+  };
+  const first = await getShots({ limit: 100 }).catch(() => null);
+  const got = scan(first);
+  const reported = first && first.total != null ? Number(first.total) : (got === 100 ? 1000 : 0);
+  const total = Math.min(reported || 0, 1000);
+  const rest = [];
+  for (let offset = 100; offset < total; offset += 100) rest.push(getShots({ limit: 100, offset }).catch(() => null));
+  (await Promise.all(rest)).forEach(scan);
+  (await recipes).forEach(r => { if (r) { add('baristaName', r.barista); add('drinkerName', r.drinker); } });
+  const out = {};
+  for (const key of ['baristaName', 'drinkerName']) {
+    out[key] = [...seen[key].values()];
+    // Names are additive: fold in what this device already had so one unreachable request
+    // (bridge down mid-scan) cannot shrink the list, and only cache a scan that reached the
+    // shots at all — caching [] from a failed scan would blank every combo's instant list.
+    if (first != null) {
+      const merged = out[key].slice();
+      const lower = {};
+      merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
+      cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
+      out[key] = merged;
+      try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
+    } else {
+      out[key] = null;   // nothing authoritative to report; the combo keeps its seeded list
+    }
   }
-  return [...out.values()];
+  return out;
+}
+// null when the scan could not reach the shots — the caller keeps whatever it already had.
+async function distinctNames(key) {
+  const all = await namesScan();
+  return all[key];
+}
+
+// The names this device saw last time, readable with no await at all, so a combo can paint its
+// list on the tap and swap in the fresh one when distinctNames() returns.
+function cachedNames(key) {
+  try {
+    const v = JSON.parse(localStorage.getItem('dye_names_' + key) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+
+// Remember a name the moment it is typed, so it is in the list before any shot carries it.
+function rememberCachedName(key, v) {
+  const t = typeof v === 'string' ? v.trim() : '';
+  if (!t) return;
+  const list = cachedNames(key);
+  if (!list.some(n => String(n).toLowerCase() === t.toLowerCase())) {
+    list.push(t);
+    try { localStorage.setItem('dye_names_' + key, JSON.stringify(list)); } catch (e) {}
+  }
 }
 
 async function getRecipe(id) {
@@ -5533,6 +5596,201 @@ initializeDyeAddBean().catch(e => console.error('initializeDyeAddBean failed:', 
 		};
 	}
 	//#endregion
+	//#region src/utils/name-combo.ts
+	var nameComboCss = `
+  .nc-row { display: flex; align-items: center; gap: 30px; }
+  .nc-label { font-size: 24px; font-weight: 700; color: var(--mimoja-blue); flex-shrink: 0; }
+  .nc-combo { position: relative; flex: 1; min-width: 0; }
+  .nc-box {
+    display: flex; align-items: center; gap: 12px; min-width: 0;
+    border: 2px solid var(--box-border); background: var(--box-color);
+    height: var(--nc-h, 81px); padding: 0 15px 0 22px;
+  }
+  .nc-box:focus-within { border-color: var(--mimoja-blue); }
+  .nc-input {
+    flex: 1; min-width: 0; border: none; height: 100%;
+    font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
+    color: var(--text-primary); background: transparent; outline: none;
+  }
+  .nc-pencil { flex-shrink: 0; opacity: 0.55; cursor: pointer; background: none; border: none; padding: 0; }
+  .nc-pencil:hover { opacity: 1; }
+  .nc-drop {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+    z-index: 60; max-height: 300px; overflow-y: auto;
+    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
+    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .nc-drop.open { display: block; }
+  .nc-drop.nc-up { top: auto; bottom: calc(100% + 4px); }
+  .nc-opt {
+    padding: 14px 18px; font-size: 22px; color: var(--text-primary); cursor: pointer;
+    border-bottom: 1px solid var(--profile-button-outline-color);
+  }
+  .nc-opt:last-child { border-bottom: none; }
+  .nc-opt:hover { background: var(--bgmain-color); }
+  .nc-empty { padding: 14px 18px; font-size: 20px; color: var(--text-primary-disabled); }
+`;
+	var pencilSvg = lucideIcon("pencil", 26, "var(--text-primary-disabled)", 2);
+	/** One labelled combo row. `id` prefixes `-input` / `-drop` / `-pencil`. */
+	function nameComboHtml(id, label, opts = {}) {
+		const lw = opts.labelWidth ? `width:${opts.labelWidth}` : "";
+		const h = opts.height ? `--nc-h:${opts.height}` : "";
+		return `<div class="nc-row" style="${opts.rowStyle || ""}">
+    <span class="nc-label" style="${lw}">${label}</span>
+    <div class="nc-combo">
+      <div class="nc-box" style="${h}">
+        <input id="${id}-input" class="nc-input" type="text" placeholder="${opts.placeholder || label}" autocomplete="off" readonly />
+        <button class="nc-pencil" id="${id}-pencil">${pencilSvg}</button>
+      </div>
+      <div id="${id}-drop" class="nc-drop"></div>
+    </div>
+  </div>`;
+	}
+	var nameComboScript = `
+const ncCache = {};
+// One committer per combo on the page; each is a no-op unless its field is mid-typing. A page
+// that saves on a button press calls flushNameCombos() first: the blur commit runs on a 150ms
+// delay (it has to lose the race to a pick's mousedown), and navigating away inside that
+// window would drop what was typed.
+const ncPending = [];
+function flushNameCombos() { ncPending.forEach(f => { try { f(); } catch (e) {} }); }
+function ncPlace(drop) {
+  drop.classList.remove('nc-up');
+  drop.style.maxHeight = '';
+  const box = drop.parentElement.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const below = vh - box.bottom - 12, above = box.top - 12;
+  const want = Math.min(300, drop.scrollHeight);
+  if (below < want && above > below) { drop.classList.add('nc-up'); drop.style.maxHeight = Math.max(140, Math.min(300, above)) + 'px'; }
+  else drop.style.maxHeight = Math.max(140, Math.min(300, below)) + 'px';
+}
+function setupNameCombo(field, cfg) {
+  const input = document.getElementById(field + '-input');
+  const drop  = document.getElementById(field + '-drop');
+  const pencil = document.getElementById(field + '-pencil');
+  if (!input || !drop) return;
+  // A name settled on now belongs in this page's list, before any shot carries it.
+  const commit = (v) => {
+    if (v && ncCache[field] && !ncCache[field].some(n => String(n).toLowerCase() === v.toLowerCase())) ncCache[field].push(v);
+    if (cfg.onCommit) cfg.onCommit(v);
+  };
+
+  // Shown straight away from seed(), then topped up when load() lands. Without the seed the
+  // list waits on a full shot scan, which on the tablet is seconds of nothing happening.
+  function seedList() {
+    try { return (cfg.seed && cfg.seed()) || []; } catch (e) { return []; }
+  }
+  function seeded() { return ncCache[field] || seedList(); }
+  // Union, not replacement: the seed holds names typed on this device that no shot carries yet,
+  // and a scan that fails (bridge down) must not read as "there are no names".
+  function merge(a, b) {
+    const out = [], seen = {};
+    [a, b].forEach(list => (list || []).forEach(n => {
+      const k = String(n).toLowerCase();
+      if (n && !seen[k]) { seen[k] = 1; out.push(n); }
+    }));
+    return out;
+  }
+  function fresh() {
+    if (ncCache[field]) return null;
+    return (cfg.load ? cfg.load() : Promise.resolve([]))
+      .then(l => { ncCache[field] = merge(l, seedList()); return ncCache[field]; })
+      .catch(() => null);
+  }
+  function closeDrop() { drop.classList.remove('open'); }
+  function commitTyping() { input.readOnly = true; closeDrop(); commit(input.value.trim()); }
+
+  // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
+  // first and ignore the rest of the same tap (a second event within 600ms).
+  let lastTap = 0;
+  function onTap(el, fn) {
+    const handler = (ev) => {
+      ev.preventDefault();
+      const now = Date.now();
+      if (now - lastTap < 600) return;
+      lastTap = now;
+      // The click this tap still produces would land on whatever is under the finger once the
+      // drop has closed: swallow it.
+      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
+      document.addEventListener('click', swallow, true);
+      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
+      fn(ev);
+    };
+    el.addEventListener('pointerdown', handler);
+    el.addEventListener('mousedown', handler);
+  }
+  // Hand the keyboard over: readonly off and focus inside the tap's own gesture, which is what
+  // lets the WebView raise the IME at all. keep=true leaves the current value in place (the
+  // pencil edits what is there; "+ New…" starts empty).
+  function beginTyping(keep) {
+    closeDrop();
+    input.readOnly = false;   // before focus(), in this same gesture task
+    if (!keep) input.value = '';
+    input.focus();
+    if (keep) input.select();
+    setTimeout(() => document.addEventListener('click', function outside(ev2) {
+      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
+        commitTyping();
+        document.removeEventListener('click', outside);
+      }
+    }), 0);
+  }
+
+  function render(opts, q) {
+    const s = (q || '').trim().toLowerCase();
+    const list = s ? opts.filter(o => String(o).toLowerCase().includes(s)) : opts;
+    drop.innerHTML = '';
+    const newRow = document.createElement('div');
+    newRow.className = 'nc-opt';
+    newRow.textContent = '＋ New…';
+    onTap(newRow, () => beginTyping(false));
+    drop.appendChild(newRow);
+    if (!list.length) {
+      const e = document.createElement('div');
+      e.className = 'nc-empty';
+      e.textContent = opts.length ? 'No matches' : 'No previous entries';
+      drop.appendChild(e);
+    } else {
+      list.slice(0, 50).forEach(o => {
+        const el = document.createElement('div');
+        el.className = 'nc-opt';
+        el.textContent = o;
+        // onTap (not click) so the pick lands before the input's blur closes the drop.
+        onTap(el, () => { input.value = o; input.readOnly = true; closeDrop(); commit(o); });
+        drop.appendChild(el);
+      });
+    }
+    drop.classList.add('open');
+    ncPlace(drop);
+  }
+
+  // showAll on open: the field is pre-filled with the current name, so filtering by it would
+  // hide every other option exactly when the user wants to see the list.
+  function open(showAll) {
+    const q = showAll ? '' : input.value;
+    render(seeded(), q);
+    const p = fresh();
+    if (p) p.then(l => { if (l && drop.classList.contains('open')) render(l, input.readOnly ? '' : input.value); });
+  }
+
+  // The pencil is the direct route to the keyboard: the field itself is readonly so a tap on
+  // it opens the pick-list, and reaching "+ New…" through that list was the only way to type.
+  if (pencil) onTap(pencil, () => { if (input.readOnly) beginTyping(true); });
+  input.addEventListener('click', () => { if (input.readOnly) open(true); });
+  input.addEventListener('input', () => open(false));
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+  input.addEventListener('blur', () => setTimeout(() => { if (!input.readOnly) commitTyping(); }, 150));
+  ncPending.push(() => { if (!input.readOnly) commitTyping(); });
+  fresh();   // warm the list while the page is still settling, so the first tap is instant
+}
+// Render a value into the field. A re-render mid-edit would eat what is being typed, so a
+// field that is not readonly (i.e. has the keyboard) is left alone.
+function setNameCombo(field, v) {
+  const input = document.getElementById(field + '-input');
+  if (input && input.readOnly) input.value = v || '';
+}
+`;
+	//#endregion
 	//#region src/utils/shot-paging.ts
 	/**
 	* Shot history paging for the dashboard, as a browser-side script string.
@@ -6209,6 +6467,7 @@ function shotWeights(shot) {
 	//#endregion
 	//#region src/pages/dashboard.ts
 	var styles$6 = `
+  ${nameComboCss}
   /* The Undo and Clipboard buttons are the two legacy base64 PNGs from utils/icons.ts, so
      their near-black glyph is baked into the image and no token can reach it — in dark mode
      both buttons simply vanished. brightness(0) flattens whatever shade the PNG holds to
@@ -6661,19 +6920,17 @@ function shotWeights(shot) {
             <span class="font-bold text-[24px] text-[var(--mimoja-blue)] w-[69px] shrink-0">Basket</span>
             <span id="dye-basket-name" class="font-semibold text-[24px] text-[var(--text-primary)] truncate">—</span>
           </div>
-          <div class="flex items-center gap-[30px]">
-            <div id="dye-barista-field" class="flex items-center gap-[12px] dye-name-combo cursor-pointer">
-              <span class="font-bold text-[24px] text-[var(--mimoja-blue)]">Barista</span>
-              <span id="dye-next-barista" class="font-normal text-[24px] text-[var(--text-primary)]">—</span>
-              <input id="dye-next-barista-input" class="dye-name-input" style="display:none" autocomplete="off" />
-              <div id="dye-next-barista-drop" class="dye-name-drop"></div>
-            </div>
-            <div id="dye-drinker-field" class="flex items-center gap-[12px] dye-name-combo cursor-pointer">
-              <span class="font-bold text-[24px] text-[var(--mimoja-blue)]">Drinker</span>
-              <span id="dye-next-drinker" class="font-normal text-[24px] text-[var(--text-primary)]">—</span>
-              <input id="dye-next-drinker-input" class="dye-name-input" style="display:none" autocomplete="off" />
-              <div id="dye-next-drinker-drop" class="dye-name-drop"></div>
-            </div>
+          <!-- Barista / Drinker: the recipe-edit name combo (name-combo.ts), at the row
+               height this card has room for. -->
+          <div class="flex items-center gap-[18px]">
+            ${nameComboHtml("dye-next-barista", "Barista", {
+			height: "60px",
+			rowStyle: "flex:1;min-width:0;gap:12px"
+		})}
+            ${nameComboHtml("dye-next-drinker", "Drinker", {
+			height: "60px",
+			rowStyle: "flex:1;min-width:0;gap:12px"
+		})}
             <button id="dye-add-note-btn" class="border-2 border-[var(--mimoja-blue)] text-[var(--mimoja-blue)] rounded-[8px] px-[16px] py-[1px] leading-[1.2] font-semibold text-[24px] cursor-pointer whitespace-nowrap ml-auto">
               Add Note
             </button>
@@ -6767,6 +7024,7 @@ function shotWeights(shot) {
 `;
 	}
 	var pageScript$7 = `
+${nameComboScript}
 ${enjoymentScaleScript}
 ${recordedShotScript}
 ${shotWeightsScript}
@@ -7804,10 +8062,8 @@ function renderNextShot() {
   const basketNameEl = document.getElementById('dye-basket-name');
   if (basketNameEl) basketNameEl.textContent = (ctx.extras && ctx.extras.basketName) || '— Select Basket';
 
-  const baristaEl = document.getElementById('dye-next-barista');
-  const drinkerEl = document.getElementById('dye-next-drinker');
-  if (baristaEl) baristaEl.textContent = ctx.baristaName || ctx.barista || '—';
-  if (drinkerEl) drinkerEl.textContent = ctx.drinkerName || ctx.drinker || '—';
+  setNameCombo('dye-next-barista', ctx.baristaName || ctx.barista || '');
+  setNameCombo('dye-next-drinker', ctx.drinkerName || ctx.drinker || '');
 
   renderRecipePills(wf);
 }
@@ -8465,83 +8721,27 @@ function setupBasketField() {
 
 // distinctNames(key) lives in dev-api.ts (shared with recipe-edit).
 
-// Tap Barista / Drinker on Next Shot to pick a previous name or type a new one. Swaps the
-// value for an input the way the auto-fav-edit rows do, then writes the whole workflow
-// back (not a partial context) so nothing else in it can be dropped by the round trip.
-function setupNameField(fieldId, valueId, ctxKey) {
-  const field = document.getElementById(fieldId);
-  const value = document.getElementById(valueId);
-  const input = document.getElementById(valueId + '-input');
-  const drop  = document.getElementById(valueId + '-drop');
-  if (!field || !value || !input || !drop) return;
-
-  let cache = null;
-  async function options() {
-    if (!cache) { try { cache = await distinctNames(ctxKey); } catch (e) { cache = []; } }
-    return cache;
-  }
-  // showAll on open: the input is pre-filled with the current name, so filtering by it
-  // would hide every other option exactly when the user wants to see the list.
-  async function openDrop(showAll) {
-    const q = showAll ? '' : (input.value || '').trim().toLowerCase();
-    const opts = (await options()).filter(o => !q || String(o).toLowerCase().includes(q));
-    drop.innerHTML = '';
-    if (!opts.length) {
-      const e = document.createElement('div');
-      e.className = 'dye-name-empty';
-      e.textContent = 'No previous entries';
-      drop.appendChild(e);
-    } else {
-      opts.slice(0, 50).forEach(o => {
-        const el = document.createElement('div');
-        el.className = 'dye-name-opt';
-        el.textContent = o;
-        // mousedown, not click: the pick has to land before the input's blur closes the drop.
-        el.addEventListener('mousedown', (ev) => { ev.preventDefault(); input.value = o; commit(); });
-        drop.appendChild(el);
-      });
-    }
-    drop.classList.add('open');
-  }
-  function close() {
-    drop.classList.remove('open');
-    input.style.display = 'none';
-    value.style.display = '';
-  }
-  function begin() {
-    if (input.style.display !== 'none') return;
-    input.value = value.textContent === '—' ? '' : value.textContent;
-    value.style.display = 'none';
-    input.style.display = '';
-    input.focus();
-    input.select();
-    openDrop(true);
-  }
-  async function commit() {
-    const v = input.value.trim();
-    close();
-    if (!currentWorkflow) return;
-    currentWorkflow.context = currentWorkflow.context || {};
-    currentWorkflow.context[ctxKey] = v || null;
-    markDye(currentWorkflow.context, [ctxKey]);
-    renderNextShot();
-    cache = null;   // a name entered now should appear in the list next time
-    try { await pushWorkflow(); }
-    catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
-  }
-
-  // pointerdown, not click: focus has to land in the gesture that put the finger down.
-  // Waiting for the synthesized click costs ~100 ms before the IME is even asked (measured
-  // on the tablet: finger -> focus 105 ms, then a further 256 ms for the keyboard). begin()
-  // returns early once the input is showing, so the trailing click is a no-op.
-  field.addEventListener('pointerdown', (e) => { if (e.target !== input) begin(); });
-  input.addEventListener('input', () => openDrop(false));
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); commit(); }
-    else if (e.key === 'Escape') { close(); }
+// Tap Barista / Drinker on Next Shot for the names used before, or the pencil to type a new
+// one — the shared combo (name-combo.ts). Writes the whole workflow back (not a partial
+// context) so nothing else in it can be dropped by the round trip.
+let nameFlushing = false;
+function setupNextShotName(field, ctxKey) {
+  setupNameCombo(field, {
+    seed: () => cachedNames(ctxKey),
+    load: () => distinctNames(ctxKey),
+    onCommit: async (v) => {
+      if (!currentWorkflow) return;
+      currentWorkflow.context = currentWorkflow.context || {};
+      if ((currentWorkflow.context[ctxKey] || '') === (v || '')) return;   // nothing to push
+      currentWorkflow.context[ctxKey] = v || null;
+      markDye(currentWorkflow.context, [ctxKey]);
+      rememberCachedName(ctxKey, v);
+      renderNextShot();
+      if (nameFlushing) return;   // DONE is about to push the whole workflow itself
+      try { await pushWorkflow(); }
+      catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
+    },
   });
-  // Let a dropdown mousedown win the race before blur tears the editor down.
-  input.addEventListener('blur', () => setTimeout(() => { if (input.style.display !== 'none') commit(); }, 150));
 }
 
 function setupClipboardPaste() {
@@ -8669,6 +8869,11 @@ function setupBottomButtons() {
   if (cancelBtn) cancelBtn.addEventListener('click', async () => { await dashboardReady; leaveDashboard(); });
   if (doneBtn) doneBtn.addEventListener('click', async () => {
     await dashboardReady;
+    // Fold a half-typed barista/drinker in first, and let this one push carry it rather than
+    // the combo's own (which would land a second identical PUT).
+    nameFlushing = true;
+    flushNameCombos();
+    nameFlushing = false;
     if (currentWorkflow) { try { await pushWorkflow(); } catch (e) { console.warn(e); } }
     leaveDashboard();
   });
@@ -8729,8 +8934,8 @@ function wireDashboardControls() {
   setupProfileName();
   setupGrindLabel();
   setupBasketField();
-  setupNameField('dye-barista-field', 'dye-next-barista', 'baristaName');
-  setupNameField('dye-drinker-field', 'dye-next-drinker', 'drinkerName');
+  setupNextShotName('dye-next-barista', 'baristaName');
+  setupNextShotName('dye-next-drinker', 'drinkerName');
   setupClipboardPaste();
   setupBottomButtons();
   setupReadNote();
@@ -9482,6 +9687,7 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 	//#endregion
 	//#region src/pages/edit-shot.ts
 	var styles$4 = `
+  ${nameComboCss}
   ${stepperCss()}
   .edit-divider { height: 2px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   .edit-label { font-weight: 700; font-size: 24px; color: var(--mimoja-blue); }
@@ -9651,9 +9857,15 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
       ${expandFieldHtml("es-equipment", "Equipment")}
       <div class="edit-divider"></div>
 
-      <!-- Barista / Drinker -->
-      ${expandFieldHtml("es-barista", "Barista")}
-      ${expandFieldHtml("es-drinker", "Drinker")}
+      <!-- Barista / Drinker: the recipe-edit name combo (name-combo.ts) -->
+      ${nameComboHtml("es-barista", "Barista", {
+			labelWidth: "120px",
+			height: "72px"
+		})}
+      ${nameComboHtml("es-drinker", "Drinker", {
+			labelWidth: "120px",
+			height: "72px"
+		})}
 
       <!-- Drinker Notes -->
       <div class="flex items-center gap-[18px]">
@@ -9730,6 +9942,7 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 `;
 	}
 	var pageScript$5 = `
+${nameComboScript}
 ${enjoymentScaleScript}
 ${recordedShotScript}
 ${shotWeightsScript}
@@ -9872,53 +10085,8 @@ function wfctx() {
   return currentShot.workflow.context;
 }
 
-// Tap a text display (barista / drinker) to edit it inline.
-function makeTextEditable(displayId, onCommit) {
-  const el = document.getElementById(displayId);
-  if (!el || el.querySelector('input')) return;
-  const prev = el.textContent === '—' ? '' : el.textContent;
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.value = prev;
-  input.style.cssText = 'width:100%;font:inherit;border:1px solid var(--mimoja-blue);border-radius:8px;background:var(--input-bg);color:inherit;outline:none;padding:4px 8px';
-  el.textContent = '';
-  el.appendChild(input);
-  input.focus(); input.select();
-  let done = false;
-  const commit = (apply) => {
-    if (done) return; done = true;
-    const v = input.value.trim();
-    el.textContent = (apply ? v : prev) || '—';
-    if (apply) onCommit(v);
-  };
-  input.addEventListener('keydown', ev => {
-    if (ev.key === 'Enter') { ev.preventDefault(); commit(true); }
-    else if (ev.key === 'Escape') { ev.preventDefault(); commit(false); }
-  });
-  input.addEventListener('blur', () => commit(true));
-}
-
-// Remembered barista/drinker names: past shots (already loaded) ∪ ones typed on this device.
-function rememberedNames(storeKey, ctxKeys) {
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
-  const set = new Set(saved);
-  allShots.forEach(s => {
-    const c = (s.workflow && s.workflow.context) || {};
-    for (const k of ctxKeys) if (c[k]) set.add(c[k]);
-  });
-  return [...set].filter(Boolean).sort((a, b) => a.localeCompare(b));
-}
-
-function rememberName(storeKey, v) {
-  if (!v) return;
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
-  if (!list.includes(v)) { list.push(v); localStorage.setItem(storeKey, JSON.stringify(list)); }
-}
-
 // ── Equipment: free text, rows remembered in the plugin KV store ('equipment' key).
-// Kept out of rememberedNames/localStorage on purpose — the list is shared across
+// Kept out of localStorage on purpose — the list is shared across
 // devices and readable by the skin, so it lives in the same KV table as baskets.
 // A shot can carry MULTIPLE equipment rows (RDT, WDT, dosing ring, ...), stored as
 // parallel annotations.extras.equipmentIds/equipmentNames arrays.
@@ -10063,33 +10231,6 @@ function openEquipmentDropdown() {
 }
 
 // Expand button → dropdown of remembered names (＋ New… falls back to inline typing).
-function openNameDropdown(fieldId, storeKey, ctxKeys, onPick) {
-  const textEl = document.getElementById(fieldId + '-text');
-  if (!textEl) return;
-  const box = textEl.parentElement;
-  const existing = box.querySelector('.dye-name-dropdown');
-  if (existing) { existing.remove(); return; }  // toggle off
-  box.style.position = 'relative';
-  const dd = document.createElement('div');
-  dd.className = 'dye-name-dropdown';
-
-  const pick = (v) => { textEl.textContent = v || '—'; onPick(v); rememberName(storeKey, v); };
-  const rows = [{ label: '＋ New…', act: () => makeTextEditable(fieldId + '-text', v => { onPick(v); rememberName(storeKey, v); }) }];
-  rememberedNames(storeKey, ctxKeys).forEach(n => rows.push({ label: n, act: () => pick(n) }));
-
-  rows.forEach(r => {
-    const row = document.createElement('div');
-    row.className = 'read-from-item';
-    row.textContent = r.label;
-    row.addEventListener('click', (e) => { e.stopPropagation(); dd.remove(); r.act(); });
-    dd.appendChild(row);
-  });
-  box.appendChild(dd);
-  setTimeout(() => document.addEventListener('click', function close(ev) {
-    if (!dd.contains(ev.target)) { dd.remove(); document.removeEventListener('click', close); }
-  }), 0);
-}
-
 // Full-page nav to a picker loses this page's unsaved edits, so stash the working shot
 // (+ index + a return flag) first; initEditShot rehydrates it and applies the picker's pick.
 function goToPicker(url) {
@@ -10225,10 +10366,8 @@ function renderShot(shot) {
   // several rows (RDT, WDT, dosing ring, ...), joined for display.
   renderEquipmentText();
 
-  const baristaEl = document.getElementById('es-barista-text');
-  if (baristaEl) baristaEl.textContent = ctx.baristaName || ctx.barista || '—';
-  const drinkerEl = document.getElementById('es-drinker-text');
-  if (drinkerEl) drinkerEl.textContent = ctx.drinkerName || ctx.drinker || '—';
+  setNameCombo('es-barista', ctx.baristaName || ctx.barista || '');
+  setNameCombo('es-drinker', ctx.drinkerName || ctx.drinker || '');
 
   // The drinker note, or the pre-shot note when none was saved (recorded-shot.ts).
   const notes = shotNote(shot);
@@ -10449,22 +10588,17 @@ function setupControls() {
   document.getElementById('es-equip-values-cancel')?.addEventListener('click', closeEquipmentValuesEditor);
   document.getElementById('es-equip-values-save')?.addEventListener('click', saveEquipmentValues);
 
-  // Barista / Drinker → expand shows remembered-name dropdown; tapping the text types a new one.
-  const setBarista = v => { wfctx().baristaName = v; };
-  document.getElementById('es-barista-expand')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openNameDropdown('es-barista', 'dye_baristaNames', ['baristaName', 'barista'], setBarista);
+  // Barista / Drinker: tap for the list of names used before, pencil to type a new one.
+  setupNameCombo('es-barista', {
+    seed: () => cachedNames('baristaName'),
+    load: () => distinctNames('baristaName'),
+    onCommit: v => { wfctx().baristaName = v; rememberCachedName('baristaName', v); },
   });
-  document.getElementById('es-barista-text')?.addEventListener('click', () =>
-    makeTextEditable('es-barista-text', v => { setBarista(v); rememberName('dye_baristaNames', v); }));
-
-  const setDrinker = v => { wfctx().drinkerName = v; };
-  document.getElementById('es-drinker-expand')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openNameDropdown('es-drinker', 'dye_drinkerNames', ['drinkerName', 'drinker'], setDrinker);
+  setupNameCombo('es-drinker', {
+    seed: () => cachedNames('drinkerName'),
+    load: () => distinctNames('drinkerName'),
+    onCommit: v => { wfctx().drinkerName = v; rememberCachedName('drinkerName', v); },
   });
-  document.getElementById('es-drinker-text')?.addEventListener('click', () =>
-    makeTextEditable('es-drinker-text', v => { setDrinker(v); rememberName('dye_drinkerNames', v); }));
 
   // Drinker notes → editable modal (writes annotations.espressoNotes)
   const openDrinkerNotes = () => {
@@ -10531,6 +10665,7 @@ function setupControls() {
 
   document.getElementById('es-save-btn')?.addEventListener('click', async () => {
     if (!currentShot) return;
+    flushNameCombos();   // a name still being typed is part of this save
     try {
       // PUT supports partial updates — send only the edited fields, not the heavy measurements array.
       await updateShot(currentShot.id, { annotations: currentShot.annotations || {}, workflow: currentShot.workflow });
@@ -12259,8 +12394,10 @@ const LOOKUP_SOURCES = {
   'afe-beans':   { load: async () => normList(await getBeans(), b => [b.roaster, b.name].filter(Boolean).join(' ') || b.name || b.id) },
   'afe-grinder': { load: async () => normList(await getGrinders(), g => g.model || g.name || g.id) },
   'afe-basket':  { load: async () => normList(await getBaskets(), b => b.name || b.id) },
-  'afe-barista': { load: async () => (await distinctNames('baristaName')).map(n => ({ id: n, label: n })) },
-  'afe-drinker': { load: async () => (await distinctNames('drinkerName')).map(n => ({ id: n, label: n })) },
+  // distinctNames returns null when it could not reach the shots: fall back to the names this
+  // device already cached rather than showing an empty list.
+  'afe-barista': { load: async () => ((await distinctNames('baristaName')) || cachedNames('baristaName')).map(n => ({ id: n, label: n })) },
+  'afe-drinker': { load: async () => ((await distinctNames('drinkerName')) || cachedNames('drinkerName')).map(n => ({ id: n, label: n })) },
 };
 // Profile/Beans/Grinder/Basket only ever point at a real existing row (pick-only — a new
 // one is created on its own page, not here). Barista/Drinker are free-form names, so they
@@ -12837,6 +12974,7 @@ function assignQuery(slot, returnTo) {
   ${stepperCss()}
   ${presetStripCss()}
   ${equipmentFieldCss}
+  ${nameComboCss}
   /* Figma 2396:728: fixed 270x60 pills, stroke var(--chip-stroke), text var(--chip-text) */
   .re-tab {
     width: 270px; height: 60px; border-radius: 15px;
@@ -12866,23 +13004,6 @@ function assignQuery(slot, returnTo) {
   }
   .re-input-pencil { flex-shrink: 0; opacity: 0.55; cursor: pointer; }
   .re-input-pencil:hover { opacity: 1; }
-  /* Name-lookup dropdown for Beverage / Barista / Drinker (previously entered values) */
-  .re-combo { position: relative; flex: 1; min-width: 0; }
-  /* Matches the auto-fav-edit combo dropdown style (1px outline, 12px radius, soft shadow). */
-  .re-combo-drop {
-    display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
-    z-index: 40; max-height: 300px; overflow-y: auto;
-    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
-    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  }
-  .re-combo-drop.open { display: block; }
-  .re-combo-opt {
-    padding: 14px 18px; font-size: 22px; color: var(--text-primary); cursor: pointer;
-    border-bottom: 1px solid var(--profile-button-outline-color);
-  }
-  .re-combo-opt:last-child { border-bottom: none; }
-  .re-combo-opt:hover { background: var(--bgmain-color); }
-  .re-combo-empty { padding: 14px 18px; font-size: 20px; color: var(--text-primary-disabled); }
   /* Figma 2396:757: strict 3-column grid of 60px-tall pills */
   .re-chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
   .re-chip {
@@ -13035,37 +13156,23 @@ function assignQuery(slot, returnTo) {
 
       <div class="re-divider"></div>
 
-      <div class="flex items-center gap-[30px]">
-        <span class="re-field-label">Beverage</span>
-        <div class="re-combo">
-          <div class="re-input-row">
-            <input id="re-beverage-input" class="re-input" type="text" placeholder="e.g. Cappucino" readonly />
-            <button class="re-input-pencil" id="re-beverage-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-beverage-drop" class="re-combo-drop"></div>
-        </div>
-      </div>
+      ${nameComboHtml("re-beverage", "Beverage", {
+			labelWidth: "164px",
+			placeholder: "e.g. Cappucino"
+		})}
 
       <!-- Figma 2396:820, one flat row so Barista's input sits on the same 164px label grid as
            Beverage above it: 164 label + 30 + 246 input + 68 + 87 label + 30 + 260 input = the
            885px column. The two inputs grow 246:260 rather than splitting the row in half. -->
-      <div class="flex items-center gap-[30px]">
-        <span class="re-field-label">Barista</span>
-        <div class="re-combo" style="flex:246 1 0%">
-          <div class="re-input-row">
-            <input id="re-barista-input" class="re-input" type="text" placeholder="Barista" readonly />
-            <button class="re-input-pencil" id="re-barista-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-barista-drop" class="re-combo-drop"></div>
-        </div>
-        <span class="re-field-label" style="width:87px;margin-left:38px">Drinker</span>
-        <div class="re-combo" style="flex:260 1 0%">
-          <div class="re-input-row">
-            <input id="re-drinker-input" class="re-input" type="text" placeholder="Drinker" readonly />
-            <button class="re-input-pencil" id="re-drinker-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-drinker-drop" class="re-combo-drop"></div>
-        </div>
+      <div class="flex items-center gap-[38px]">
+        ${nameComboHtml("re-barista", "Barista", {
+			labelWidth: "164px",
+			rowStyle: "flex:1;min-width:0"
+		})}
+        ${nameComboHtml("re-drinker", "Drinker", {
+			labelWidth: "87px",
+			rowStyle: "flex:1;min-width:0"
+		})}
       </div>
     </div>
 
@@ -13305,6 +13412,7 @@ function assignQuery(slot, returnTo) {
 ${presetStripScript}
 ${segmentControlScript}
 ${equipmentFieldScript}
+${nameComboScript}
 
 ${recipeStripScript}
 const STREAMLINE_ON_SVG  = ${JSON.stringify(streamlineOnSvg)};
@@ -14288,95 +14396,6 @@ async function distinctBeverages() {
   (Array.isArray(favs) ? favs : []).forEach(f => { if (f && f.beverage) seen.add(f.beverage); });
   return [...seen];
 }
-const nameComboCache = {};
-// Tapping the field opens a pick-list instead of the keyboard (the field starts
-// readonly, which the WebView won't pop a keyboard for — same trick the themed date
-// picker already uses). "+ New…" is the only path that hands the keyboard back, and only
-// for as long as it takes to type — blur returns the field to readonly/display mode.
-function setupNameCombo(field, loader) {
-  const input = document.getElementById(field + '-input');
-  const drop  = document.getElementById(field + '-drop');
-  const pencil = document.getElementById(field + '-pencil');
-  if (!input || !drop) return;
-  async function options() {
-    if (!nameComboCache[field]) { try { nameComboCache[field] = await loader(); } catch (e) { nameComboCache[field] = []; } }
-    return nameComboCache[field];
-  }
-  function closeDrop() { drop.classList.remove('open'); }
-  function commitTyping() { input.readOnly = true; closeDrop(); }
-  // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
-  // first and ignore the rest of the same tap (a second event within 600ms).
-  let lastTap = 0;
-  function onTap(el, fn) {
-    const handler = (ev) => {
-      ev.preventDefault();
-      const now = Date.now();
-      if (now - lastTap < 600) return;
-      lastTap = now;
-      // The click this tap still produces would land on whatever is under the finger once the
-      // drop has closed (it can re-open the list, or count as an "outside" click and put the
-      // field straight back to readonly): swallow it.
-      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
-      document.addEventListener('click', swallow, true);
-      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
-      fn(ev);
-    };
-    el.addEventListener('pointerdown', handler);
-    el.addEventListener('mousedown', handler);
-  }
-  // Hand the keyboard over: readonly off and focus inside the tap's own gesture, which is
-  // what lets the WebView raise the IME at all. keep=true leaves the current value in place
-  // (the pencil edits what is there; "+ New…" starts empty).
-  function beginTyping(keep) {
-    closeDrop();
-    input.readOnly = false;   // before focus(), in this same gesture task
-    if (!keep) input.value = '';
-    input.focus();
-    if (keep) input.select();
-    // A WebView may refuse a programmatic focus (no soft keyboard). If so the field is already
-    // writable and is left that way, so the user's next tap on the field itself focuses it and
-    // types; the outside-click listener below still returns it to display mode afterwards.
-    // Belt-and-braces alongside the 'blur' listener below: a tap on a plain (non-focusable)
-    // area doesn't reliably blur a focused input on every WebView, so also watch for a
-    // click anywhere outside the field itself.
-    setTimeout(() => document.addEventListener('click', function outside(ev2) {
-      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
-        commitTyping();
-        document.removeEventListener('click', outside);
-      }
-    }), 0);
-  }
-
-  async function open() {
-    if (!input.readOnly) return;   // already in "type a new value" mode — let it type, don't reopen
-    const opts = await options();
-    drop.innerHTML = '';
-    const newRow = document.createElement('div');
-    newRow.className = 're-combo-opt';
-    newRow.textContent = '＋ New…';
-    onTap(newRow, () => beginTyping(false));
-    drop.appendChild(newRow);
-    if (!opts.length) {
-      const e = document.createElement('div'); e.className = 're-combo-empty'; e.textContent = 'No previous entries'; drop.appendChild(e);
-    } else {
-      opts.slice(0, 50).forEach(o => {
-        const el = document.createElement('div'); el.className = 're-combo-opt'; el.textContent = o;
-        // pointerdown/mousedown (not click) so the pick lands before the input's blur closes the drop.
-        onTap(el, () => { input.value = o; closeDrop(); });
-        drop.appendChild(el);
-      });
-    }
-    drop.classList.add('open');
-  }
-  // The pencil is the direct route to the keyboard: the field itself is readonly so a tap on
-  // it opens the pick-list, and reaching "+ New…" through that list was the only way to type.
-  // onTap, so the focus happens on pointerdown and the IME is not waiting for the click.
-  if (pencil) onTap(pencil, () => { if (input.readOnly) beginTyping(true); });
-  input.addEventListener('click', open);
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
-  input.addEventListener('blur', () => setTimeout(commitTyping, 150));
-}
-
 function setupStreamlineToggle() {
   document.getElementById('re-show-streamline-btn')?.addEventListener('click', () => {
     showOnStreamline = !showOnStreamline;
@@ -14466,9 +14485,19 @@ async function initRecipeEdit() {
   setupMachineSection();
   setupModeToggle('re-steam-mode');
   setupModeToggle('re-hotwater-mode');
-  setupNameCombo('re-barista',  () => distinctNames('baristaName'));
-  setupNameCombo('re-drinker',  () => distinctNames('drinkerName'));
-  setupNameCombo('re-beverage', distinctBeverages);
+  // seed: the names this device already knows, so the list is on screen on the tap; load:
+  // the authoritative scan, swapped in when it lands (name-combo.ts).
+  setupNameCombo('re-barista', {
+    seed: () => cachedNames('baristaName'),
+    load: () => distinctNames('baristaName'),
+    onCommit: v => rememberCachedName('baristaName', v),
+  });
+  setupNameCombo('re-drinker', {
+    seed: () => cachedNames('drinkerName'),
+    load: () => distinctNames('drinkerName'),
+    onCommit: v => rememberCachedName('drinkerName', v),
+  });
+  setupNameCombo('re-beverage', { load: distinctBeverages });
   setupFooter();
   initEquipmentField(reEquipmentField);
   wireEquipmentValuesModal();

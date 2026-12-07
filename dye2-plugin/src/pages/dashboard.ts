@@ -1,5 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { nameComboCss, nameComboHtml, nameComboScript } from "../utils/name-combo";
 import { shotPagingScript } from "../utils/shot-paging";
 import { chartScript } from "../utils/chart";
 import { iconHistory, iconClipboard } from "../utils/icons";
@@ -10,6 +11,7 @@ import { cardLongPressScript } from "../utils/fav-card-tap";
 import { grinderLimitsScript, grindStepScript } from "../utils/grinder-form";
 
 const styles = `
+  ${nameComboCss}
   /* The Undo and Clipboard buttons are the two legacy base64 PNGs from utils/icons.ts, so
      their near-black glyph is baked into the image and no token can reach it — in dark mode
      both buttons simply vanished. brightness(0) flattens whatever shade the PNG holds to
@@ -460,19 +462,11 @@ function buildContent(): string { return `
             <span class="font-bold text-[24px] text-[var(--mimoja-blue)] w-[69px] shrink-0">Basket</span>
             <span id="dye-basket-name" class="font-semibold text-[24px] text-[var(--text-primary)] truncate">—</span>
           </div>
-          <div class="flex items-center gap-[30px]">
-            <div id="dye-barista-field" class="flex items-center gap-[12px] dye-name-combo cursor-pointer">
-              <span class="font-bold text-[24px] text-[var(--mimoja-blue)]">Barista</span>
-              <span id="dye-next-barista" class="font-normal text-[24px] text-[var(--text-primary)]">—</span>
-              <input id="dye-next-barista-input" class="dye-name-input" style="display:none" autocomplete="off" />
-              <div id="dye-next-barista-drop" class="dye-name-drop"></div>
-            </div>
-            <div id="dye-drinker-field" class="flex items-center gap-[12px] dye-name-combo cursor-pointer">
-              <span class="font-bold text-[24px] text-[var(--mimoja-blue)]">Drinker</span>
-              <span id="dye-next-drinker" class="font-normal text-[24px] text-[var(--text-primary)]">—</span>
-              <input id="dye-next-drinker-input" class="dye-name-input" style="display:none" autocomplete="off" />
-              <div id="dye-next-drinker-drop" class="dye-name-drop"></div>
-            </div>
+          <!-- Barista / Drinker: the recipe-edit name combo (name-combo.ts), at the row
+               height this card has room for. -->
+          <div class="flex items-center gap-[18px]">
+            ${nameComboHtml('dye-next-barista', 'Barista', { height: '60px', rowStyle: 'flex:1;min-width:0;gap:12px' })}
+            ${nameComboHtml('dye-next-drinker', 'Drinker', { height: '60px', rowStyle: 'flex:1;min-width:0;gap:12px' })}
             <button id="dye-add-note-btn" class="border-2 border-[var(--mimoja-blue)] text-[var(--mimoja-blue)] rounded-[8px] px-[16px] py-[1px] leading-[1.2] font-semibold text-[24px] cursor-pointer whitespace-nowrap ml-auto">
               Add Note
             </button>
@@ -566,6 +560,7 @@ function buildContent(): string { return `
 `; }
 
 const pageScript = `
+${nameComboScript}
 ${enjoymentScaleScript}
 ${recordedShotScript}
 ${shotWeightsScript}
@@ -1603,10 +1598,8 @@ function renderNextShot() {
   const basketNameEl = document.getElementById('dye-basket-name');
   if (basketNameEl) basketNameEl.textContent = (ctx.extras && ctx.extras.basketName) || '— Select Basket';
 
-  const baristaEl = document.getElementById('dye-next-barista');
-  const drinkerEl = document.getElementById('dye-next-drinker');
-  if (baristaEl) baristaEl.textContent = ctx.baristaName || ctx.barista || '—';
-  if (drinkerEl) drinkerEl.textContent = ctx.drinkerName || ctx.drinker || '—';
+  setNameCombo('dye-next-barista', ctx.baristaName || ctx.barista || '');
+  setNameCombo('dye-next-drinker', ctx.drinkerName || ctx.drinker || '');
 
   renderRecipePills(wf);
 }
@@ -2264,83 +2257,27 @@ function setupBasketField() {
 
 // distinctNames(key) lives in dev-api.ts (shared with recipe-edit).
 
-// Tap Barista / Drinker on Next Shot to pick a previous name or type a new one. Swaps the
-// value for an input the way the auto-fav-edit rows do, then writes the whole workflow
-// back (not a partial context) so nothing else in it can be dropped by the round trip.
-function setupNameField(fieldId, valueId, ctxKey) {
-  const field = document.getElementById(fieldId);
-  const value = document.getElementById(valueId);
-  const input = document.getElementById(valueId + '-input');
-  const drop  = document.getElementById(valueId + '-drop');
-  if (!field || !value || !input || !drop) return;
-
-  let cache = null;
-  async function options() {
-    if (!cache) { try { cache = await distinctNames(ctxKey); } catch (e) { cache = []; } }
-    return cache;
-  }
-  // showAll on open: the input is pre-filled with the current name, so filtering by it
-  // would hide every other option exactly when the user wants to see the list.
-  async function openDrop(showAll) {
-    const q = showAll ? '' : (input.value || '').trim().toLowerCase();
-    const opts = (await options()).filter(o => !q || String(o).toLowerCase().includes(q));
-    drop.innerHTML = '';
-    if (!opts.length) {
-      const e = document.createElement('div');
-      e.className = 'dye-name-empty';
-      e.textContent = 'No previous entries';
-      drop.appendChild(e);
-    } else {
-      opts.slice(0, 50).forEach(o => {
-        const el = document.createElement('div');
-        el.className = 'dye-name-opt';
-        el.textContent = o;
-        // mousedown, not click: the pick has to land before the input's blur closes the drop.
-        el.addEventListener('mousedown', (ev) => { ev.preventDefault(); input.value = o; commit(); });
-        drop.appendChild(el);
-      });
-    }
-    drop.classList.add('open');
-  }
-  function close() {
-    drop.classList.remove('open');
-    input.style.display = 'none';
-    value.style.display = '';
-  }
-  function begin() {
-    if (input.style.display !== 'none') return;
-    input.value = value.textContent === '—' ? '' : value.textContent;
-    value.style.display = 'none';
-    input.style.display = '';
-    input.focus();
-    input.select();
-    openDrop(true);
-  }
-  async function commit() {
-    const v = input.value.trim();
-    close();
-    if (!currentWorkflow) return;
-    currentWorkflow.context = currentWorkflow.context || {};
-    currentWorkflow.context[ctxKey] = v || null;
-    markDye(currentWorkflow.context, [ctxKey]);
-    renderNextShot();
-    cache = null;   // a name entered now should appear in the list next time
-    try { await pushWorkflow(); }
-    catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
-  }
-
-  // pointerdown, not click: focus has to land in the gesture that put the finger down.
-  // Waiting for the synthesized click costs ~100 ms before the IME is even asked (measured
-  // on the tablet: finger -> focus 105 ms, then a further 256 ms for the keyboard). begin()
-  // returns early once the input is showing, so the trailing click is a no-op.
-  field.addEventListener('pointerdown', (e) => { if (e.target !== input) begin(); });
-  input.addEventListener('input', () => openDrop(false));
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); commit(); }
-    else if (e.key === 'Escape') { close(); }
+// Tap Barista / Drinker on Next Shot for the names used before, or the pencil to type a new
+// one — the shared combo (name-combo.ts). Writes the whole workflow back (not a partial
+// context) so nothing else in it can be dropped by the round trip.
+let nameFlushing = false;
+function setupNextShotName(field, ctxKey) {
+  setupNameCombo(field, {
+    seed: () => cachedNames(ctxKey),
+    load: () => distinctNames(ctxKey),
+    onCommit: async (v) => {
+      if (!currentWorkflow) return;
+      currentWorkflow.context = currentWorkflow.context || {};
+      if ((currentWorkflow.context[ctxKey] || '') === (v || '')) return;   // nothing to push
+      currentWorkflow.context[ctxKey] = v || null;
+      markDye(currentWorkflow.context, [ctxKey]);
+      rememberCachedName(ctxKey, v);
+      renderNextShot();
+      if (nameFlushing) return;   // DONE is about to push the whole workflow itself
+      try { await pushWorkflow(); }
+      catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
+    },
   });
-  // Let a dropdown mousedown win the race before blur tears the editor down.
-  input.addEventListener('blur', () => setTimeout(() => { if (input.style.display !== 'none') commit(); }, 150));
 }
 
 function setupClipboardPaste() {
@@ -2468,6 +2405,11 @@ function setupBottomButtons() {
   if (cancelBtn) cancelBtn.addEventListener('click', async () => { await dashboardReady; leaveDashboard(); });
   if (doneBtn) doneBtn.addEventListener('click', async () => {
     await dashboardReady;
+    // Fold a half-typed barista/drinker in first, and let this one push carry it rather than
+    // the combo's own (which would land a second identical PUT).
+    nameFlushing = true;
+    flushNameCombos();
+    nameFlushing = false;
     if (currentWorkflow) { try { await pushWorkflow(); } catch (e) { console.warn(e); } }
     leaveDashboard();
   });
@@ -2528,8 +2470,8 @@ function wireDashboardControls() {
   setupProfileName();
   setupGrindLabel();
   setupBasketField();
-  setupNameField('dye-barista-field', 'dye-next-barista', 'baristaName');
-  setupNameField('dye-drinker-field', 'dye-next-drinker', 'drinkerName');
+  setupNextShotName('dye-next-barista', 'baristaName');
+  setupNextShotName('dye-next-drinker', 'drinkerName');
   setupClipboardPaste();
   setupBottomButtons();
   setupReadNote();

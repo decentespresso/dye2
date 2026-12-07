@@ -1,5 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { nameComboCss, nameComboHtml, nameComboScript } from "../utils/name-combo";
 import { grindStepScript } from "../utils/grinder-form";
 import { lucideIcon } from "../utils/lucide";
 import {
@@ -12,6 +13,7 @@ import { recordedShotScript } from "../utils/recorded-shot";
 import { shotWeightsScript } from "../utils/shot-weights";
 
 const styles = `
+  ${nameComboCss}
   ${stepperCss()}
   .edit-divider { height: 2px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   .edit-label { font-weight: 700; font-size: 24px; color: var(--mimoja-blue); }
@@ -185,9 +187,9 @@ function buildContent(): string {
       ${expandFieldHtml('es-equipment', 'Equipment')}
       <div class="edit-divider"></div>
 
-      <!-- Barista / Drinker -->
-      ${expandFieldHtml('es-barista', 'Barista')}
-      ${expandFieldHtml('es-drinker', 'Drinker')}
+      <!-- Barista / Drinker: the recipe-edit name combo (name-combo.ts) -->
+      ${nameComboHtml('es-barista', 'Barista', { labelWidth: '120px', height: '72px' })}
+      ${nameComboHtml('es-drinker', 'Drinker', { labelWidth: '120px', height: '72px' })}
 
       <!-- Drinker Notes -->
       <div class="flex items-center gap-[18px]">
@@ -269,6 +271,7 @@ function buildContent(): string {
 const equipPencilSvgJs = JSON.stringify(lucideIcon('pencil', 20, 'currentColor', 2));
 
 const pageScript = `
+${nameComboScript}
 ${enjoymentScaleScript}
 ${recordedShotScript}
 ${shotWeightsScript}
@@ -411,53 +414,8 @@ function wfctx() {
   return currentShot.workflow.context;
 }
 
-// Tap a text display (barista / drinker) to edit it inline.
-function makeTextEditable(displayId, onCommit) {
-  const el = document.getElementById(displayId);
-  if (!el || el.querySelector('input')) return;
-  const prev = el.textContent === '—' ? '' : el.textContent;
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.value = prev;
-  input.style.cssText = 'width:100%;font:inherit;border:1px solid var(--mimoja-blue);border-radius:8px;background:var(--input-bg);color:inherit;outline:none;padding:4px 8px';
-  el.textContent = '';
-  el.appendChild(input);
-  input.focus(); input.select();
-  let done = false;
-  const commit = (apply) => {
-    if (done) return; done = true;
-    const v = input.value.trim();
-    el.textContent = (apply ? v : prev) || '—';
-    if (apply) onCommit(v);
-  };
-  input.addEventListener('keydown', ev => {
-    if (ev.key === 'Enter') { ev.preventDefault(); commit(true); }
-    else if (ev.key === 'Escape') { ev.preventDefault(); commit(false); }
-  });
-  input.addEventListener('blur', () => commit(true));
-}
-
-// Remembered barista/drinker names: past shots (already loaded) ∪ ones typed on this device.
-function rememberedNames(storeKey, ctxKeys) {
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
-  const set = new Set(saved);
-  allShots.forEach(s => {
-    const c = (s.workflow && s.workflow.context) || {};
-    for (const k of ctxKeys) if (c[k]) set.add(c[k]);
-  });
-  return [...set].filter(Boolean).sort((a, b) => a.localeCompare(b));
-}
-
-function rememberName(storeKey, v) {
-  if (!v) return;
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
-  if (!list.includes(v)) { list.push(v); localStorage.setItem(storeKey, JSON.stringify(list)); }
-}
-
 // ── Equipment: free text, rows remembered in the plugin KV store ('equipment' key).
-// Kept out of rememberedNames/localStorage on purpose — the list is shared across
+// Kept out of localStorage on purpose — the list is shared across
 // devices and readable by the skin, so it lives in the same KV table as baskets.
 // A shot can carry MULTIPLE equipment rows (RDT, WDT, dosing ring, ...), stored as
 // parallel annotations.extras.equipmentIds/equipmentNames arrays.
@@ -602,33 +560,6 @@ function openEquipmentDropdown() {
 }
 
 // Expand button → dropdown of remembered names (＋ New… falls back to inline typing).
-function openNameDropdown(fieldId, storeKey, ctxKeys, onPick) {
-  const textEl = document.getElementById(fieldId + '-text');
-  if (!textEl) return;
-  const box = textEl.parentElement;
-  const existing = box.querySelector('.dye-name-dropdown');
-  if (existing) { existing.remove(); return; }  // toggle off
-  box.style.position = 'relative';
-  const dd = document.createElement('div');
-  dd.className = 'dye-name-dropdown';
-
-  const pick = (v) => { textEl.textContent = v || '—'; onPick(v); rememberName(storeKey, v); };
-  const rows = [{ label: '＋ New…', act: () => makeTextEditable(fieldId + '-text', v => { onPick(v); rememberName(storeKey, v); }) }];
-  rememberedNames(storeKey, ctxKeys).forEach(n => rows.push({ label: n, act: () => pick(n) }));
-
-  rows.forEach(r => {
-    const row = document.createElement('div');
-    row.className = 'read-from-item';
-    row.textContent = r.label;
-    row.addEventListener('click', (e) => { e.stopPropagation(); dd.remove(); r.act(); });
-    dd.appendChild(row);
-  });
-  box.appendChild(dd);
-  setTimeout(() => document.addEventListener('click', function close(ev) {
-    if (!dd.contains(ev.target)) { dd.remove(); document.removeEventListener('click', close); }
-  }), 0);
-}
-
 // Full-page nav to a picker loses this page's unsaved edits, so stash the working shot
 // (+ index + a return flag) first; initEditShot rehydrates it and applies the picker's pick.
 function goToPicker(url) {
@@ -764,10 +695,8 @@ function renderShot(shot) {
   // several rows (RDT, WDT, dosing ring, ...), joined for display.
   renderEquipmentText();
 
-  const baristaEl = document.getElementById('es-barista-text');
-  if (baristaEl) baristaEl.textContent = ctx.baristaName || ctx.barista || '—';
-  const drinkerEl = document.getElementById('es-drinker-text');
-  if (drinkerEl) drinkerEl.textContent = ctx.drinkerName || ctx.drinker || '—';
+  setNameCombo('es-barista', ctx.baristaName || ctx.barista || '');
+  setNameCombo('es-drinker', ctx.drinkerName || ctx.drinker || '');
 
   // The drinker note, or the pre-shot note when none was saved (recorded-shot.ts).
   const notes = shotNote(shot);
@@ -988,22 +917,17 @@ function setupControls() {
   document.getElementById('es-equip-values-cancel')?.addEventListener('click', closeEquipmentValuesEditor);
   document.getElementById('es-equip-values-save')?.addEventListener('click', saveEquipmentValues);
 
-  // Barista / Drinker → expand shows remembered-name dropdown; tapping the text types a new one.
-  const setBarista = v => { wfctx().baristaName = v; };
-  document.getElementById('es-barista-expand')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openNameDropdown('es-barista', 'dye_baristaNames', ['baristaName', 'barista'], setBarista);
+  // Barista / Drinker: tap for the list of names used before, pencil to type a new one.
+  setupNameCombo('es-barista', {
+    seed: () => cachedNames('baristaName'),
+    load: () => distinctNames('baristaName'),
+    onCommit: v => { wfctx().baristaName = v; rememberCachedName('baristaName', v); },
   });
-  document.getElementById('es-barista-text')?.addEventListener('click', () =>
-    makeTextEditable('es-barista-text', v => { setBarista(v); rememberName('dye_baristaNames', v); }));
-
-  const setDrinker = v => { wfctx().drinkerName = v; };
-  document.getElementById('es-drinker-expand')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openNameDropdown('es-drinker', 'dye_drinkerNames', ['drinkerName', 'drinker'], setDrinker);
+  setupNameCombo('es-drinker', {
+    seed: () => cachedNames('drinkerName'),
+    load: () => distinctNames('drinkerName'),
+    onCommit: v => { wfctx().drinkerName = v; rememberCachedName('drinkerName', v); },
   });
-  document.getElementById('es-drinker-text')?.addEventListener('click', () =>
-    makeTextEditable('es-drinker-text', v => { setDrinker(v); rememberName('dye_drinkerNames', v); }));
 
   // Drinker notes → editable modal (writes annotations.espressoNotes)
   const openDrinkerNotes = () => {
@@ -1070,6 +994,7 @@ function setupControls() {
 
   document.getElementById('es-save-btn')?.addEventListener('click', async () => {
     if (!currentShot) return;
+    flushNameCombos();   // a name still being typed is part of this save
     try {
       // PUT supports partial updates — send only the edited fields, not the heavy measurements array.
       await updateShot(currentShot.id, { annotations: currentShot.annotations || {}, workflow: currentShot.workflow });

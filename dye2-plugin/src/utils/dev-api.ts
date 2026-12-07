@@ -564,23 +564,86 @@ async function getRecipes() { return kvGetArray('recipes'); }
 
 // Barista / Drinker names used before — saved recipes plus shot history — for the name combos.
 // Case-insensitive: "Mark" and "mark" keep the first seen.
-async function distinctNames(key) {
-  const out = new Map();
-  const add = (n) => { const t = typeof n === 'string' ? n.trim() : ''; if (t && !out.has(t.toLowerCase())) out.set(t.toLowerCase(), t); };
-  const recipeKey = key === 'baristaName' ? 'barista' : 'drinker';
-  (await getRecipes().catch(() => [])).forEach(r => add(r && r[recipeKey]));
-  // Decaid clamps limit to 100 (shots_handler.dart), so page through.
-  // ponytail: stops at 1000 shots (10 requests); a names endpoint or KV cache if history outgrows it.
-  for (let offset = 0; offset < 1000; offset += 100) {
-    const res = await getShots({ limit: 100, offset }).catch(() => null);
+//
+// Speed matters here: this is what a name dropdown waits on. Both keys come out of ONE pass,
+// memoised for the life of the page, and the shot pages (Decaid caps a page at 100,
+// shots_handler.dart) are fetched in parallel off the first page's \`total\` — a page with two
+// combos used to run two scans of ten sequential round trips each, which is seconds of empty
+// dropdown on the tablet.
+// ponytail: still stops at 1000 shots; a names endpoint if history outgrows it.
+let namesScanPromise = null;
+function namesScan() {
+  if (!namesScanPromise) namesScanPromise = scanNames().catch(e => { namesScanPromise = null; throw e; });
+  return namesScanPromise;
+}
+async function scanNames() {
+  const seen = { baristaName: new Map(), drinkerName: new Map() };
+  const add = (key, n) => {
+    const t = typeof n === 'string' ? n.trim() : '';
+    if (t && !seen[key].has(t.toLowerCase())) seen[key].set(t.toLowerCase(), t);
+  };
+  const recipes = getRecipes().catch(() => []);
+  const scan = (res) => {
     const items = Array.isArray(res) ? res : ((res && res.items) || []);
     items.forEach(s => {
       const ctx = (s.workflow && s.workflow.context) || {};
-      add(ctx[key] || (s.metadata && s.metadata[recipeKey]));
+      const meta = s.metadata || {};
+      add('baristaName', ctx.baristaName || meta.barista);
+      add('drinkerName', ctx.drinkerName || meta.drinker);
     });
-    if (items.length < 100) break;
+    return items.length;
+  };
+  const first = await getShots({ limit: 100 }).catch(() => null);
+  const got = scan(first);
+  const reported = first && first.total != null ? Number(first.total) : (got === 100 ? 1000 : 0);
+  const total = Math.min(reported || 0, 1000);
+  const rest = [];
+  for (let offset = 100; offset < total; offset += 100) rest.push(getShots({ limit: 100, offset }).catch(() => null));
+  (await Promise.all(rest)).forEach(scan);
+  (await recipes).forEach(r => { if (r) { add('baristaName', r.barista); add('drinkerName', r.drinker); } });
+  const out = {};
+  for (const key of ['baristaName', 'drinkerName']) {
+    out[key] = [...seen[key].values()];
+    // Names are additive: fold in what this device already had so one unreachable request
+    // (bridge down mid-scan) cannot shrink the list, and only cache a scan that reached the
+    // shots at all — caching [] from a failed scan would blank every combo's instant list.
+    if (first != null) {
+      const merged = out[key].slice();
+      const lower = {};
+      merged.forEach(n => { lower[String(n).toLowerCase()] = 1; });
+      cachedNames(key).forEach(n => { const k = String(n).toLowerCase(); if (n && !lower[k]) { lower[k] = 1; merged.push(n); } });
+      out[key] = merged;
+      try { localStorage.setItem('dye_names_' + key, JSON.stringify(merged)); } catch (e) {}
+    } else {
+      out[key] = null;   // nothing authoritative to report; the combo keeps its seeded list
+    }
   }
-  return [...out.values()];
+  return out;
+}
+// null when the scan could not reach the shots — the caller keeps whatever it already had.
+async function distinctNames(key) {
+  const all = await namesScan();
+  return all[key];
+}
+
+// The names this device saw last time, readable with no await at all, so a combo can paint its
+// list on the tap and swap in the fresh one when distinctNames() returns.
+function cachedNames(key) {
+  try {
+    const v = JSON.parse(localStorage.getItem('dye_names_' + key) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+
+// Remember a name the moment it is typed, so it is in the list before any shot carries it.
+function rememberCachedName(key, v) {
+  const t = typeof v === 'string' ? v.trim() : '';
+  if (!t) return;
+  const list = cachedNames(key);
+  if (!list.some(n => String(n).toLowerCase() === t.toLowerCase())) {
+    list.push(t);
+    try { localStorage.setItem('dye_names_' + key, JSON.stringify(list)); } catch (e) {}
+  }
 }
 
 async function getRecipe(id) {

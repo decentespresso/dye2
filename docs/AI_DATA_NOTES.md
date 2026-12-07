@@ -240,6 +240,15 @@ coffeeRoaster, search})`; `getLatestShot()`, `getShot(id)`, `updateShot(id, data
 `deleteShot(id)`. Paging logic is `src/utils/shot-paging.ts`, covered by
 `test/shot-paging.test.mjs`.
 
+**Barista / Drinker suggestions** come from `namesScan()` in `dev-api.ts`: ONE pass over the
+shot history (plus saved recipes) that fills both keys at once, memoised for the life of the
+page. A page listing is capped at 100 by Decaid, so it reads page one, takes `total` from it
+and fetches the rest in parallel, stopping at 1000 shots. Each successful scan is written to
+`localStorage` under `dye_names_<key>`; `cachedNames(key)` reads that back with no await, which
+is what lets a name combo paint its list on the tap instead of waiting on the scan. A scan that
+could not reach the shots returns `null` from `distinctNames(key)` and writes nothing — callers
+must keep whatever they already had rather than treat it as an empty list.
+
 **`annotations.enjoyment` is 0–10**, Decaid's own field — not de1app's or
 visualizer.coffee's 0–100 `espresso_enjoyment`, and not a 0–5 star index. Decaid converts at
 those two boundaries itself (decentespresso/decaid#887): its importer rescales on the way in,

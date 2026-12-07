@@ -36,8 +36,20 @@ There are no Web Components: the old `src/components/` experiment was dead code 
 ## Dropdowns And Combo Pickers
 
 **The canonical pattern is the auto-fav-edit combo.** Match it; do not invent another.
-Source: `.afe-combo*` in `src/pages/auto-fav-edit.ts:45-66`. The working copy to crib from
-is `.re-combo-drop` in `src/pages/recipe-edit.ts`.
+Source: `.afe-combo*` in `src/pages/auto-fav-edit.ts:45-66`.
+
+**For a Barista / Drinker / Beverage name field, do not build one at all — use
+`src/utils/name-combo.ts`** (`nameComboCss` / `nameComboHtml(id, label, opts)` /
+`nameComboScript`'s `setupNameCombo(field, { seed, load, onCommit })` and
+`setNameCombo(field, value)`). It is the same look in `.nc-*` classes and is what
+recipe-edit, edit-shot and the dashboard's Next Shot all render. Two of its rules are
+tablet-specific and load-bearing: the input stays `readonly` until the pencil (or "+ New…")
+hands the keyboard over, so a tap opens the list instead of putting the IME over it; and
+the drop flips above the field (`.nc-up`) when the viewport has no room below it, which on
+a tablet is any field in the lower half of the page.
+
+`load` may resolve `null` — `distinctNames` reports that when it could not reach the shots —
+and the combo then keeps the `seed` list rather than showing an empty one.
 
 Look:
 

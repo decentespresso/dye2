@@ -39,6 +39,8 @@ If you are about to edit anything under `dye2-plugin/src/`, read `AI_RUNTIME_NOT
 | Beanconqueror import | `src/utils/bc-map.ts`, `pages/bc-import.ts`, `test/bc-map.test.mjs` | `AI_DATA_NOTES.md` |
 | A control, stepper, toggle, star rating | `src/utils/shared-components.ts` | `AI_UI_NOTES.md` |
 | A dropdown, combo or picker | `.afe-combo*` in `pages/auto-fav-edit.ts` | `AI_UI_NOTES.md` |
+| A Barista / Drinker / Beverage name field, or its dropdown | `src/utils/name-combo.ts` | `AI_UI_NOTES.md` |
+| Which names a name combo offers, and how fast | `dev-api.ts` `namesScan` / `distinctNames` / `cachedNames` | `AI_DATA_NOTES.md` |
 | Icons | `src/utils/lucide.ts` | `AI_UI_NOTES.md` |
 | Colours, CSS variables, Tailwind classes | `dev-shell.ts` `cssVarFallbacks()`, `tailwind.config.js` | `AI_UI_NOTES.md` |
 | Charts | `src/utils/chart.ts`, `src/utils/echarts-asset.ts` | `AI_UI_NOTES.md` |

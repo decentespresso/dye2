@@ -10,6 +10,7 @@ import {
 } from "../utils/shared-components";
 import { recipeStripScript } from "../utils/recipe-strip";
 import { equipmentFieldCss, equipmentValuesModalHtml, equipmentFieldScript } from "../utils/equipment-field";
+import { nameComboCss, nameComboHtml, nameComboScript } from "../utils/name-combo";
 
 /* The second line of a Machine Settings label ('Hot Water' / 'Time'), styled like the settled
    side of a mode toggle. Keeps these labels inside the same 120px column as every other
@@ -20,6 +21,7 @@ const styles = `
   ${stepperCss()}
   ${presetStripCss()}
   ${equipmentFieldCss}
+  ${nameComboCss}
   /* Figma 2396:728: fixed 270x60 pills, stroke var(--chip-stroke), text var(--chip-text) */
   .re-tab {
     width: 270px; height: 60px; border-radius: 15px;
@@ -49,23 +51,6 @@ const styles = `
   }
   .re-input-pencil { flex-shrink: 0; opacity: 0.55; cursor: pointer; }
   .re-input-pencil:hover { opacity: 1; }
-  /* Name-lookup dropdown for Beverage / Barista / Drinker (previously entered values) */
-  .re-combo { position: relative; flex: 1; min-width: 0; }
-  /* Matches the auto-fav-edit combo dropdown style (1px outline, 12px radius, soft shadow). */
-  .re-combo-drop {
-    display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
-    z-index: 40; max-height: 300px; overflow-y: auto;
-    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
-    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  }
-  .re-combo-drop.open { display: block; }
-  .re-combo-opt {
-    padding: 14px 18px; font-size: 22px; color: var(--text-primary); cursor: pointer;
-    border-bottom: 1px solid var(--profile-button-outline-color);
-  }
-  .re-combo-opt:last-child { border-bottom: none; }
-  .re-combo-opt:hover { background: var(--bgmain-color); }
-  .re-combo-empty { padding: 14px 18px; font-size: 20px; color: var(--text-primary-disabled); }
   /* Figma 2396:757: strict 3-column grid of 60px-tall pills */
   .re-chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
   .re-chip {
@@ -221,37 +206,14 @@ function buildContent(): string {
 
       <div class="re-divider"></div>
 
-      <div class="flex items-center gap-[30px]">
-        <span class="re-field-label">Beverage</span>
-        <div class="re-combo">
-          <div class="re-input-row">
-            <input id="re-beverage-input" class="re-input" type="text" placeholder="e.g. Cappucino" readonly />
-            <button class="re-input-pencil" id="re-beverage-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-beverage-drop" class="re-combo-drop"></div>
-        </div>
-      </div>
+      ${nameComboHtml('re-beverage', 'Beverage', { labelWidth: '164px', placeholder: 'e.g. Cappucino' })}
 
       <!-- Figma 2396:820, one flat row so Barista's input sits on the same 164px label grid as
            Beverage above it: 164 label + 30 + 246 input + 68 + 87 label + 30 + 260 input = the
            885px column. The two inputs grow 246:260 rather than splitting the row in half. -->
-      <div class="flex items-center gap-[30px]">
-        <span class="re-field-label">Barista</span>
-        <div class="re-combo" style="flex:246 1 0%">
-          <div class="re-input-row">
-            <input id="re-barista-input" class="re-input" type="text" placeholder="Barista" readonly />
-            <button class="re-input-pencil" id="re-barista-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-barista-drop" class="re-combo-drop"></div>
-        </div>
-        <span class="re-field-label" style="width:87px;margin-left:38px">Drinker</span>
-        <div class="re-combo" style="flex:260 1 0%">
-          <div class="re-input-row">
-            <input id="re-drinker-input" class="re-input" type="text" placeholder="Drinker" readonly />
-            <button class="re-input-pencil" id="re-drinker-pencil">${pencilSvg}</button>
-          </div>
-          <div id="re-drinker-drop" class="re-combo-drop"></div>
-        </div>
+      <div class="flex items-center gap-[38px]">
+        ${nameComboHtml('re-barista', 'Barista', { labelWidth: '164px', rowStyle: 'flex:1;min-width:0' })}
+        ${nameComboHtml('re-drinker', 'Drinker', { labelWidth: '87px', rowStyle: 'flex:1;min-width:0' })}
       </div>
     </div>
 
@@ -429,6 +391,7 @@ const pageScript = `
 ${presetStripScript}
 ${segmentControlScript}
 ${equipmentFieldScript}
+${nameComboScript}
 
 ${recipeStripScript}
 const STREAMLINE_ON_SVG  = ${JSON.stringify(streamlineOnSvg)};
@@ -1412,95 +1375,6 @@ async function distinctBeverages() {
   (Array.isArray(favs) ? favs : []).forEach(f => { if (f && f.beverage) seen.add(f.beverage); });
   return [...seen];
 }
-const nameComboCache = {};
-// Tapping the field opens a pick-list instead of the keyboard (the field starts
-// readonly, which the WebView won't pop a keyboard for — same trick the themed date
-// picker already uses). "+ New…" is the only path that hands the keyboard back, and only
-// for as long as it takes to type — blur returns the field to readonly/display mode.
-function setupNameCombo(field, loader) {
-  const input = document.getElementById(field + '-input');
-  const drop  = document.getElementById(field + '-drop');
-  const pencil = document.getElementById(field + '-pencil');
-  if (!input || !drop) return;
-  async function options() {
-    if (!nameComboCache[field]) { try { nameComboCache[field] = await loader(); } catch (e) { nameComboCache[field] = []; } }
-    return nameComboCache[field];
-  }
-  function closeDrop() { drop.classList.remove('open'); }
-  function commitTyping() { input.readOnly = true; closeDrop(); }
-  // A touch tap on a WebView may deliver pointerdown, mousedown or both: act on whichever comes
-  // first and ignore the rest of the same tap (a second event within 600ms).
-  let lastTap = 0;
-  function onTap(el, fn) {
-    const handler = (ev) => {
-      ev.preventDefault();
-      const now = Date.now();
-      if (now - lastTap < 600) return;
-      lastTap = now;
-      // The click this tap still produces would land on whatever is under the finger once the
-      // drop has closed (it can re-open the list, or count as an "outside" click and put the
-      // field straight back to readonly): swallow it.
-      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
-      document.addEventListener('click', swallow, true);
-      setTimeout(() => document.removeEventListener('click', swallow, true), 450);
-      fn(ev);
-    };
-    el.addEventListener('pointerdown', handler);
-    el.addEventListener('mousedown', handler);
-  }
-  // Hand the keyboard over: readonly off and focus inside the tap's own gesture, which is
-  // what lets the WebView raise the IME at all. keep=true leaves the current value in place
-  // (the pencil edits what is there; "+ New…" starts empty).
-  function beginTyping(keep) {
-    closeDrop();
-    input.readOnly = false;   // before focus(), in this same gesture task
-    if (!keep) input.value = '';
-    input.focus();
-    if (keep) input.select();
-    // A WebView may refuse a programmatic focus (no soft keyboard). If so the field is already
-    // writable and is left that way, so the user's next tap on the field itself focuses it and
-    // types; the outside-click listener below still returns it to display mode afterwards.
-    // Belt-and-braces alongside the 'blur' listener below: a tap on a plain (non-focusable)
-    // area doesn't reliably blur a focused input on every WebView, so also watch for a
-    // click anywhere outside the field itself.
-    setTimeout(() => document.addEventListener('click', function outside(ev2) {
-      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
-        commitTyping();
-        document.removeEventListener('click', outside);
-      }
-    }), 0);
-  }
-
-  async function open() {
-    if (!input.readOnly) return;   // already in "type a new value" mode — let it type, don't reopen
-    const opts = await options();
-    drop.innerHTML = '';
-    const newRow = document.createElement('div');
-    newRow.className = 're-combo-opt';
-    newRow.textContent = '＋ New…';
-    onTap(newRow, () => beginTyping(false));
-    drop.appendChild(newRow);
-    if (!opts.length) {
-      const e = document.createElement('div'); e.className = 're-combo-empty'; e.textContent = 'No previous entries'; drop.appendChild(e);
-    } else {
-      opts.slice(0, 50).forEach(o => {
-        const el = document.createElement('div'); el.className = 're-combo-opt'; el.textContent = o;
-        // pointerdown/mousedown (not click) so the pick lands before the input's blur closes the drop.
-        onTap(el, () => { input.value = o; closeDrop(); });
-        drop.appendChild(el);
-      });
-    }
-    drop.classList.add('open');
-  }
-  // The pencil is the direct route to the keyboard: the field itself is readonly so a tap on
-  // it opens the pick-list, and reaching "+ New…" through that list was the only way to type.
-  // onTap, so the focus happens on pointerdown and the IME is not waiting for the click.
-  if (pencil) onTap(pencil, () => { if (input.readOnly) beginTyping(true); });
-  input.addEventListener('click', open);
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
-  input.addEventListener('blur', () => setTimeout(commitTyping, 150));
-}
-
 function setupStreamlineToggle() {
   document.getElementById('re-show-streamline-btn')?.addEventListener('click', () => {
     showOnStreamline = !showOnStreamline;
@@ -1590,9 +1464,19 @@ async function initRecipeEdit() {
   setupMachineSection();
   setupModeToggle('re-steam-mode');
   setupModeToggle('re-hotwater-mode');
-  setupNameCombo('re-barista',  () => distinctNames('baristaName'));
-  setupNameCombo('re-drinker',  () => distinctNames('drinkerName'));
-  setupNameCombo('re-beverage', distinctBeverages);
+  // seed: the names this device already knows, so the list is on screen on the tap; load:
+  // the authoritative scan, swapped in when it lands (name-combo.ts).
+  setupNameCombo('re-barista', {
+    seed: () => cachedNames('baristaName'),
+    load: () => distinctNames('baristaName'),
+    onCommit: v => rememberCachedName('baristaName', v),
+  });
+  setupNameCombo('re-drinker', {
+    seed: () => cachedNames('drinkerName'),
+    load: () => distinctNames('drinkerName'),
+    onCommit: v => rememberCachedName('drinkerName', v),
+  });
+  setupNameCombo('re-beverage', { load: distinctBeverages });
   setupFooter();
   initEquipmentField(reEquipmentField);
   wireEquipmentValuesModal();

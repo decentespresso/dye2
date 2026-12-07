@@ -278,8 +278,10 @@ const LOOKUP_SOURCES = {
   'afe-beans':   { load: async () => normList(await getBeans(), b => [b.roaster, b.name].filter(Boolean).join(' ') || b.name || b.id) },
   'afe-grinder': { load: async () => normList(await getGrinders(), g => g.model || g.name || g.id) },
   'afe-basket':  { load: async () => normList(await getBaskets(), b => b.name || b.id) },
-  'afe-barista': { load: async () => (await distinctNames('baristaName')).map(n => ({ id: n, label: n })) },
-  'afe-drinker': { load: async () => (await distinctNames('drinkerName')).map(n => ({ id: n, label: n })) },
+  // distinctNames returns null when it could not reach the shots: fall back to the names this
+  // device already cached rather than showing an empty list.
+  'afe-barista': { load: async () => ((await distinctNames('baristaName')) || cachedNames('baristaName')).map(n => ({ id: n, label: n })) },
+  'afe-drinker': { load: async () => ((await distinctNames('drinkerName')) || cachedNames('drinkerName')).map(n => ({ id: n, label: n })) },
 };
 // Profile/Beans/Grinder/Basket only ever point at a real existing row (pick-only — a new
 // one is created on its own page, not here). Barista/Drinker are free-form names, so they
