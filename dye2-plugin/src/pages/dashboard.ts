@@ -2329,7 +2329,11 @@ function setupNameField(fieldId, valueId, ctxKey) {
     catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
   }
 
-  field.addEventListener('click', (e) => { if (e.target !== input) begin(); });
+  // pointerdown, not click: focus has to land in the gesture that put the finger down.
+  // Waiting for the synthesized click costs ~100 ms before the IME is even asked (measured
+  // on the tablet: finger -> focus 105 ms, then a further 256 ms for the keyboard). begin()
+  // returns early once the input is showing, so the trailing click is a no-op.
+  field.addEventListener('pointerdown', (e) => { if (e.target !== input) begin(); });
   input.addEventListener('input', () => openDrop(false));
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); commit(); }

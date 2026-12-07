@@ -8530,7 +8530,11 @@ function setupNameField(fieldId, valueId, ctxKey) {
     catch (e) { console.warn('Failed to save ' + ctxKey + ':', e); }
   }
 
-  field.addEventListener('click', (e) => { if (e.target !== input) begin(); });
+  // pointerdown, not click: focus has to land in the gesture that put the finger down.
+  // Waiting for the synthesized click costs ~100 ms before the IME is even asked (measured
+  // on the tablet: finger -> focus 105 ms, then a further 256 ms for the keyboard). begin()
+  // returns early once the input is showing, so the trailing click is a no-op.
+  field.addEventListener('pointerdown', (e) => { if (e.target !== input) begin(); });
   input.addEventListener('input', () => openDrop(false));
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); commit(); }
@@ -14320,6 +14324,29 @@ function setupNameCombo(field, loader) {
     el.addEventListener('pointerdown', handler);
     el.addEventListener('mousedown', handler);
   }
+  // Hand the keyboard over: readonly off and focus inside the tap's own gesture, which is
+  // what lets the WebView raise the IME at all. keep=true leaves the current value in place
+  // (the pencil edits what is there; "+ New…" starts empty).
+  function beginTyping(keep) {
+    closeDrop();
+    input.readOnly = false;   // before focus(), in this same gesture task
+    if (!keep) input.value = '';
+    input.focus();
+    if (keep) input.select();
+    // A WebView may refuse a programmatic focus (no soft keyboard). If so the field is already
+    // writable and is left that way, so the user's next tap on the field itself focuses it and
+    // types; the outside-click listener below still returns it to display mode afterwards.
+    // Belt-and-braces alongside the 'blur' listener below: a tap on a plain (non-focusable)
+    // area doesn't reliably blur a focused input on every WebView, so also watch for a
+    // click anywhere outside the field itself.
+    setTimeout(() => document.addEventListener('click', function outside(ev2) {
+      if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
+        commitTyping();
+        document.removeEventListener('click', outside);
+      }
+    }), 0);
+  }
+
   async function open() {
     if (!input.readOnly) return;   // already in "type a new value" mode — let it type, don't reopen
     const opts = await options();
@@ -14327,24 +14354,7 @@ function setupNameCombo(field, loader) {
     const newRow = document.createElement('div');
     newRow.className = 're-combo-opt';
     newRow.textContent = '＋ New…';
-    onTap(newRow, () => {
-      closeDrop();
-      input.readOnly = false;   // before focus(), in this same gesture task
-      input.value = '';
-      input.focus();
-      // A WebView may refuse a programmatic focus (no soft keyboard). If so the field is already
-      // writable and is left that way, so the user's next tap on the field itself focuses it and
-      // types; the outside-click listener below still returns it to display mode afterwards.
-      // Belt-and-braces alongside the 'blur' listener below: a tap on a plain (non-focusable)
-      // area doesn't reliably blur a focused input on every WebView, so also watch for a
-      // click anywhere outside the field itself.
-      setTimeout(() => document.addEventListener('click', function outside(ev2) {
-        if (ev2.target !== input && ev2.target !== pencil && !drop.contains(ev2.target)) {
-          commitTyping();
-          document.removeEventListener('click', outside);
-        }
-      }), 0);
-    });
+    onTap(newRow, () => beginTyping(false));
     drop.appendChild(newRow);
     if (!opts.length) {
       const e = document.createElement('div'); e.className = 're-combo-empty'; e.textContent = 'No previous entries'; drop.appendChild(e);
@@ -14358,7 +14368,10 @@ function setupNameCombo(field, loader) {
     }
     drop.classList.add('open');
   }
-  pencil?.addEventListener('click', (e) => { e.stopPropagation(); open(); });
+  // The pencil is the direct route to the keyboard: the field itself is readonly so a tap on
+  // it opens the pick-list, and reaching "+ New…" through that list was the only way to type.
+  // onTap, so the focus happens on pointerdown and the IME is not waiting for the click.
+  if (pencil) onTap(pencil, () => { if (input.readOnly) beginTyping(true); });
   input.addEventListener('click', open);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
   input.addEventListener('blur', () => setTimeout(commitTyping, 150));
