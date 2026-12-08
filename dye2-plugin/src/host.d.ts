@@ -11,12 +11,8 @@ interface PluginHost {
   storageVersion?: number;
 }
 
-/**
- * Legacy storage command. Answered by a `storageRead {key, value}` or `storageWrite <data>`
- * event with no request ID, so concurrent commands cannot be told apart. Unchanged by
- * storage protocol 2; a command with no `version`, or any version but 2, stays on this path.
- */
-interface StorageCommand {
+/** What both protocols carry. */
+interface StorageCommandFields {
   type: "read" | "write";
   key: string;
   namespace: string;
@@ -24,10 +20,23 @@ interface StorageCommand {
 }
 
 /**
+ * Legacy storage command. Answered by a `storageRead {key, value}` or `storageWrite <data>`
+ * event with no request ID, so concurrent commands cannot be told apart. Unchanged by
+ * storage protocol 2; a command with no `version`, or any version but 2, stays on this path.
+ *
+ * The `never` fields are what reject a half-filled v2 command: the host drops `version: 2`
+ * without a usable `requestId` and emits no result at all, so the caller would wait forever.
+ */
+interface StorageCommand extends StorageCommandFields {
+  version?: never;
+  requestId?: never;
+}
+
+/**
  * Storage protocol 2: opt in per command, and the host answers with exactly one
  * `storageResult` carrying the same `requestId`. Only `version: 2` opts in.
  */
-interface StorageCommandV2 extends StorageCommand {
+interface StorageCommandV2 extends StorageCommandFields {
   version: 2;
   /**
    * A nonnegative safe integer, strictly greater than every ID this plugin generation has
