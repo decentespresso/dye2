@@ -15946,6 +15946,7 @@ bcInit();
 			});
 		}
 		let batchWeightQueue = Promise.resolve();
+		let decrementBatchWeight = true;
 		function announce(payload) {
 			try {
 				host.emit("changed", payload);
@@ -16432,8 +16433,9 @@ bcInit();
 		return {
 			id: "dye2.reaplugin",
 			version: "0.1.0",
-			onLoad(_settings) {
+			onLoad(settings) {
 				log("DYE2 plugin loaded");
+				decrementBatchWeight = settings ? settings.decrementBatchWeight !== false : true;
 				if (typeof host.storage === "function") {
 					host.storage({
 						type: "read",
@@ -16482,7 +16484,7 @@ bcInit();
 			onEvent(event) {
 				if (event.name === "shotStored") {
 					refreshRecents();
-					if (typeof fetch === "function") batchWeightQueue = batchWeightQueue.then(() => decrementBatchForShot(fetch, API, event.payload && event.payload.id)).then((wrote) => {
+					if (typeof fetch === "function" && decrementBatchWeight) batchWeightQueue = batchWeightQueue.then(() => decrementBatchForShot(fetch, API, event.payload && event.payload.id)).then((wrote) => {
 						if (wrote) announce({ what: "workflow" });
 					}).catch((e) => log(`batch weight update failed: ${e instanceof Error ? e.message : String(e)}`));
 				} else if (event.name === "shotUpdated") {

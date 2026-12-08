@@ -66,6 +66,8 @@ export default function createPlugin(host: PluginHost): PluginInstance {
   // surfaces on any push but only the DYE strip's KV data when the push is NOT
   // {"what":"skin"} (plugin-surfaces-ui.js onPush), so KV changes push "workflow".
   let batchWeightQueue: Promise<void> = Promise.resolve();
+  // dye2#55: off when a sync service keeps the batch weight itself. Set in onLoad.
+  let decrementBatchWeight = true;
 
   function announce(payload: Record<string, unknown>): void {
     try {
@@ -560,8 +562,11 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     id: "dye2.reaplugin",
     version: "0.1.0",
 
-    onLoad(_settings: Record<string, unknown>) {
+    onLoad(settings: Record<string, unknown>) {
       log("DYE2 plugin loaded");
+      // Absent means the manifest default (true): the host only stores keys the barista
+      // touched. Saving a setting reloads the plugin, so onLoad is the only read needed.
+      decrementBatchWeight = settings ? settings.decrementBatchWeight !== false : true;
       if (typeof host.storage === "function") {
         host.storage({ type: "read", key: "selectionMigrated", namespace: NS });
         host.storage({ type: "read", key: "recipesMigrated", namespace: NS });
@@ -584,7 +589,7 @@ export default function createPlugin(host: PluginHost): PluginInstance {
     onEvent(event: PluginEvent) {
       if (event.name === "shotStored") {
         refreshRecents();
-        if (typeof fetch === "function") {
+        if (typeof fetch === "function" && decrementBatchWeight) {
           // ponytail: serialised so an import's burst of events means one shot fetch in flight, not thousands.
           batchWeightQueue = batchWeightQueue
             .then(() => decrementBatchForShot(fetch, API, event.payload && event.payload.id))

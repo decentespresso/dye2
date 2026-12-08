@@ -13,7 +13,14 @@
     "events.shots",
     "events.workflow"
   ],
-  "settings": {},
+  "settings": {
+    "decrementBatchWeight": {
+      "type": "boolean",
+      "default": true,
+      "label": "Subtract dose from batch weight",
+      "description": "Lower the selected bean batch's remaining weight by the dose each time a shot is stored. Turn off if another service already keeps that weight."
+    }
+  },
   "api": [
     {
       "id": "dashboard",
