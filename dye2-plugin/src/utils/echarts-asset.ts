@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * Serves ECharts from the plugin itself instead of a CDN — the tablet is offline, so
  * a CDN <script> leaves the dashboard chart permanently blank.
