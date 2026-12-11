@@ -665,6 +665,20 @@ function refreshDerivedSelection() {
 // own \`changed\` socket after that write (docs/KV_CONTRACT.md, "Freshness"), so listen for it.
 // Visibility/focus are belt-and-braces: the skin can host this page in an iframe that never
 // loses visibility, so the socket is the signal that actually fires there.
+// A shot pulled while this page is open: the plugin pushes once it has recorded it. Not while
+// the user is typing, which a reload would throw away.
+let latestShotId;   // undefined until the first load knows it; null is "no shots yet"
+async function reloadOnNewShot() {
+  const latest = await getLatestShot().catch(() => null);
+  if (!latest || latestShotId === undefined || latest.id === latestShotId) return;
+  if (/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') ||
+      document.getElementById('dye-add-note-overlay')?.classList.contains('open')) {
+    document.addEventListener('focusout', () => setTimeout(reloadOnNewShot, 300), { once: true });
+    return;
+  }
+  window.location.reload();
+}
+
 function subscribeChanged() {
   let sock = null, retry = null;
   const open = () => {
@@ -673,7 +687,7 @@ function subscribeChanged() {
       sock = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host +
         '/ws/v1/plugins/dye2.reaplugin/changed');   // Decaid serves plugin sockets under /ws/v1 (plugins_handler.dart); /api/v1 answers 400
     } catch (e) { return; }
-    sock.addEventListener('message', () => refreshDerivedSelection());
+    sock.addEventListener('message', () => { refreshDerivedSelection(); reloadOnNewShot(); });
     const dead = () => {
       sock = null;
       // Reconnect once a minute at most: the refreshes below cover a dropped socket.
@@ -683,7 +697,7 @@ function subscribeChanged() {
     sock.addEventListener('error', dead);
   };
   open();
-  const wake = () => { if (!document.hidden) { open(); refreshDerivedSelection(); } };
+  const wake = () => { if (!document.hidden) { open(); refreshDerivedSelection(); reloadOnNewShot(); } };
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('focus', wake);
   window.addEventListener('pageshow', wake);
@@ -2424,12 +2438,13 @@ function setupBottomButtons() {
     // A null value does overwrite. Only fields DYE2 itself writes are listed --
     // finalBeverageType belongs to other writers, and roastDate is not a real
     // WorkflowContext field (the bridge drops it).
+    const keptYield = (currentWorkflow.context || {}).targetYield;
     currentWorkflow.context = {
-      // targetYield is left out on purpose: the bridge rejects an explicit null for it
+      // targetYield is never nulled: the bridge rejects an explicit null for it
       // (workflow_handler.dart rejectExplicitNulls) and 400s the WHOLE body, so listing it
       // cleared nothing at all. WorkflowContext.toJson also omits a null targetYield, so a
-      // merge cannot remove one either -- it is simply not clearable through PUT /workflow.
-      // ponytail: the drink stays until it is overwritten; needs a host change to clear.
+      // merge cannot remove one either. 0 would clear it, but also turns stop-at-weight off.
+      // ponytail: the drink stays until it is overwritten.
       targetDoseWeight: null,
       beanBatchId: null, coffeeName: null, coffeeRoaster: null,
       grinderId: null, grinderModel: null, grinderSetting: null,
@@ -2437,6 +2452,8 @@ function setupBottomButtons() {
       extras: { basketId: null, basketName: null, rpm: null, feedRate: null, note: null },
     };
     markDye(currentWorkflow.context);   // all null here, so every flag clears with its value
+    // The drink stays on screen because it stays on the machine.
+    if (keptYield != null) currentWorkflow.context.targetYield = keptYield;
     renderNextShot();
     // Sent at once, like every other edit: held back, the next stepper tap sent it anyway.
     pushWorkflow().catch(e => console.warn(e));
@@ -2505,6 +2522,7 @@ async function initializeDyeDashboard() {
       getRecipes().catch(() => []),
       getAutoFavourites().catch(() => []),
     ]);
+    latestShotId = latestResult ? latestResult.id : null;
     seedLatestShot(latestResult, countResult && typeof countResult.total === 'number' ? countResult.total : null);
     // Returning from edit-shot: land back on the shot they were editing, not the newest. That
     // needs the real window, so this one path waits for it rather than painting the newest and

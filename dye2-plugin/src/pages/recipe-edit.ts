@@ -76,6 +76,8 @@ const styles = `
   .re-divider { height: 1px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   /* Figma 2396:865/910/962: 2px rule between the two steppers in each variables row */
   .re-vrule { width: 2px; align-self: stretch; background: var(--profile-button-outline-color); flex-shrink: 0; }
+  /* "0.8ml/s" is wider than a stepper value; borrow the gaps beside it so nothing moves. */
+  #re-steam-value { width: 96px; margin: 0 -12px; }
   .re-var-block { display: flex; flex-direction: column; gap: 8px; }
   .re-var-label { font-size: 22px; font-weight: 700; color: var(--mimoja-blue); margin-bottom: 2px; }
   /* Figma: grinder options are plain text (no box) — active bold blue, inactive grey, wide gaps.
@@ -679,7 +681,28 @@ function workflowToRecipePatch(wf) {
   const ctx = (wf && wf.context) || {};
   const g = grinders.find(x => ctx.grinderId ? x.id === ctx.grinderId : (x.model || x.name) === ctx.grinderModel);
   const extras = ctx.extras || {};
+  const bean = ctx.coffeeName ? beans.find(b => b.name === ctx.coffeeName &&
+    (!ctx.coffeeRoaster || b.roaster === ctx.coffeeRoaster)) : null;
+  // The machine settings the form shows. Left out, withDefaultVariables fills each with its
+  // first preset chip, and applying the recipe sets the machine to a number it never ran.
+  const steam = (wf && wf.steamSettings) || {}, water = (wf && wf.hotWaterData) || {}, rinse = (wf && wf.rinseData) || {};
+  const steamOff = steam.duration === 0 || steam.targetTemperature < 135;
+  const machine = {
+    brewC: profileBrewCOf(wf && wf.profile),
+    // Off is the machine's state, not the recipe's (dye2#30, STEAM_OFF_KEYS): saved, every
+    // later apply would turn steam off.
+    steamTempC: steamOff ? null : steam.targetTemperature,
+    steamTimeS: steamOff ? null : steam.duration,
+    steamFlowMls: steam.flow,
+    steamStopAtTempC: steam.stopAtTemperature,
+    flushS: rinse.duration,
+    hotWaterMl: water.volume,
+    hotWaterTempC: water.targetTemperature,
+  };
+  for (const k of Object.keys(machine)) if (machine[k] == null) delete machine[k];
   return {
+    ...(ctx.coffeeName ? { beanId: bean ? bean.id : null, beanName: ctx.coffeeName,
+      beanRoaster: ctx.coffeeRoaster || null, beanBatchId: ctx.beanBatchId || null } : {}),
     barista: ctx.baristaName || ctx.barista || '',
     drinker: ctx.drinkerName || ctx.drinker || '',
     // getWorkflow().profile is a required, non-nullable field on Decaid's Workflow model
@@ -690,6 +713,7 @@ function workflowToRecipePatch(wf) {
     profileTitle: (wf && wf.profile && wf.profile.title) || null,
     profileSnapshot: usableProfileSnapshot(wf && wf.profile) ? wf.profile : null,
     dashboardVariables: {
+      ...machine,
       dose:  ctx.targetDoseWeight,
       drink: ctx.targetYield,
       grind: ctx.grinderSetting,
@@ -1417,7 +1441,12 @@ function setupFooter() {
   document.addEventListener('click', () => rfDrop?.classList.remove('open'));
 
   document.getElementById('re-read-from-workflow')?.addEventListener('click', async () => {
-    applyToCurrentRecipe(await readFromWorkflow());
+    const patch = await readFromWorkflow();
+    // Keep the mode on screen: a recipe holding neither would be flipped by the values read in.
+    const dv = patch.dashboardVariables, held = recipe.dashboardVariables || {};
+    dv.steamMode = held.steamMode || activeMode('re-steam-mode');
+    dv.hotWaterMode = held.hotWaterMode || activeMode('re-hotwater-mode');
+    applyToCurrentRecipe(patch);
     rfDrop?.classList.remove('open');
   });
   // Route to the Auto Favourites picker (select a card + Confirm). On return,

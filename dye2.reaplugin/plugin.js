@@ -25,9 +25,10 @@ function resolveTheme(o) {
   var param = normalizeTheme(o.param);
   var cached = normalizeTheme(o.cached);
   var remote = normalizeTheme(o.remote);
+  var decaid = o.decaidMode === 'system' ? (o.systemDark ? 'dark' : 'light') : normalizeTheme(o.decaidMode);
   return {
-    theme: param || remote || cached || 'light',
-    cache: remote,
+    theme: param || remote || decaid || cached || 'light',
+    cache: remote || decaid,
   };
 }
 
@@ -42,11 +43,19 @@ function resolveTheme(o) {
   // not a 404 (kv_store_handler.dart:18 hands store.get straight to jsonOk); that, a real
   // error status, no Decaid at all and a junk value are all swallowed the same way, and the
   // page stays on what it already applied.
+  function json(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : null; }); }
   try {
-    fetch('/api/v1/store/streamlineSettings/theme')
-      .then(function (r) { return r.ok ? r.json() : null; })
+    json('/api/v1/store/streamlineSettings/theme')
       .then(function (remote) {
-        var r = resolveTheme({ param: param, cached: cached, remote: remote });
+        if (normalizeTheme(remote)) return { remote: remote };
+        return json('/api/v1/settings').then(function (s) {
+          return { decaidMode: s && s.themeMode, systemDark: matchMedia('(prefers-color-scheme: dark)').matches };
+        });
+      })
+      .then(function (found) {
+        found.param = param;
+        found.cached = cached;
+        var r = resolveTheme(found);
         if (r.cache) { try { localStorage.setItem('dye2Theme', r.cache); } catch (e) {} }
         if (root.getAttribute('data-theme') !== r.theme) root.setAttribute('data-theme', r.theme);
       })
@@ -213,8 +222,26 @@ ${kbPlanScript}
     var box = el.getBoundingClientRect();
     var modal = fixedAncestor(el.parentElement);
     var scroller = modal ? null : scrollableAncestor(el.parentElement);
+    // A popup has to keep its buttons above the keyboard too, not just the field: aim for the
+    // bottom of its card (the field's top still caps the shift). A tall card shrinks with the
+    // viewport and scrolls inside itself, so bring the field into view there first.
+    var bottom = box.bottom;
+    if (modal && modal !== el) {
+      var inner = scrollableAncestor(el.parentElement);
+      if (inner) {
+        var view = inner.getBoundingClientRect();
+        if (box.top < view.top || box.bottom > view.bottom) {
+          inner.scrollTop += ((box.top + box.bottom) - (view.top + view.bottom)) / 2 / lastSy;
+          box = el.getBoundingClientRect();
+        }
+      }
+      var card = el;
+      while (card.parentElement && card.parentElement !== modal) card = card.parentElement;
+      bottom = card.getBoundingClientRect().bottom;
+    }
     var plan = kbPlan({
-      fieldBottom: box.bottom, fieldTop: box.top, vvTop: vv.offsetTop, vvHeight: vv.height,
+      fieldBottom: bottom, fieldTop: box.top, vvTop: vv.offsetTop, vvHeight: vv.height,
+      margin: modal ? 8 : undefined,
       scale: lastSy, hasModal: !!modal,
       scrollerRoom: scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : null
     });
@@ -7263,6 +7290,20 @@ function refreshDerivedSelection() {
 // own \`changed\` socket after that write (docs/KV_CONTRACT.md, "Freshness"), so listen for it.
 // Visibility/focus are belt-and-braces: the skin can host this page in an iframe that never
 // loses visibility, so the socket is the signal that actually fires there.
+// A shot pulled while this page is open: the plugin pushes once it has recorded it. Not while
+// the user is typing, which a reload would throw away.
+let latestShotId;   // undefined until the first load knows it; null is "no shots yet"
+async function reloadOnNewShot() {
+  const latest = await getLatestShot().catch(() => null);
+  if (!latest || latestShotId === undefined || latest.id === latestShotId) return;
+  if (/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') ||
+      document.getElementById('dye-add-note-overlay')?.classList.contains('open')) {
+    document.addEventListener('focusout', () => setTimeout(reloadOnNewShot, 300), { once: true });
+    return;
+  }
+  window.location.reload();
+}
+
 function subscribeChanged() {
   let sock = null, retry = null;
   const open = () => {
@@ -7271,7 +7312,7 @@ function subscribeChanged() {
       sock = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host +
         '/ws/v1/plugins/dye2.reaplugin/changed');   // Decaid serves plugin sockets under /ws/v1 (plugins_handler.dart); /api/v1 answers 400
     } catch (e) { return; }
-    sock.addEventListener('message', () => refreshDerivedSelection());
+    sock.addEventListener('message', () => { refreshDerivedSelection(); reloadOnNewShot(); });
     const dead = () => {
       sock = null;
       // Reconnect once a minute at most: the refreshes below cover a dropped socket.
@@ -7281,7 +7322,7 @@ function subscribeChanged() {
     sock.addEventListener('error', dead);
   };
   open();
-  const wake = () => { if (!document.hidden) { open(); refreshDerivedSelection(); } };
+  const wake = () => { if (!document.hidden) { open(); refreshDerivedSelection(); reloadOnNewShot(); } };
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('focus', wake);
   window.addEventListener('pageshow', wake);
@@ -9022,12 +9063,13 @@ function setupBottomButtons() {
     // A null value does overwrite. Only fields DYE2 itself writes are listed --
     // finalBeverageType belongs to other writers, and roastDate is not a real
     // WorkflowContext field (the bridge drops it).
+    const keptYield = (currentWorkflow.context || {}).targetYield;
     currentWorkflow.context = {
-      // targetYield is left out on purpose: the bridge rejects an explicit null for it
+      // targetYield is never nulled: the bridge rejects an explicit null for it
       // (workflow_handler.dart rejectExplicitNulls) and 400s the WHOLE body, so listing it
       // cleared nothing at all. WorkflowContext.toJson also omits a null targetYield, so a
-      // merge cannot remove one either -- it is simply not clearable through PUT /workflow.
-      // ponytail: the drink stays until it is overwritten; needs a host change to clear.
+      // merge cannot remove one either. 0 would clear it, but also turns stop-at-weight off.
+      // ponytail: the drink stays until it is overwritten.
       targetDoseWeight: null,
       beanBatchId: null, coffeeName: null, coffeeRoaster: null,
       grinderId: null, grinderModel: null, grinderSetting: null,
@@ -9035,6 +9077,8 @@ function setupBottomButtons() {
       extras: { basketId: null, basketName: null, rpm: null, feedRate: null, note: null },
     };
     markDye(currentWorkflow.context);   // all null here, so every flag clears with its value
+    // The drink stays on screen because it stays on the machine.
+    if (keptYield != null) currentWorkflow.context.targetYield = keptYield;
     renderNextShot();
     // Sent at once, like every other edit: held back, the next stepper tap sent it anyway.
     pushWorkflow().catch(e => console.warn(e));
@@ -9103,6 +9147,7 @@ async function initializeDyeDashboard() {
       getRecipes().catch(() => []),
       getAutoFavourites().catch(() => []),
     ]);
+    latestShotId = latestResult ? latestResult.id : null;
     seedLatestShot(latestResult, countResult && typeof countResult.total === 'number' ? countResult.total : null);
     // Returning from edit-shot: land back on the shot they were editing, not the newest. That
     // needs the real window, so this one path waits for it rather than painting the newest and
@@ -9852,6 +9897,11 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
     line-height: 1.6; color: var(--text-primary);
   }
   .notes-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: var(--mimoja-blue); }
+  /* The tablet's keyboard leaves about half the screen: keep Cancel / Save on it. */
+  @media (max-height: 500px) {
+    #es-drinker-notes-overlay .notes-modal { padding: 20px 32px; max-height: 95vh; }
+    #es-drinker-notes-input { min-height: 100px !important; height: 100px; }
+  }
   .notes-modal-close {
     margin-top: 30px; padding: 14px 40px;
     background: var(--mimoja-blue); color: var(--on-accent);
@@ -13207,6 +13257,8 @@ function assignQuery(slot, returnTo) {
   .re-divider { height: 1px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   /* Figma 2396:865/910/962: 2px rule between the two steppers in each variables row */
   .re-vrule { width: 2px; align-self: stretch; background: var(--profile-button-outline-color); flex-shrink: 0; }
+  /* "0.8ml/s" is wider than a stepper value; borrow the gaps beside it so nothing moves. */
+  #re-steam-value { width: 96px; margin: 0 -12px; }
   .re-var-block { display: flex; flex-direction: column; gap: 8px; }
   .re-var-label { font-size: 22px; font-weight: 700; color: var(--mimoja-blue); margin-bottom: 2px; }
   /* Figma: grinder options are plain text (no box) — active bold blue, inactive grey, wide gaps.
@@ -13878,7 +13930,28 @@ function workflowToRecipePatch(wf) {
   const ctx = (wf && wf.context) || {};
   const g = grinders.find(x => ctx.grinderId ? x.id === ctx.grinderId : (x.model || x.name) === ctx.grinderModel);
   const extras = ctx.extras || {};
+  const bean = ctx.coffeeName ? beans.find(b => b.name === ctx.coffeeName &&
+    (!ctx.coffeeRoaster || b.roaster === ctx.coffeeRoaster)) : null;
+  // The machine settings the form shows. Left out, withDefaultVariables fills each with its
+  // first preset chip, and applying the recipe sets the machine to a number it never ran.
+  const steam = (wf && wf.steamSettings) || {}, water = (wf && wf.hotWaterData) || {}, rinse = (wf && wf.rinseData) || {};
+  const steamOff = steam.duration === 0 || steam.targetTemperature < 135;
+  const machine = {
+    brewC: profileBrewCOf(wf && wf.profile),
+    // Off is the machine's state, not the recipe's (dye2#30, STEAM_OFF_KEYS): saved, every
+    // later apply would turn steam off.
+    steamTempC: steamOff ? null : steam.targetTemperature,
+    steamTimeS: steamOff ? null : steam.duration,
+    steamFlowMls: steam.flow,
+    steamStopAtTempC: steam.stopAtTemperature,
+    flushS: rinse.duration,
+    hotWaterMl: water.volume,
+    hotWaterTempC: water.targetTemperature,
+  };
+  for (const k of Object.keys(machine)) if (machine[k] == null) delete machine[k];
   return {
+    ...(ctx.coffeeName ? { beanId: bean ? bean.id : null, beanName: ctx.coffeeName,
+      beanRoaster: ctx.coffeeRoaster || null, beanBatchId: ctx.beanBatchId || null } : {}),
     barista: ctx.baristaName || ctx.barista || '',
     drinker: ctx.drinkerName || ctx.drinker || '',
     // getWorkflow().profile is a required, non-nullable field on Decaid's Workflow model
@@ -13889,6 +13962,7 @@ function workflowToRecipePatch(wf) {
     profileTitle: (wf && wf.profile && wf.profile.title) || null,
     profileSnapshot: usableProfileSnapshot(wf && wf.profile) ? wf.profile : null,
     dashboardVariables: {
+      ...machine,
       dose:  ctx.targetDoseWeight,
       drink: ctx.targetYield,
       grind: ctx.grinderSetting,
@@ -14616,7 +14690,12 @@ function setupFooter() {
   document.addEventListener('click', () => rfDrop?.classList.remove('open'));
 
   document.getElementById('re-read-from-workflow')?.addEventListener('click', async () => {
-    applyToCurrentRecipe(await readFromWorkflow());
+    const patch = await readFromWorkflow();
+    // Keep the mode on screen: a recipe holding neither would be flipped by the values read in.
+    const dv = patch.dashboardVariables, held = recipe.dashboardVariables || {};
+    dv.steamMode = held.steamMode || activeMode('re-steam-mode');
+    dv.hotWaterMode = held.hotWaterMode || activeMode('re-hotwater-mode');
+    applyToCurrentRecipe(patch);
     rfDrop?.classList.remove('open');
   });
   // Route to the Auto Favourites picker (select a card + Confirm). On return,

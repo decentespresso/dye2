@@ -305,3 +305,24 @@ console.log('ok   the dashboard opens the changed socket on the websocket route'
   assert.ok(/id="dye-shot-grinder"[^>]*cursor-pointer/.test(dash), 'grinder readout looks tappable');
 }
 console.log('ok   the Last Shot beans and grinder open their pickers');
+
+// A push reloads for a new shot only once the first load knows the latest one, and not mid-typing.
+{
+  const src = readFileSync(new URL('../src/pages/dashboard.ts', import.meta.url), 'utf8');
+  const at = src.indexOf('async function reloadOnNewShot()');
+  const code = src.slice(at, src.indexOf('\n}\n', at) + 2);
+  const reloads = async (known, tagName = 'BODY') => {
+    let n = 0;
+    await new Function('latestShotId', 'getLatestShot', 'document', 'window', code + '\nreturn reloadOnNewShot();')(
+      known, async () => ({ id: 'b' }),
+      { activeElement: { tagName }, getElementById: () => null, addEventListener() {} },
+      { location: { reload() { n++; } } });
+    return n;
+  };
+  assert.equal(await reloads(undefined), 0, 'still loading');
+  assert.equal(await reloads('b'), 0);
+  assert.equal(await reloads('a'), 1);
+  assert.equal(await reloads(null), 1, 'the first shot ever');
+  assert.equal(await reloads('a', 'INPUT'), 0);
+  console.log('ok   reload only for a new shot');
+}

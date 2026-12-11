@@ -41,6 +41,11 @@ const styles = `
     line-height: 1.6; color: var(--text-primary);
   }
   .notes-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: var(--mimoja-blue); }
+  /* The tablet's keyboard leaves about half the screen: keep Cancel / Save on it. */
+  @media (max-height: 500px) {
+    #es-drinker-notes-overlay .notes-modal { padding: 20px 32px; max-height: 95vh; }
+    #es-drinker-notes-input { min-height: 100px !important; height: 100px; }
+  }
   .notes-modal-close {
     margin-top: 30px; padding: 14px 40px;
     background: var(--mimoja-blue); color: var(--on-accent);

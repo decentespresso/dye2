@@ -4,13 +4,15 @@
  * rule directly). One copy of the rule, used by both the page and the test — the string is
  * not type-checked, so a second hand-mirrored TS copy would only be a place to drift.
  *
- * DYE2 is a follower of the Streamline skin's theme and never a writer. Two inputs:
+ * DYE2 is a follower of the Streamline skin's theme and never a writer. Inputs:
  *  - `?theme=dark|light` — the skin passes it when it opens a plugin page as an overlay
  *    (plugin-view.js). The full-page path (the DYE button) passes none.
  *  - KV `streamlineSettings/theme` — the skin's durable copy. The skin's own localStorage
  *    is on another origin (port 3000 vs the plugin UI's 8080), so KV is the only way to
  *    learn the preference; `dye2Theme` in our own localStorage caches it so a repeat visit
  *    paints right the first time and never flashes.
+ *  - Decaid's own themeMode, read only while the user has never picked a theme in the skin
+ *    (the key above is unset). The skin follows it then (theme-policy.js), so DYE2 must too.
  *
  * A URL param wins over everything, including a fresher remote answer: it is what the skin
  * said when it opened this very page, and it is what makes `/dashboard?theme=dark` a usable
@@ -24,9 +26,10 @@ function resolveTheme(o) {
   var param = normalizeTheme(o.param);
   var cached = normalizeTheme(o.cached);
   var remote = normalizeTheme(o.remote);
+  var decaid = o.decaidMode === 'system' ? (o.systemDark ? 'dark' : 'light') : normalizeTheme(o.decaidMode);
   return {
-    theme: param || remote || cached || 'light',
-    cache: remote,
+    theme: param || remote || decaid || cached || 'light',
+    cache: remote || decaid,
   };
 }
 `;
@@ -46,11 +49,19 @@ export const themeBootstrap = `
   // not a 404 (kv_store_handler.dart:18 hands store.get straight to jsonOk); that, a real
   // error status, no Decaid at all and a junk value are all swallowed the same way, and the
   // page stays on what it already applied.
+  function json(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : null; }); }
   try {
-    fetch('/api/v1/store/streamlineSettings/theme')
-      .then(function (r) { return r.ok ? r.json() : null; })
+    json('/api/v1/store/streamlineSettings/theme')
       .then(function (remote) {
-        var r = resolveTheme({ param: param, cached: cached, remote: remote });
+        if (normalizeTheme(remote)) return { remote: remote };
+        return json('/api/v1/settings').then(function (s) {
+          return { decaidMode: s && s.themeMode, systemDark: matchMedia('(prefers-color-scheme: dark)').matches };
+        });
+      })
+      .then(function (found) {
+        found.param = param;
+        found.cached = cached;
+        var r = resolveTheme(found);
         if (r.cache) { try { localStorage.setItem('dye2Theme', r.cache); } catch (e) {} }
         if (root.getAttribute('data-theme') !== r.theme) root.setAttribute('data-theme', r.theme);
       })

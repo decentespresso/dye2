@@ -123,8 +123,26 @@ ${kbPlanScript}
     var box = el.getBoundingClientRect();
     var modal = fixedAncestor(el.parentElement);
     var scroller = modal ? null : scrollableAncestor(el.parentElement);
+    // A popup has to keep its buttons above the keyboard too, not just the field: aim for the
+    // bottom of its card (the field's top still caps the shift). A tall card shrinks with the
+    // viewport and scrolls inside itself, so bring the field into view there first.
+    var bottom = box.bottom;
+    if (modal && modal !== el) {
+      var inner = scrollableAncestor(el.parentElement);
+      if (inner) {
+        var view = inner.getBoundingClientRect();
+        if (box.top < view.top || box.bottom > view.bottom) {
+          inner.scrollTop += ((box.top + box.bottom) - (view.top + view.bottom)) / 2 / lastSy;
+          box = el.getBoundingClientRect();
+        }
+      }
+      var card = el;
+      while (card.parentElement && card.parentElement !== modal) card = card.parentElement;
+      bottom = card.getBoundingClientRect().bottom;
+    }
     var plan = kbPlan({
-      fieldBottom: box.bottom, fieldTop: box.top, vvTop: vv.offsetTop, vvHeight: vv.height,
+      fieldBottom: bottom, fieldTop: box.top, vvTop: vv.offsetTop, vvHeight: vv.height,
+      margin: modal ? 8 : undefined,
       scale: lastSy, hasModal: !!modal,
       scrollerRoom: scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : null
     });

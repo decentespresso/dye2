@@ -19,6 +19,12 @@ assert.equal(resolveTheme({ param: 'dark', remote: 'light' }).cache, 'light', 'c
 assert.equal(resolveTheme({ param: 'dark', cached: 'light' }).cache, null, 'a param alone is never cached');
 assert.equal(resolveTheme({ cached: 'dark', remote: 'junk' }).cache, null, 'junk remote is not cached');
 
+// No theme picked in the skin: follow Decaid's switch, as the skin does.
+assert.equal(resolveTheme({ decaidMode: 'system', systemDark: true }).theme, 'dark');
+assert.equal(resolveTheme({ decaidMode: 'system', systemDark: false, cached: 'dark' }).theme, 'light');
+assert.equal(resolveTheme({ decaidMode: 'dark' }).cache, 'dark');
+assert.equal(resolveTheme({ remote: 'light', decaidMode: 'dark' }).theme, 'light', 'the picked theme wins');
+
 // The bootstrap is an unchecked string: at least make sure it parses.
 new Function(themeBootstrap);
 

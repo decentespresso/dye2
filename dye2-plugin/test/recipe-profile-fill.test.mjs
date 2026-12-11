@@ -357,8 +357,9 @@ const fn = (src, sig) => { const i = src.indexOf(sig); return src.slice(i, src.i
   const grinders = [{ id: 'g1', model: 'Niche Zero' }, { id: 'g2', model: 'C40' }];
   // usableProfileSnapshot reaches the page from devApiScript, so inject the real one.
   const usableSrc = fn(read('../src/utils/dev-api.ts'), 'function usableProfileSnapshot(p)');
-  const toPatch = new Function('grinders',
-    usableSrc + fn(edit, 'function workflowToRecipePatch(wf)') + '; return workflowToRecipePatch;')(grinders);
+  const toPatch = new Function('grinders', 'beans',
+    usableSrc + fn(edit, 'function profileBrewCOf(prof)') + fn(edit, 'function workflowToRecipePatch(wf)') +
+    '; return workflowToRecipePatch;')(grinders, [{ id: 'bn1', name: 'Kenya', roaster: 'R' }]);
 
   const wf = {
     profile: { id: 'profile:x', title: 'Adaptive v2', steps: [{ temperature: 92 }] },
@@ -373,10 +374,26 @@ const fn = (src, sig) => { const i = src.indexOf(sig); return src.slice(i, src.i
   assert.equal(p.profileTitle, 'Adaptive v2');
   assert.equal(p.profileSnapshot.steps[0].temperature, 92, 'a recorded profile with steps is captured');
   assert.deepEqual(p.dashboardVariables,
-    { dose: 18.5, drink: 37, grind: '4.2', rpm: 75, grinderId: 'g2', basketId: 'b1', basketName: '18g VST' },
+    { brewC: 92, dose: 18.5, drink: 37, grind: '4.2', rpm: 75, grinderId: 'g2', basketId: 'b1', basketName: '18g VST' },
     'the grinder is resolved by model when the shot carries no id');
   assert.equal(p.barista, 'Mark');
   assert.equal(p.drinker, 'John');
+
+  // A shot's own bean and machine settings come along, so applying the recipe changes neither.
+  const full = toPatch({
+    context: { coffeeName: 'Kenya', coffeeRoaster: 'R' },
+    steamSettings: { targetTemperature: 150, duration: 50, flow: 0.8, stopAtTemperature: 0 },
+    hotWaterData: { targetTemperature: 75, volume: 50 }, rinseData: { duration: 10 },
+  });
+  assert.equal(full.beanId, 'bn1');
+  assert.equal(full.beanName, 'Kenya');
+  assert.deepEqual(
+    ['steamTimeS', 'steamFlowMls', 'flushS', 'hotWaterMl', 'hotWaterTempC'].map(k => full.dashboardVariables[k]),
+    [50, 0.8, 10, 50, 75]);
+  assert.equal(full.dashboardVariables.steamTempC, 150);
+  const off = toPatch({ steamSettings: { targetTemperature: 0, duration: 0 } }).dashboardVariables;
+  assert.ok(!('steamTimeS' in off) && !('steamTempC' in off), 'steam being off is never saved into a recipe');
+  assert.ok(!('beanName' in toPatch({})), 'a workflow naming no bean leaves the recipe bean alone');
 
   // A thin recorded profile is not a snapshot, and an empty workflow is not a crash.
   assert.equal(toPatch({ profile: { id: 'p', title: 'T', steps: [] }, context: {} }).profileSnapshot, null,
