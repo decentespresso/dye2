@@ -23,6 +23,11 @@ const content = `
 </div>
 `;
 
+const archivedCss = `
+  .dye-card.dye-card-archived { opacity: 0.45; border-style: dashed; }
+  .dye-card.dye-card-archived:hover { opacity: 0.65; }
+`;
+
 const pageScript = `
 ${cardLongPressScript}
 
@@ -119,18 +124,26 @@ function renderBeanCards(grid, beans, confirmBtn) {
   bcCard.addEventListener('click', () => { window.location.href = 'bc-import'; });
   grid.appendChild(bcCard);
 
-  beans.forEach(bean => {
+  // Archived beans sort to the end and are not offerable; a tap opens the editor (UNARCHIVE).
+  [...beans.filter(b => !b.archived), ...beans.filter(b => b.archived)].forEach(bean => {
     const card = document.createElement('div');
-    card.className = 'dye-card';
+    card.className = 'dye-card' + (bean.archived ? ' dye-card-archived' : '');
     const batch = batchMap[bean.id];
     const line3 = beanLine3(batch);
     card.title = 'Long-press to edit';
     card.innerHTML =
       '<div class="dye-card-name">' + esc(beanLine1(bean, batch) || 'Unnamed') + '</div>' +
       (bean.roaster ? '<div class="dye-card-sub">' + esc(bean.roaster) + '</div>' : '') +
+      (bean.archived ? '<div class="dye-card-sub">Archived</div>' : '') +
       (line3 ? '<div class="dye-card-date">' + esc(line3) + '</div>' : '');
     // Long-press opens the editor (the plain tap stays select-only, no second-tap-to-edit).
     attachCardLongPress(card, () => { window.location.href = 'add-bean?id=' + encodeURIComponent(bean.id); });
+    if (bean.archived) {
+      card.title = 'Archived -- tap to edit';
+      card.addEventListener('click', () => { window.location.href = 'add-bean?id=' + encodeURIComponent(bean.id); });
+      grid.appendChild(card);
+      return;
+    }
     if (bean.id === selectedBeanId) card.classList.add('dye-card-selected');
     card.addEventListener('click', () => {
       grid.querySelectorAll('.dye-card').forEach(c => c.classList.remove('dye-card-selected'));
@@ -202,7 +215,7 @@ async function initializeDyeBeans() {
   let currentSort = 'recent';
 
   try {
-    const result = await getBeans();
+    const result = await getBeans(true);
     beansCache = Array.isArray(result) ? result : (result.items || []);
   } catch (e) {
     console.error('Failed to load beans:', e);
@@ -277,6 +290,6 @@ export function renderBeanPickerPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Select Beans", content, dyePickerCss, [devApiScript, pageScript]),
+    body: devPageShell("Select Beans", content, dyePickerCss + archivedCss, [devApiScript, pageScript]),
   };
 }

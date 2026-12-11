@@ -3066,6 +3066,10 @@ function dyeConfirm(message, opts) {
   </div>
 </div>
 `;
+	var archivedCss = `
+  .dye-card.dye-card-archived { opacity: 0.45; border-style: dashed; }
+  .dye-card.dye-card-archived:hover { opacity: 0.65; }
+`;
 	var pageScript$13 = `
 ${cardLongPressScript}
 
@@ -3162,18 +3166,26 @@ function renderBeanCards(grid, beans, confirmBtn) {
   bcCard.addEventListener('click', () => { window.location.href = 'bc-import'; });
   grid.appendChild(bcCard);
 
-  beans.forEach(bean => {
+  // Archived beans sort to the end and are not offerable; a tap opens the editor (UNARCHIVE).
+  [...beans.filter(b => !b.archived), ...beans.filter(b => b.archived)].forEach(bean => {
     const card = document.createElement('div');
-    card.className = 'dye-card';
+    card.className = 'dye-card' + (bean.archived ? ' dye-card-archived' : '');
     const batch = batchMap[bean.id];
     const line3 = beanLine3(batch);
     card.title = 'Long-press to edit';
     card.innerHTML =
       '<div class="dye-card-name">' + esc(beanLine1(bean, batch) || 'Unnamed') + '</div>' +
       (bean.roaster ? '<div class="dye-card-sub">' + esc(bean.roaster) + '</div>' : '') +
+      (bean.archived ? '<div class="dye-card-sub">Archived</div>' : '') +
       (line3 ? '<div class="dye-card-date">' + esc(line3) + '</div>' : '');
     // Long-press opens the editor (the plain tap stays select-only, no second-tap-to-edit).
     attachCardLongPress(card, () => { window.location.href = 'add-bean?id=' + encodeURIComponent(bean.id); });
+    if (bean.archived) {
+      card.title = 'Archived -- tap to edit';
+      card.addEventListener('click', () => { window.location.href = 'add-bean?id=' + encodeURIComponent(bean.id); });
+      grid.appendChild(card);
+      return;
+    }
     if (bean.id === selectedBeanId) card.classList.add('dye-card-selected');
     card.addEventListener('click', () => {
       grid.querySelectorAll('.dye-card').forEach(c => c.classList.remove('dye-card-selected'));
@@ -3245,7 +3257,7 @@ async function initializeDyeBeans() {
   let currentSort = 'recent';
 
   try {
-    const result = await getBeans();
+    const result = await getBeans(true);
     beansCache = Array.isArray(result) ? result : (result.items || []);
   } catch (e) {
     console.error('Failed to load beans:', e);
@@ -3319,7 +3331,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Select Beans", content$9, dyePickerCss, [devApiScript, pageScript$13])
+			body: devPageShell("Select Beans", content$9, dyePickerCss + archivedCss, [devApiScript, pageScript$13])
 		};
 	}
 	//#endregion
@@ -5237,6 +5249,9 @@ async function deleteBeanWithBatches(beanId, api) {
   <div class="flex justify-between items-center px-[37px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[165px]">
     <h1 id="dye-add-bean-title" class="text-[38px] font-bold text-[var(--text-primary)] no-select">Add New Beans</h1>
     <div class="flex items-center gap-[16px]">
+      <button id="dye-archive-btn" style="display:none" class="flex justify-center items-center w-[240px] h-[82px] py-[27px] rounded-[68px] font-bold text-[24px] text-[var(--text-primary)]">
+        ARCHIVE
+      </button>
       <button id="dye-delete-btn" style="display:none" class="flex justify-center items-center w-[240px] h-[82px] py-[27px] rounded-[68px] font-bold text-[24px] text-[var(--danger-text)]">
         DELETE
       </button>
@@ -5482,6 +5497,7 @@ async function initializeDyeAddBean() {
 
   const editBeanId = new URLSearchParams(location.search).get('id');
   let editBatch = null;
+  let beanArchived = false;
 
   if (!beansCache) {
     try { beansCache = await getBeans(); }
@@ -5500,6 +5516,7 @@ async function initializeDyeAddBean() {
     try {
       const [bean, batches] = await Promise.all([getBean(editBeanId), getBeanBatches(editBeanId)]);
       editBatch = latestBatch(batches);
+      beanArchived = !!bean.archived;
 
       nameInput.value = bean.name || '';
       roasterInput.value = bean.roaster || '';
@@ -5542,6 +5559,33 @@ async function initializeDyeAddBean() {
 
   if (cancelBtn) {
     cancelBtn.addEventListener('click', () => { window.location.href = 'bean-picker'; });
+  }
+
+  // Archive is the reversible one: the bean leaves the pickers but keeps working in the shots and
+  // recipes that name it. The picker lists archived beans dimmed at the end, so this is also UNARCHIVE.
+  // PUT deep-merges, so the flag alone is the whole body.
+  const archiveBtn = document.getElementById('dye-archive-btn');
+  if (archiveBtn && editBeanId) {
+    archiveBtn.style.display = '';
+    archiveBtn.textContent = beanArchived ? 'UNARCHIVE' : 'ARCHIVE';
+    archiveBtn.addEventListener('click', async () => {
+      const next = !beanArchived;
+      if (next && !confirm('Archive this bean? It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.')) return;
+      const errEl = document.getElementById('dye-delete-error');
+      try {
+        await updateBean(editBeanId, { archived: next });
+        // An archived bean must not stay picked: CONFIRM would write it to the workflow.
+        if (next && sessionStorage.getItem('dye_selectedBeanId') === editBeanId) {
+          ['dye_selectedBeanId','dye_selectedBeanName','dye_selectedBeanRoaster','dye_selectedBatchId','dye_selectedRoastDate']
+            .forEach(k => sessionStorage.removeItem(k));
+        }
+        beansCache = null;
+        window.location.href = 'bean-picker';
+      } catch (e) {
+        console.error('Failed to archive bean:', e);
+        if (errEl) { errEl.textContent = (next ? 'Archive' : 'Unarchive') + ' failed: ' + e.message; errEl.style.display = ''; }
+      }
+    });
   }
 
   const deleteBtn = document.getElementById('dye-delete-btn');

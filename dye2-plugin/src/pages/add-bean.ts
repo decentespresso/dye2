@@ -189,6 +189,9 @@ const content = `
   <div class="flex justify-between items-center px-[37px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[165px]">
     <h1 id="dye-add-bean-title" class="text-[38px] font-bold text-[var(--text-primary)] no-select">Add New Beans</h1>
     <div class="flex items-center gap-[16px]">
+      <button id="dye-archive-btn" style="display:none" class="flex justify-center items-center w-[240px] h-[82px] py-[27px] rounded-[68px] font-bold text-[24px] text-[var(--text-primary)]">
+        ARCHIVE
+      </button>
       <button id="dye-delete-btn" style="display:none" class="flex justify-center items-center w-[240px] h-[82px] py-[27px] rounded-[68px] font-bold text-[24px] text-[var(--danger-text)]">
         DELETE
       </button>
@@ -416,6 +419,7 @@ async function initializeDyeAddBean() {
 
   const editBeanId = new URLSearchParams(location.search).get('id');
   let editBatch = null;
+  let beanArchived = false;
 
   if (!beansCache) {
     try { beansCache = await getBeans(); }
@@ -434,6 +438,7 @@ async function initializeDyeAddBean() {
     try {
       const [bean, batches] = await Promise.all([getBean(editBeanId), getBeanBatches(editBeanId)]);
       editBatch = latestBatch(batches);
+      beanArchived = !!bean.archived;
 
       nameInput.value = bean.name || '';
       roasterInput.value = bean.roaster || '';
@@ -476,6 +481,33 @@ async function initializeDyeAddBean() {
 
   if (cancelBtn) {
     cancelBtn.addEventListener('click', () => { window.location.href = 'bean-picker'; });
+  }
+
+  // Archive is the reversible one: the bean leaves the pickers but keeps working in the shots and
+  // recipes that name it. The picker lists archived beans dimmed at the end, so this is also UNARCHIVE.
+  // PUT deep-merges, so the flag alone is the whole body.
+  const archiveBtn = document.getElementById('dye-archive-btn');
+  if (archiveBtn && editBeanId) {
+    archiveBtn.style.display = '';
+    archiveBtn.textContent = beanArchived ? 'UNARCHIVE' : 'ARCHIVE';
+    archiveBtn.addEventListener('click', async () => {
+      const next = !beanArchived;
+      if (next && !confirm('Archive this bean? It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.')) return;
+      const errEl = document.getElementById('dye-delete-error');
+      try {
+        await updateBean(editBeanId, { archived: next });
+        // An archived bean must not stay picked: CONFIRM would write it to the workflow.
+        if (next && sessionStorage.getItem('dye_selectedBeanId') === editBeanId) {
+          ['dye_selectedBeanId','dye_selectedBeanName','dye_selectedBeanRoaster','dye_selectedBatchId','dye_selectedRoastDate']
+            .forEach(k => sessionStorage.removeItem(k));
+        }
+        beansCache = null;
+        window.location.href = 'bean-picker';
+      } catch (e) {
+        console.error('Failed to archive bean:', e);
+        if (errEl) { errEl.textContent = (next ? 'Archive' : 'Unarchive') + ' failed: ' + e.message; errEl.style.display = ''; }
+      }
+    });
   }
 
   const deleteBtn = document.getElementById('dye-delete-btn');
