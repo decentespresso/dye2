@@ -913,6 +913,29 @@ async function buildFavouriteWorkflow(fav) {
   return wf;
 }
 
+// CONFIRM on the favourites page when no DYE2 page is waiting for the pick. A recent's stored
+// body carries the shot's recorded values and nulls; a saved favourite is built from its snapshot.
+async function applyFavouriteWorkflow(fav) {
+  const wf = fav.auto && fav.workflow
+    ? JSON.parse(JSON.stringify(fav.workflow))
+    : await buildFavouriteWorkflow(fav);
+  markDye(wf.context);
+  const ex = wf.context.extras || {};
+  wf.context.extras = { ...ex, dye: { ...(ex.dye || {}), v: 1, recipeId: null } };   // not a recipe
+  return updateWorkflow(wf);
+}
+
+// Why this recipe form must not be saved, as the SAVE button's label; null when it may. A blank
+// recipe still clears every field it does not hold when applied.
+function recipeSaveBlocker(data) {
+  if (!String(data.name || '').trim()) return 'ENTER A NAME';
+  const { steamMode, hotWaterMode, equipmentCustom, ...dv } = data.dashboardVariables || {};
+  const values = [data.beanId, data.beanName, data.profileId, data.profileTitle, data.barista, data.drinker,
+    ...Object.values(dv)];
+  const has = v => Array.isArray(v) ? v.length > 0 : v != null && v !== '';
+  return values.some(has) ? null : 'ADD A VALUE';
+}
+
 /* The machine settings a recipe can hold, dashboardVariables name -> Workflow field. Each is
    optional: absent/null means leave the machine's value alone, and 0 is a real value
    (stopAtTemperature 0 is "off"). steamMode/hotWaterMode are not here: they only choose which
@@ -7267,7 +7290,7 @@ function subscribeChanged() {
 // Re-read before applying an item, so the apply lands on what the machine holds now rather
 // than on what this page read when it opened — otherwise a recipe whose values match the
 // page-open copy diffs to nothing and is never actually applied. Skipped while this page has
-// an edit it has not sent yet (the Clear button's nulls), which a re-read would drop.
+// an edit it has not sent yet (a failed send), which a re-read would drop.
 async function refreshWorkflow() {
   if (!currentWorkflow || Object.keys(workflowPatch(baseWorkflow, currentWorkflow)).length) return;
   const live = await getWorkflow().catch(() => null);
@@ -8885,6 +8908,7 @@ function setupClipboardPaste() {
     // Show the copied shot's profile name (only revealed on clipboard copy).
     const profileEl = document.getElementById('dye-profile-name');
     if (profileEl) profileEl.textContent = (wf.profile && wf.profile.title) || '—';
+    pushWorkflow().catch(e => console.warn(e));
   });
 }
 
@@ -8991,7 +9015,7 @@ function setupBottomButtons() {
   if (clearBtn) clearBtn.addEventListener('click', () => {
     if (!currentWorkflow) return;
     snapshotWorkflow();
-    // Explicit nulls, not an empty object. Done PUTs this context and the bridge
+    // Explicit nulls, not an empty object. This context is PUT and the bridge
     // deep-merges it (deepMergeJson): an empty map iterates nothing and leaves
     // every field standing, so assigning {} cleared the display while the bean,
     // grinder and dose survived on the bridge and came back on the next open.
@@ -9012,6 +9036,8 @@ function setupBottomButtons() {
     };
     markDye(currentWorkflow.context);   // all null here, so every flag clears with its value
     renderNextShot();
+    // Sent at once, like every other edit: held back, the next stepper tap sent it anyway.
+    pushWorkflow().catch(e => console.warn(e));
   });
 }
 
@@ -11985,11 +12011,36 @@ async function initAutoFavs() {
   document.getElementById('dye-cards-container')?.addEventListener('scroll', updateCardsThumb);
   window.addEventListener('resize', updateCardsThumb);
 
-  document.getElementById('dye-cancel-btn')?.addEventListener('click', () => window.history.back());
-  document.getElementById('dye-confirm-btn')?.addEventListener('click', () => {
+  // ?return= means Streamline opened this page: it is on another origin, so nothing there or
+  // here would pick up a stored id -- apply now and go back by URL. Without it a DYE2 page
+  // (dashboard, recipe-edit) is behind us and takes the pick on return.
+  const returnTo = new URLSearchParams(location.search).get('return');
+  let applying = false;
+  document.getElementById('dye-cancel-btn')?.addEventListener('click', () => {
+    if (returnTo) window.location.href = returnTo; else window.history.back();
+  });
+  document.getElementById('dye-confirm-btn')?.addEventListener('click', async () => {
     if (!selectedFavId) return;
-    sessionStorage.setItem('dye_selectedAutoFavId', selectedFavId);
-    window.history.back();
+    if (!returnTo) {
+      sessionStorage.setItem('dye_selectedAutoFavId', selectedFavId);
+      window.history.back();
+      return;
+    }
+    const fav = [...recentsCache, ...favsCache].find(f => f.id === selectedFavId);
+    if (!fav || applying) return;
+    applying = true;
+    try {
+      sessionStorage.removeItem('dye_selectedAutoFavId');
+      await applyFavouriteWorkflow(fav);
+    } catch (e) {
+      console.error('apply favourite failed:', e);
+      applying = false;
+      document.getElementById('dye-confirm-btn').innerHTML = '<span>FAILED — TAP TO RETRY</span>';
+      return;
+    }
+    const url = new URL(returnTo, window.location.href);
+    url.searchParams.set('dyeApplied', fav.auto ? 'other' : 'favourite:' + fav.id);
+    window.location.href = url.toString();
   });
 
   try {
@@ -12911,7 +12962,7 @@ function setupControls() {
       const beans = s.coffeeName ? await getBeans().catch(() => []) : [];
       const bean = (Array.isArray(beans) ? beans : (beans.items || [])).find(b => b && b.name === s.coffeeName);
       await updateRecipe(newId('recipe'), {
-        name: data.title || s.coffeeName || 'Recipe', beverage: data.beverage || '',
+        name: data.title.trim() || s.coffeeName || 'Recipe', beverage: data.beverage || '',
         beanId: bean ? bean.id : null,
         beanName: s.coffeeName, beanRoaster: s.coffeeRoaster, beanBatchId: s.beanBatchId,
         profileId: s.profileId, profileTitle: s.profileTitle, profileSnapshot: s.profileSnapshot,
@@ -12962,6 +13013,18 @@ function snapshotFromWorkflow(wf) {
 async function initAutoFavEdit() {
   setupControls();
 
+  // Streamline names the favourite in the URL (?id=): it is on another origin, so it cannot set
+  // our sessionStorage. Dropped from the address bar once read, so the equipment round trip
+  // comes back to its draft. A fresh ?id= beats a draft left by an abandoned edit.
+  const qs = new URLSearchParams(location.search);
+  const askedId = qs.get('id');
+  if (askedId) {
+    sessionStorage.removeItem('dye_autoFavDraft');
+    qs.delete('id');
+    const rest = qs.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) { /* not fatal */ }
+  }
+
   // Returning from the equipment manage page's "+ New…" round trip: the draft is the
   // whole in-progress form (collectFavData()'s own shape), so just fold in the new
   // selection and render it — same as loading any other favourite.
@@ -12988,7 +13051,7 @@ async function initAutoFavEdit() {
   // Consume the edit id immediately (like dashboard/recipe-edit do): if left set it
   // would hijack the next "new favourite" open — silently editing (and re-saving) the
   // old one instead of creating, or, if it was since deleted, breaking renderFav.
-  const favId = sessionStorage.getItem('dye_editAutoFavId');
+  const favId = askedId || sessionStorage.getItem('dye_editAutoFavId');
   sessionStorage.removeItem('dye_editAutoFavId');
 
   let fav = null;
@@ -14568,6 +14631,12 @@ function setupFooter() {
     if (inp) { inp.focus(); inp.select(); }
   });
 
+  document.getElementById('re-name-input')?.addEventListener('input', () => {
+    const save = document.getElementById('re-save-btn');
+    // Only the blocker's own label: the replace-slot warning must stay up.
+    if (save && save.textContent === 'ENTER A NAME') save.textContent = 'SAVE RECIPE';
+  });
+
   document.getElementById('re-clear-btn')?.addEventListener('click', () => {
     recipe = { id: recipe.id };
     renderRecipe(recipe);
@@ -14578,6 +14647,8 @@ function setupFooter() {
   document.getElementById('re-save-btn')?.addEventListener('click', async () => {
     const data = getCurrentRecipeData();
     const saveBtn = document.getElementById('re-save-btn');
+    const blocker = recipeSaveBlocker(data);
+    if (blocker) { saveBtn.textContent = blocker; return; }
     try {
       const holder = stripSlotHolder(allRecipes, recipe.id, stripSlot);
       if (holder && slotArmed !== stripSlot) {

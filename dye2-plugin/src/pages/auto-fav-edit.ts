@@ -680,7 +680,7 @@ function setupControls() {
       const beans = s.coffeeName ? await getBeans().catch(() => []) : [];
       const bean = (Array.isArray(beans) ? beans : (beans.items || [])).find(b => b && b.name === s.coffeeName);
       await updateRecipe(newId('recipe'), {
-        name: data.title || s.coffeeName || 'Recipe', beverage: data.beverage || '',
+        name: data.title.trim() || s.coffeeName || 'Recipe', beverage: data.beverage || '',
         beanId: bean ? bean.id : null,
         beanName: s.coffeeName, beanRoaster: s.coffeeRoaster, beanBatchId: s.beanBatchId,
         profileId: s.profileId, profileTitle: s.profileTitle, profileSnapshot: s.profileSnapshot,
@@ -731,6 +731,18 @@ function snapshotFromWorkflow(wf) {
 async function initAutoFavEdit() {
   setupControls();
 
+  // Streamline names the favourite in the URL (?id=): it is on another origin, so it cannot set
+  // our sessionStorage. Dropped from the address bar once read, so the equipment round trip
+  // comes back to its draft. A fresh ?id= beats a draft left by an abandoned edit.
+  const qs = new URLSearchParams(location.search);
+  const askedId = qs.get('id');
+  if (askedId) {
+    sessionStorage.removeItem('dye_autoFavDraft');
+    qs.delete('id');
+    const rest = qs.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) { /* not fatal */ }
+  }
+
   // Returning from the equipment manage page's "+ New…" round trip: the draft is the
   // whole in-progress form (collectFavData()'s own shape), so just fold in the new
   // selection and render it — same as loading any other favourite.
@@ -757,7 +769,7 @@ async function initAutoFavEdit() {
   // Consume the edit id immediately (like dashboard/recipe-edit do): if left set it
   // would hijack the next "new favourite" open — silently editing (and re-saving) the
   // old one instead of creating, or, if it was since deleted, breaking renderFav.
-  const favId = sessionStorage.getItem('dye_editAutoFavId');
+  const favId = askedId || sessionStorage.getItem('dye_editAutoFavId');
   sessionStorage.removeItem('dye_editAutoFavId');
 
   let fav = null;

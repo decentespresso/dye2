@@ -692,7 +692,7 @@ function subscribeChanged() {
 // Re-read before applying an item, so the apply lands on what the machine holds now rather
 // than on what this page read when it opened — otherwise a recipe whose values match the
 // page-open copy diffs to nothing and is never actually applied. Skipped while this page has
-// an edit it has not sent yet (the Clear button's nulls), which a re-read would drop.
+// an edit it has not sent yet (a failed send), which a re-read would drop.
 async function refreshWorkflow() {
   if (!currentWorkflow || Object.keys(workflowPatch(baseWorkflow, currentWorkflow)).length) return;
   const live = await getWorkflow().catch(() => null);
@@ -2310,6 +2310,7 @@ function setupClipboardPaste() {
     // Show the copied shot's profile name (only revealed on clipboard copy).
     const profileEl = document.getElementById('dye-profile-name');
     if (profileEl) profileEl.textContent = (wf.profile && wf.profile.title) || '—';
+    pushWorkflow().catch(e => console.warn(e));
   });
 }
 
@@ -2416,7 +2417,7 @@ function setupBottomButtons() {
   if (clearBtn) clearBtn.addEventListener('click', () => {
     if (!currentWorkflow) return;
     snapshotWorkflow();
-    // Explicit nulls, not an empty object. Done PUTs this context and the bridge
+    // Explicit nulls, not an empty object. This context is PUT and the bridge
     // deep-merges it (deepMergeJson): an empty map iterates nothing and leaves
     // every field standing, so assigning {} cleared the display while the bean,
     // grinder and dose survived on the bridge and came back on the next open.
@@ -2437,6 +2438,8 @@ function setupBottomButtons() {
     };
     markDye(currentWorkflow.context);   // all null here, so every flag clears with its value
     renderNextShot();
+    // Sent at once, like every other edit: held back, the next stepper tap sent it anyway.
+    pushWorkflow().catch(e => console.warn(e));
   });
 }
 

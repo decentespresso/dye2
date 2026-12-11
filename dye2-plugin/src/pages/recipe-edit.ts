@@ -1432,6 +1432,12 @@ function setupFooter() {
     if (inp) { inp.focus(); inp.select(); }
   });
 
+  document.getElementById('re-name-input')?.addEventListener('input', () => {
+    const save = document.getElementById('re-save-btn');
+    // Only the blocker's own label: the replace-slot warning must stay up.
+    if (save && save.textContent === 'ENTER A NAME') save.textContent = 'SAVE RECIPE';
+  });
+
   document.getElementById('re-clear-btn')?.addEventListener('click', () => {
     recipe = { id: recipe.id };
     renderRecipe(recipe);
@@ -1442,6 +1448,8 @@ function setupFooter() {
   document.getElementById('re-save-btn')?.addEventListener('click', async () => {
     const data = getCurrentRecipeData();
     const saveBtn = document.getElementById('re-save-btn');
+    const blocker = recipeSaveBlocker(data);
+    if (blocker) { saveBtn.textContent = blocker; return; }
     try {
       const holder = stripSlotHolder(allRecipes, recipe.id, stripSlot);
       if (holder && slotArmed !== stripSlot) {

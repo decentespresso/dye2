@@ -448,6 +448,29 @@ async function buildFavouriteWorkflow(fav) {
   return wf;
 }
 
+// CONFIRM on the favourites page when no DYE2 page is waiting for the pick. A recent's stored
+// body carries the shot's recorded values and nulls; a saved favourite is built from its snapshot.
+async function applyFavouriteWorkflow(fav) {
+  const wf = fav.auto && fav.workflow
+    ? JSON.parse(JSON.stringify(fav.workflow))
+    : await buildFavouriteWorkflow(fav);
+  markDye(wf.context);
+  const ex = wf.context.extras || {};
+  wf.context.extras = { ...ex, dye: { ...(ex.dye || {}), v: 1, recipeId: null } };   // not a recipe
+  return updateWorkflow(wf);
+}
+
+// Why this recipe form must not be saved, as the SAVE button's label; null when it may. A blank
+// recipe still clears every field it does not hold when applied.
+function recipeSaveBlocker(data) {
+  if (!String(data.name || '').trim()) return 'ENTER A NAME';
+  const { steamMode, hotWaterMode, equipmentCustom, ...dv } = data.dashboardVariables || {};
+  const values = [data.beanId, data.beanName, data.profileId, data.profileTitle, data.barista, data.drinker,
+    ...Object.values(dv)];
+  const has = v => Array.isArray(v) ? v.length > 0 : v != null && v !== '';
+  return values.some(has) ? null : 'ADD A VALUE';
+}
+
 /* The machine settings a recipe can hold, dashboardVariables name -> Workflow field. Each is
    optional: absent/null means leave the machine's value alone, and 0 is a real value
    (stopAtTemperature 0 is "off"). steamMode/hotWaterMode are not here: they only choose which

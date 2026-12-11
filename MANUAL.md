@@ -156,15 +156,13 @@ next shot.
 | `Add Note` | A note for the **next** shot. After you pull it, `Read Note` on the left shows it. |
 | History icon (top right) | **Undo.** Puts back the values you had before your last change. Tap again to redo. |
 | Clipboard icon (top right) | **Copy the shot on the left** into this panel — the quickest way to repeat a shot. |
-| `Clear` | Empties the panel. |
+| `Clear` | Empties the panel and the next shot's setup. Undo brings it back. |
 | `CANCEL` / `DONE` | Both leave the dashboard. `DONE` saves first. |
 
 **What saves when?**
 
-- **Saved immediately:** dose, drink, grind, RPM, grinder, barista, drinker, the note, a
-  recipe button, and a favourite you apply.
-- **Waits for `DONE`:** the **clipboard copy** and **Clear**. They only change the screen. If
-  you leave with `CANCEL`, they are thrown away and nothing on the machine changes.
+Everything saves immediately, including the **clipboard copy** and **Clear**. `CANCEL` does
+not undo them; use the history icon.
 
 ---
 
@@ -176,7 +174,7 @@ Open the dashboard and tap a star on the left. It saves itself. To add a written
 
 ### …pull the same shot again
 Find the shot on the left (with `‹ ›` or the search), tap the **clipboard icon** on the
-right, then press **DONE**.
+right. It saves at once; press **DONE** to leave.
 
 ### …change dose, drink, grind or RPM
 Use `−` / `+`, or tap the number and type a new one. **Enter** accepts, **Escape** cancels.

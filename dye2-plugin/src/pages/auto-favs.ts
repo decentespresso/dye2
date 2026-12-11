@@ -292,11 +292,36 @@ async function initAutoFavs() {
   document.getElementById('dye-cards-container')?.addEventListener('scroll', updateCardsThumb);
   window.addEventListener('resize', updateCardsThumb);
 
-  document.getElementById('dye-cancel-btn')?.addEventListener('click', () => window.history.back());
-  document.getElementById('dye-confirm-btn')?.addEventListener('click', () => {
+  // ?return= means Streamline opened this page: it is on another origin, so nothing there or
+  // here would pick up a stored id -- apply now and go back by URL. Without it a DYE2 page
+  // (dashboard, recipe-edit) is behind us and takes the pick on return.
+  const returnTo = new URLSearchParams(location.search).get('return');
+  let applying = false;
+  document.getElementById('dye-cancel-btn')?.addEventListener('click', () => {
+    if (returnTo) window.location.href = returnTo; else window.history.back();
+  });
+  document.getElementById('dye-confirm-btn')?.addEventListener('click', async () => {
     if (!selectedFavId) return;
-    sessionStorage.setItem('dye_selectedAutoFavId', selectedFavId);
-    window.history.back();
+    if (!returnTo) {
+      sessionStorage.setItem('dye_selectedAutoFavId', selectedFavId);
+      window.history.back();
+      return;
+    }
+    const fav = [...recentsCache, ...favsCache].find(f => f.id === selectedFavId);
+    if (!fav || applying) return;
+    applying = true;
+    try {
+      sessionStorage.removeItem('dye_selectedAutoFavId');
+      await applyFavouriteWorkflow(fav);
+    } catch (e) {
+      console.error('apply favourite failed:', e);
+      applying = false;
+      document.getElementById('dye-confirm-btn').innerHTML = '<span>FAILED — TAP TO RETRY</span>';
+      return;
+    }
+    const url = new URL(returnTo, window.location.href);
+    url.searchParams.set('dyeApplied', fav.auto ? 'other' : 'favourite:' + fav.id);
+    window.location.href = url.toString();
   });
 
   try {
