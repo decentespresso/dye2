@@ -237,6 +237,27 @@ ${segmentControlScript}
 ${equipmentFieldScript}
 
 let currentFav = null;
+// The pin saves the moment it is tapped; SAVE TO RECIPE only makes the recipe. Taps queue so the
+// last one wins. A saved favourite gets just its pin changed (unsaved form edits stay unsaved).
+// A recent or new favourite has no row yet, so pinning creates one from the form, and the
+// editor then works on that row; unpinning one that has no row has nothing to write.
+let pinWrites = Promise.resolve();
+function queuePinSave() {
+  pinWrites = pinWrites.then(savePin).catch(e => console.error('Failed to save favourite pin:', e));
+  return pinWrites;
+}
+async function savePin() {
+  const favSlot = getAlwaysDisplay() ? getAssignedSlot() : null;
+  const pin = { favSlot, alwaysOnDashboard: favSlot != null };
+  if (currentFav && currentFav.id) {
+    if (currentFav.favSlot === pin.favSlot && (currentFav.alwaysOnDashboard !== false) === pin.alwaysOnDashboard) return;
+    currentFav = await updateAutoFavourite(currentFav.id, { ...currentFav, ...pin });
+  } else if (favSlot != null) {
+    currentFav = await createAutoFavourite({ ...collectFavData(), ...pin });
+  } else return;
+  // assignSlots places the recents around the saved pins, so the strip needs a recompute.
+  await fetch('/api/v1/plugins/dye2.reaplugin/recent-favs', { method: 'POST' }).catch(() => {});
+}
 const el = id => document.getElementById(id);
 
 const FIELD_KINDS = {
@@ -658,19 +679,21 @@ function setupControls() {
     const was = btn.classList.contains('active');
     highlightSlot(was ? null : parseInt(btn.dataset.num));
     setAlwaysDisplay(!was);
+    queuePinSave();
   }));
   document.querySelectorAll('#afe-always-display .dye-seg-btn').forEach(btn => btn.addEventListener('click', async () => {
     // After setupSegmentControls' own handler, which paints the segment; this one follows it.
     highlightSlot(btn.dataset.idx === '0' ? (getAssignedSlot() || await nextFreeFavSlot()) : null);
+    queuePinSave();
   }));
 
-  el('afe-cancel-btn')?.addEventListener('click', () => window.history.back());
+  // The pin is already saved; wait for an in-flight write so leaving can't cut it off.
+  el('afe-cancel-btn')?.addEventListener('click', async () => { await pinWrites; window.history.back(); });
 
   // SAVE TO RECIPE: the edited favourite becomes a NEW library recipe (recipes[]), never a
   // row in autoFavourites[]. updateRecipe on an unseen id defaults stripSlot to null, so the
   // recipe lands in the library only and the barista places it later (Select Recipe / the R
-  // strip's blank cell). "Always display on Dashboard" / "Assign Fav Number" also pin (or, on a
-  // saved favourite, unpin) it on the F strip -- see below.
+  // strip's blank cell). The pin is not part of this: it saved when it was tapped (queuePinSave).
   el('afe-save-btn')?.addEventListener('click', async () => {
     const data = collectFavData();
     const s = data.snapshot || {};
@@ -691,23 +714,7 @@ function setupControls() {
           equipmentIds: s.equipmentIds, equipmentNames: s.equipmentNames, equipmentCustom: s.equipmentCustom,
         },
       });
-      // "Always display on Dashboard = Yes" also pins this as a SAVED favourite on the F strip.
-      // createAutoFavourite/updateAutoFavourite's own takeSlot() frees the slot on whoever held
-      // it, so landing on a full strip's leftmost cell simply displaces that row (it stays a
-      // favourite, just unpinned). A recent lost its id in initAutoFavEdit, so it is promoted to
-      // a real saved row here -- which is what stops the next recompute re-placing it.
-      const favSlot = getAlwaysDisplay() ? (getAssignedSlot() || await nextFreeFavSlot()) : null;
-      // "No" on a saved favourite that holds a cell takes it off the strip; without this write it
-      // stayed pinned, since only a Yes was ever saved. A recent has no row of its own to unpin.
-      const unpin = favSlot == null && currentFav && currentFav.id &&
-        (currentFav.favSlot != null || currentFav.alwaysOnDashboard !== false);
-      if (favSlot != null || unpin) {
-        const favData = { ...data, favSlot, alwaysOnDashboard: favSlot != null };
-        if (currentFav && currentFav.id) await updateAutoFavourite(currentFav.id, favData);
-        else await createAutoFavourite(favData);
-        // assignSlots places the recents around the saved pins, so the strip needs a recompute.
-        fetch('/api/v1/plugins/dye2.reaplugin/recent-favs', { method: 'POST' }).catch(() => {});
-      }
+      await pinWrites;
       window.history.back();
     } catch (e) { console.error('Failed to save recipe:', e); }
   });
@@ -785,15 +792,18 @@ async function initAutoFavEdit() {
   // not something this page owns — editing and re-saving it under its own id would
   // just get clobbered (or would itself get treated as a recent) on the next refresh.
   // Keep only what a fresh favourite should start from — its title, snapshot and copyMask —
-  // and drop id/auto/recentRank/sourceShotId/workflow so SAVE creates a real one.
+  // and drop id/auto/recentRank/sourceShotId/workflow so pinning it creates a real one.
   if (fav && fav.auto) {
-    fav = { title: fav.title, snapshot: fav.snapshot || {}, copyMask: fav.copyMask, alwaysOnDashboard: true };
+    // The pin shows where the recent sits now (a cell, or No if it is off the strip), since a
+    // tap saves it as it reads.
+    fav = { title: fav.title, snapshot: fav.snapshot || {}, copyMask: fav.copyMask, alwaysOnDashboard: fav.favSlot != null, favSlot: fav.favSlot ?? null };
   }
   // New favourite, or the requested one is gone: seed a fresh one from the workflow so
   // renderFav always runs (populating defaults + disabling off-row pencils).
   if (!fav) {
-    try { const wf = await getWorkflow(); fav = { snapshot: snapshotFromWorkflow(wf), alwaysOnDashboard: true }; }
-    catch (e) { console.warn('Could not load workflow for new auto-favourite:', e); fav = { snapshot: {}, alwaysOnDashboard: true }; }
+    // Not on the strip until a pin is tapped, so it opens on No.
+    try { const wf = await getWorkflow(); fav = { snapshot: snapshotFromWorkflow(wf), alwaysOnDashboard: false }; }
+    catch (e) { console.warn('Could not load workflow for new auto-favourite:', e); fav = { snapshot: {}, alwaysOnDashboard: false }; }
   }
   renderFav(fav);
 }

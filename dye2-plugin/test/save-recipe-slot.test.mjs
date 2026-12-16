@@ -62,7 +62,7 @@ const held = [1, 2, 3, 4, 5].map((n) => ({ id: 'r' + n, name: 'R' + n, stripSlot
 console.log('ok   save-recipe: no slot -> library, explicit slot honoured, holder demoted');
 
 // auto-fav-edit: SAVE TO RECIPE always writes a NEW recipes[] row (library only, no stripSlot),
-// and ALSO pins the favourite to an F-strip cell when "Always display on Dashboard" is Yes.
+// and nothing else; the F-strip pin saves when it is tapped.
 {
   const page = readFileSync(new URL('../src/pages/auto-fav-edit.ts', import.meta.url), 'utf8');
   assert.ok(!/afe-fav-num\$\{n === 1/.test(page), 'no button is rendered active');
@@ -71,11 +71,17 @@ console.log('ok   save-recipe: no slot -> library, explicit slot honoured, holde
   assert.ok(/await updateRecipe\(newId\('recipe'\), \{/.test(page), 'SAVE creates a new recipe row');
   assert.ok(!/stripSlot\s*[:=]/.test(page), 'nothing on this page targets a recipe strip slot');
   assert.ok(!page.includes('REPLACE RECIPE'), 'no recipe-replace confirm left on this page');
-  assert.ok(/const favSlot = getAlwaysDisplay\(\) \? \(getAssignedSlot\(\) \|\| await nextFreeFavSlot\(\)\) : null;/.test(page),
-    'the pin is the tapped number, else the next free cell, and nothing when the answer is No');
-  assert.ok(/await updateAutoFavourite\(currentFav\.id, favData\)/.test(page)
-    && /else await createAutoFavourite\(favData\)/.test(page), 'Yes writes the favourite itself');
-  assert.ok(/recent-favs', \{ method: 'POST' \}/.test(page), 'and asks for a strip recompute');
+  // The pin saves on the tap itself, not on SAVE: SAVE TO RECIPE only makes the recipe.
+  assert.ok(/highlightSlot\(btn\.dataset\.idx === '0' \? \(getAssignedSlot\(\) \|\| await nextFreeFavSlot\(\)\) : null\);\s*queuePinSave\(\);/.test(page),
+    'Yes pins the next free cell (No unpins) and saves at once');
+  assert.ok(/setAlwaysDisplay\(!was\);\s*queuePinSave\(\);/.test(page), 'a number tap saves at once');
+  const savePin = page.match(/async function savePin\(\) \{[\s\S]*?\n\}/)[0];
+  assert.ok(/updateAutoFavourite\(currentFav\.id, \{ \.\.\.currentFav, \.\.\.pin \}\)/.test(savePin),
+    'a saved favourite gets only its pin changed');
+  assert.ok(/createAutoFavourite\(\{ \.\.\.collectFavData\(\), \.\.\.pin \}\)/.test(savePin), 'pinning a recent makes it a real row');
+  assert.ok(/recent-favs', \{ method: 'POST' \}/.test(savePin), 'and asks for a strip recompute');
+  const saveBtn = page.match(/el\('afe-save-btn'\)\?\.addEventListener[\s\S]*?\n  \}\);/)[0];
+  assert.ok(!/AutoFavourite\(/.test(saveBtn), 'SAVE TO RECIPE does not write the favourite');
 
   // The pin target: lowest 1..4 no SAVED favourite holds; recents never block one; all four
   // held means the leftmost cell, whose holder SAVE's takeSlot then frees.

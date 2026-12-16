@@ -447,10 +447,11 @@ date, grinder, basket, equipment, grind setting, dose, drink, barista, drinker a
 - Each row has a **switch**. Only switched-on rows are copied.
 - The **pencil** at the end of a row lets you type that value yourself.
 - **Always display on Dashboard** and **Assign Fav Number** choose whether the favourite is
-  pinned to Streamline's favourite strip, and on which of its four buttons. Picking a number
-  switches *Always display* on; tapping the lit number again, or choosing *No*, unpins it.
-- Give it a **title** and a **beverage**, then tap **SAVE TO RECIPE**. A **new recipe** is
-  created in your recipe library, and the pin choice above is saved with the favourite.
+  pinned to Streamline's favourite strip, and on which of its four buttons. They **save the
+  moment you tap them**, so there's nothing else to press. Picking a number switches *Always
+  display* on; tapping the lit number again, or choosing *No*, unpins it.
+- **SAVE TO RECIPE** makes a **new recipe** from the favourite, in your recipe library. Give
+  it a **title** and a **beverage** first.
 
 ---
 
