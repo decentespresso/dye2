@@ -71,6 +71,9 @@ http://localhost:8080/api/v1/plugins/dye2.reaplugin/dashboard
 The screens are made for a tablet held sideways (landscape). They also work in a normal web
 browser on a laptop, if you'd like to look around there first.
 
+DYE2 uses the same light or dark look as Streamline. Until you pick a theme in Streamline, it
+follows Decaid's own light/dark setting.
+
 ---
 
 ## Your first five minutes
@@ -124,16 +127,16 @@ The dashboard is split down the middle:
 
 | What you see | What it does |
 | --- | --- |
-| `Last Shot: Today (1/296)` and a date | Which shot you're looking at and where it sits in your history (here: the newest of 296). |
+| `Last Shot: Today (1/296)` and a date | Which shot you're looking at and where it sits in your history (here: the newest of 296). A shot you pull while the dashboard is open appears here by itself. |
 | The graph | How the shot went: pressure (green), flow (blue), temperature (red) and weight. Dotted lines show what the profile *asked for*; solid lines show what really happened. |
-| `‹` and `›` | Step to older (`‹`) and newer (`›`) shots. Your whole history is reachable; older shots load as you get to them, so there may be a short pause now and then. Going past the oldest shot loops back to the newest. |
+| `‹` and `›` | Step to older (`‹`) and newer (`›`) shots. Your whole history is reachable; older shots load as you get to them, so there may be a short pause now and then. The ends loop round: past the oldest you're back at the newest, and the other way. |
 | The magnifying glass | Opens the **shot search** (see "…find an old shot"). A small dot appears on it while a search is active. |
 | `All Shots` / `Same Beans` | Switches between every shot and only the shots made with the same coffee as the one on screen. **The button shows the mode you are in now.** |
 | Profile, drink, time, ratio, beans, grinder, barista, drinker | A summary of that shot. To change what the shot *recorded*, use `Edit Shot`. Tapping the **beans** or the **grinder** here is a shortcut for your **next** shot: it opens that picker and what you choose goes into the right half, not into the old shot. |
 | The five stars | Tap one to rate the shot. **It saves straight away.** |
 | `Read Note` | Shows the note saved with that shot. Greyed out if there's no note. |
 | `Edit Shot` | Opens the full shot editor. |
-| The `⌃` beside `Edit Shot` | A small menu with `Delete Shot` (asks first, **cannot be undone**). |
+| The `⌃` beside `Edit Shot` | A small menu with `Delete Shot` (asks first, **cannot be undone**). `Export Shot` and `View Text Profile` are listed there too but don't work yet. |
 | `DYE Settings ⌃` | Opens **Favourites**, **Recipes**, **Equipment** or **Main Page Display**. |
 | `Visualizer ⌃` | `Upload to Visualizer` and `Visualizer Settings`. A green tick means you're logged in. |
 
@@ -233,6 +236,8 @@ roaster, and the roast date with how many days ago that was.
 
 - **Search box** and **sort buttons** (`Recent`, `Oldest`, `A-Z`, `Z-A`) on the left.
 - **Pencil** on a card: edit that coffee instead of selecting it.
+- **Dimmed cards marked Archived** sit at the end of the list. Tapping one opens it for
+  editing rather than selecting it.
 - **ADD NEW BEANS**: add a coffee.
 - **IMPORT FROM BEANCONQUEROR**: see [Importing from Beanconqueror](#importing-from-beanconqueror).
 
@@ -250,13 +255,24 @@ The form is one long page you scroll through:
 **Bean name and roaster are required.** If one is empty, its box turns red and `CONFIRM`
 won't save. Everything else is optional.
 
+When you edit a coffee you already have, two more buttons appear:
+
+- **ARCHIVE** — for a coffee you've finished. It leaves the pickers but stays on your old
+  shots and recipes. Open it again and the button says **UNARCHIVE**.
+- **DELETE** — removes the coffee and all its bags. Asks first; **cannot be undone**.
+
 ### Coffees and bags
 DYE2 keeps one entry per **coffee**, plus one **batch** for each **bag** you buy. Buy the same
 coffee twice and you get one coffee with two batches, each with its own roast date and weight.
 
+Each time a shot is saved, its dose is taken off the selected bag's remaining weight. If
+another app already keeps that count, turn this off: in Decaid's **Plugins** screen, open
+DYE2's settings and switch off **Subtract dose from batch weight**.
+
 ### Roasters
-On the roaster screen there's no search box. To add a new roaster, add a coffee with that
-roaster's name on it (**ADD NEW ROASTER +** opens the add-a-coffee form).
+The roaster screen has the same search box and sort buttons as the coffee list. To add a new
+roaster, add a coffee with that roaster's name on it (**ADD NEW ROASTER +** opens the
+add-a-coffee form).
 
 ---
 
@@ -285,16 +301,19 @@ A grinder records:
   by 1.
 - **Notes.**
 
-A greyed-out card marked **Archived** is a grinder you've retired. It stays for old shots but
-is out of the way.
+In a grinder's editor, **ARCHIVE** retires it: it stays on old shots but no longer shows on
+the dashboard or in pickers. A greyed-out card marked **Archived** is one of these; open it
+and tap **UNARCHIVE** to bring it back. **DELETE** removes it for good (asks first).
 
 ### Baskets
 Reach them by tapping **Basket** on the dashboard. A basket has a name (required), size
-(single, double, bottomless…), diameter and notes.
+(single, double, triple, bottomless or other), diameter and notes. Its editor has **ARCHIVE**
+and **DELETE**, which work as they do for grinders.
 
 ### Other equipment
 `DYE Settings ⌃ → Equipment`. Anything else you use — a scale, a WDT tool, a puck screen.
 Give it a name, then **+ Add field** to create your own fields (for example "circle: 2").
+**DELETE** in its editor removes it.
 In `Edit Shot`, the **Equipment** box lets you attach these to a shot and fill in the values
 for that shot.
 
@@ -310,7 +329,7 @@ can load in one tap.
 
 - **Tap** a card to select it, then **CONFIRM** to load it.
 - **Tap the selected card again** (or press and hold) to **edit** it.
-- **ADD NEW RECIPE +** creates one.
+- **ADD NEW RECIPE** creates one.
 - Sort by `Recent`, `Oldest`, `A-Z`, `Z-A`, `Most Used`, `Least Used` or `Rating` (the
   average stars of shots made with that recipe).
 
@@ -354,6 +373,19 @@ Streamline strip**. Each shows which recipe holds that spot now.
 - Tap the highlighted one again to take this recipe **off** the strip. It stays in your
   library.
 
+You can also manage the strip from Streamline itself. **Press and hold** a recipe button
+there for a menu:
+
+- **Edit in DYE2** — opens that recipe in the editor.
+- **Save changes** — on the recipe you loaded last, writes your dial-in into it (see above).
+- **Replace …** — opens Select Recipe; the recipe you confirm takes this button, and the one
+  that was there goes back to your library.
+- **Clear button** — takes the recipe off the strip. It stays in your library.
+
+Press and hold an **empty** button for **Select recipe** (pick one from your library) or
+**Save to recipe N** (save what's on the machine now as a new recipe on that button). A plain
+tap on an empty button opens a blank recipe editor for it.
+
 ### Buttons at the bottom
 - **Clear all** — empty the form.
 - **Read From ⌃** — fill the form from the **Current Workflow** (what's on the dashboard now)
@@ -376,10 +408,17 @@ off.
 `DYE Settings ⌃ → Favourites` shows them.
 
 - The tabs at the top group them by **Beans**, **Recipe**, **Profile** or **Grinder**.
-- Sort buttons on the left: `Recent`, `Oldest`, `A-Z`, `Z-A`, `Rating`.
+- Sort buttons on the left: `Recent`, `Oldest`, `A-Z`, `Z-A`, `Most Used`, `Least Used`,
+  `Rating` (`Most Used` / `Least Used` don't work yet).
 - **Tap** a card, then **CONFIRM** — the favourite's coffee, profile, grinder, grind, dose and
   drink are loaded into your next shot, and you return to the dashboard.
-- **Press and hold** a card for half a second to open it for editing.
+- **Tap the selected card again**, or **press and hold** a card for half a second, to open it
+  for editing.
+- **ADD NEW FAVOURITE**, the last card, opens an empty favourite editor.
+
+Favourites also appear on Streamline's strip. Press and hold one there for **Edit in DYE2**,
+**Save to recipes** (makes a new recipe in your library from what's on the machine now) or
+**Clear button**.
 
 ### Turning a favourite into a recipe
 
@@ -482,9 +521,12 @@ and the minimum shot length and tap **Save Settings**, or tap **Log Out**.
 These are shown on screen but don't do anything yet — you're not doing it wrong:
 
 - The **magnifying glass in the shot editor** (the dashboard one works).
-- **Export Shot** and **View Text Profile** in the `Edit Shot ⌃` menu.
-- **Most Used** / **Least Used** sorting for coffees, grinders and favourites (they work for
-  recipes). Coffees and grinders fall back to A-Z; favourites keep their order.
+- **Export Shot** and **View Text Profile** in the dashboard's `⌃` menu beside `Edit Shot`.
+- **Most Used** / **Least Used** sorting for coffees, roasters, grinders and favourites (they
+  work for recipes). Coffees, roasters and grinders fall back to A-Z; favourites keep their
+  order.
+- **Deleting a recipe.** There's no delete button yet. To get one out of the way, take it off
+  the strip (it stays in the library).
 - In the favourite editor, **Always display on Dashboard** and **Assign Fav Number** aren't
   saved. Favourites place themselves on the strip automatically.
 
@@ -504,6 +546,6 @@ These are shown on screen but don't do anything yet — you're not doing it wron
 | **TDS / EY** | Total dissolved solids (measured with a refractometer) and extraction yield. Optional. |
 | **Recipe** | A saved full setup you can load in one tap. |
 | **Favourite** | A setup DYE2 suggests automatically from your best recent shots. |
-| **Archived** | A grinder or basket you no longer use. Kept for old shots, shown greyed out. |
+| **Archived** | A coffee, grinder or basket you no longer use. Kept for old shots, shown greyed out. |
 | **Visualizer** | visualizer.coffee, a website for storing and comparing shots. |
 | **Decaid** | The tablet software DYE2 plugs into (formerly ReaPrime / Streamline). |
