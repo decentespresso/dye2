@@ -67,7 +67,8 @@ function sortByMeanRating(list, tail, idOf, fieldOf) {
  * the window the recipe use sort counts too). A row's key is recentGroupKey's
  * "name:<roaster>::<coffee>|profile:<title>|gid:<id>" (or "|gmodel:<model>"), lower-cased.
  * ponytail: shots with no coffee are not in the tail, so a grinder's count misses them.
- * `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row.
+ * `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row;
+ * `sortKey` 'least-used' sorts up, anything else down. loadShotTail fills useTail, the pages' tail.
  * No tail -> the list comes back as given (the pages pass it A-Z). Ties keep the given order.
  */
 export const useSortScript = `
@@ -81,7 +82,8 @@ function tailGrinderKey(key) {
   const i = Math.max(key.lastIndexOf('|gid:'), key.lastIndexOf('|gmodel:'));
   return i < 0 ? null : key.slice(i + 1);
 }
-function sortByUse(list, tail, keysOf, fieldOf, dir) {
+let useTail = null;   // null until loadShotTail lands (or if it cannot): those sorts stay A-Z
+function sortByUse(list, tail, keysOf, fieldOf, sortKey) {
   if (!Array.isArray(tail)) return list;
   const c = {};
   for (const r of tail) {
@@ -89,12 +91,12 @@ function sortByUse(list, tail, keysOf, fieldOf, dir) {
     if (k) c[k] = (c[k] || 0) + 1;
   }
   const n = new Map(list.map(i => [i, keysOf(i).reduce((s, k) => s + (c[k] || 0), 0)]));
-  return [...list].sort((a, b) => dir === 'asc' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
+  return [...list].sort((a, b) => sortKey === 'least-used' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
 }
 async function loadShotTail() {
   try {
     const res = await fetch(API_BASE_URL + '/store/' + DYE_KV_NS + '/shotIndex');
-    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return idx.tail; }
+    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return (useTail = idx.tail); }
   } catch (e) {}
   return null;
 }

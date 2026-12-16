@@ -746,7 +746,7 @@ async function deleteRecipe(id) {
   const wf = await getWorkflow().catch(() => null);
   const dye = wf && wf.context && wf.context.extras && wf.context.extras.dye;
   if (dye && String(dye.recipeId) === String(id)) {
-    await updateWorkflow({ context: { extras: { dye: { ...dye, recipeId: null } } } });
+    await updateWorkflow({ context: { extras: { dye: { recipeId: null } } } });   // PUT deep-merges
   }
 }
 

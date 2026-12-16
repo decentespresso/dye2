@@ -312,12 +312,9 @@ function matchesSearch(g) {
   return (grinderName(g) + ' ' + grinderSub(g) + ' ' + grinderMeta(g)).toLowerCase().includes(searchQuery);
 }
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey);
   const sorted = [...items];
   const name = (g) => grinderName(g).toLowerCase();
   switch (sortKey) {
@@ -568,7 +565,7 @@ async function initializeDyeGrinders() {
   await loadSelectedGrinder();
   renderGrinderCards(grid);
   setupSortButtons((sort) => { currentSort = sort; renderGrinderCards(grid); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
 
   const editId = new URLSearchParams(window.location.search).get('edit');
   if (editId) {

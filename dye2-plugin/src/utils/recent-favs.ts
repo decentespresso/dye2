@@ -546,13 +546,14 @@ export function assignSlots(recents: AnyRecord[], saved: AnyRecord[]): AnyRecord
  * Recents that a pinned saved favourite already stands for. Pinning a recent (auto-fav-edit's
  * "Always display on Dashboard") saves a copy of it in a cell; without this the recent itself
  * would be placed in the next free cell too, and the strip would show the same favourite twice.
- * Pinned = shown and holding a slot, the rows assignSlots lets claim one. Keyed by
- * recentGroupKey on the saved row's workflow; a row with no key drops nothing.
+ * Pinned = shown and holding a slot, the rows assignSlots lets claim one. A saved row set to
+ * "No" (alwaysOnDashboard false) drops its recent too: the barista asked for it off the strip.
+ * Keyed by recentGroupKey on the saved row's workflow; a row with no key drops nothing.
  */
 export function dropPinnedRecents(recents: AnyRecord[], saved: AnyRecord[]): AnyRecord[] {
   const pinned = new Set<string>();
   (saved || []).forEach((f) => {
-    if (!f || f.alwaysOnDashboard === false || !(f.favSlot >= 1 && f.favSlot <= FAV_SLOT_MAX)) return;
+    if (!f || (f.alwaysOnDashboard !== false && !(f.favSlot >= 1 && f.favSlot <= FAV_SLOT_MAX))) return;
     const key = recentGroupKey(f);
     if (key) pinned.add(key);
   });

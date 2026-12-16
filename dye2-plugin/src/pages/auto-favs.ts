@@ -144,7 +144,7 @@ function sortFavs(favs, sortKey) {
     // Shots in the favourite's own coffee + profile + grinder group (the key Rating matches by).
     case 'most-used':
     case 'least-used':
-      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey === 'least-used' ? 'asc' : 'desc');
+      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey);
     case 'rating':    return shotTail ? sortByMeanRating(s, shotTail, f => favouriteGroupKey(f, shotTail), t => t.key) : s;
   }
   return s;

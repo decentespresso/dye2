@@ -449,7 +449,8 @@ date, grinder, basket, equipment, grind setting, dose, drink, barista, drinker a
 - **Always display on Dashboard** and **Assign Fav Number** choose whether the favourite is
   pinned to Streamline's favourite strip, and on which of its four buttons. They **save the
   moment you tap them**, so there's nothing else to press. Picking a number switches *Always
-  display* on; tapping the lit number again, or choosing *No*, unpins it.
+  display* on; tapping the lit number again, or choosing *No*, takes it off the strip, and it
+  stays off (even as a recent) until you pin it again.
 - **SAVE TO RECIPE** makes a **new recipe** from the favourite, in your recipe library. Give
   it a **title** and a **beverage** first.
 

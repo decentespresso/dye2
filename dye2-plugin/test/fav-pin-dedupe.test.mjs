@@ -17,8 +17,8 @@ const kept = dropPinnedRecents(recents, [pinned]);
 assert.deepEqual(kept.map((r) => r.id), ['recent:2']);
 assert.deepEqual(assignSlots(kept, [pinned]).map((r) => [r.id, r.favSlot]), [['recent:2', 2]]);
 
-// Not pinned (hidden, or no slot) -> the recent stays.
-assert.equal(dropPinnedRecents(recents, [{ ...pinned, alwaysOnDashboard: false }]).length, 2);
+// Set to No -> the recent goes too; shown but holding no slot -> the recent stays.
+assert.deepEqual(dropPinnedRecents(recents, [{ ...pinned, favSlot: null, alwaysOnDashboard: false }]).map((r) => r.id), ['recent:2']);
 assert.equal(dropPinnedRecents(recents, [{ ...pinned, favSlot: null }]).length, 2);
 // A saved row with no usable workflow drops nothing.
 assert.equal(dropPinnedRecents(recents, [{ id: 'x', favSlot: 2 }]).length, 2);

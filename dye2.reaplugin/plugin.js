@@ -1238,7 +1238,7 @@ async function deleteRecipe(id) {
   const wf = await getWorkflow().catch(() => null);
   const dye = wf && wf.context && wf.context.extras && wf.context.extras.dye;
   if (dye && String(dye.recipeId) === String(id)) {
-    await updateWorkflow({ context: { extras: { dye: { ...dye, recipeId: null } } } });
+    await updateWorkflow({ context: { extras: { dye: { recipeId: null } } } });   // PUT deep-merges
   }
 }
 
@@ -1904,13 +1904,14 @@ async function uploadShotToVisualizer(shotId) {
 	* Recents that a pinned saved favourite already stands for. Pinning a recent (auto-fav-edit's
 	* "Always display on Dashboard") saves a copy of it in a cell; without this the recent itself
 	* would be placed in the next free cell too, and the strip would show the same favourite twice.
-	* Pinned = shown and holding a slot, the rows assignSlots lets claim one. Keyed by
-	* recentGroupKey on the saved row's workflow; a row with no key drops nothing.
+	* Pinned = shown and holding a slot, the rows assignSlots lets claim one. A saved row set to
+	* "No" (alwaysOnDashboard false) drops its recent too: the barista asked for it off the strip.
+	* Keyed by recentGroupKey on the saved row's workflow; a row with no key drops nothing.
 	*/
 	function dropPinnedRecents(recents, saved) {
 		const pinned = /* @__PURE__ */ new Set();
 		(saved || []).forEach((f) => {
-			if (!f || f.alwaysOnDashboard === false || !(f.favSlot >= 1 && f.favSlot <= 4)) return;
+			if (!f || f.alwaysOnDashboard !== false && !(f.favSlot >= 1 && f.favSlot <= 4)) return;
 			const key = recentGroupKey(f);
 			if (key) pinned.add(key);
 		});
@@ -2137,7 +2138,8 @@ function sortByMeanRating(list, tail, idOf, fieldOf) {
 	* the window the recipe use sort counts too). A row's key is recentGroupKey's
 	* "name:<roaster>::<coffee>|profile:<title>|gid:<id>" (or "|gmodel:<model>"), lower-cased.
 	* ponytail: shots with no coffee are not in the tail, so a grinder's count misses them.
-	* `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row.
+	* `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row;
+	* `sortKey` 'least-used' sorts up, anything else down. loadShotTail fills useTail, the pages' tail.
 	* No tail -> the list comes back as given (the pages pass it A-Z). Ties keep the given order.
 	*/
 	var useSortScript = `
@@ -2151,7 +2153,8 @@ function tailGrinderKey(key) {
   const i = Math.max(key.lastIndexOf('|gid:'), key.lastIndexOf('|gmodel:'));
   return i < 0 ? null : key.slice(i + 1);
 }
-function sortByUse(list, tail, keysOf, fieldOf, dir) {
+let useTail = null;   // null until loadShotTail lands (or if it cannot): those sorts stay A-Z
+function sortByUse(list, tail, keysOf, fieldOf, sortKey) {
   if (!Array.isArray(tail)) return list;
   const c = {};
   for (const r of tail) {
@@ -2159,12 +2162,12 @@ function sortByUse(list, tail, keysOf, fieldOf, dir) {
     if (k) c[k] = (c[k] || 0) + 1;
   }
   const n = new Map(list.map(i => [i, keysOf(i).reduce((s, k) => s + (c[k] || 0), 0)]));
-  return [...list].sort((a, b) => dir === 'asc' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
+  return [...list].sort((a, b) => sortKey === 'least-used' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
 }
 async function loadShotTail() {
   try {
     const res = await fetch(API_BASE_URL + '/store/' + DYE_KV_NS + '/shotIndex');
-    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return idx.tail; }
+    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return (useTail = idx.tail); }
   } catch (e) {}
   return null;
 }
@@ -3241,12 +3244,9 @@ function matchesSearch(g) {
   return (grinderName(g) + ' ' + grinderSub(g) + ' ' + grinderMeta(g)).toLowerCase().includes(searchQuery);
 }
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey);
   const sorted = [...items];
   const name = (g) => grinderName(g).toLowerCase();
   switch (sortKey) {
@@ -3497,7 +3497,7 @@ async function initializeDyeGrinders() {
   await loadSelectedGrinder();
   renderGrinderCards(grid);
   setupSortButtons((sort) => { currentSort = sort; renderGrinderCards(grid); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
 
   const editId = new URLSearchParams(window.location.search).get('edit');
   if (editId) {
@@ -3996,12 +3996,9 @@ function matchesSearch(bean) {
   return hay.toLowerCase().includes(searchQuery);
 }
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az'), useTail, beanUseKeys, tailBeanKey, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az'), useTail, beanUseKeys, tailBeanKey, sortKey);
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -4161,7 +4158,7 @@ async function initializeDyeBeans() {
   render();
   updateConfirmButton(confirmBtn);
   setupSortButtons((sort) => { currentSort = sort; render(); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) render(); });
 
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
@@ -4508,12 +4505,9 @@ function matchesSearch(g) {
   return hay.toLowerCase().includes(searchQuery);
 }
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey);
   const sorted = [...items];
   const name = (g) => grinderName(g).toLowerCase();
   switch (sortKey) {
@@ -4686,7 +4680,7 @@ async function initializeDyeGrinders() {
   rerender();
   updateConfirmButton(confirmBtn);
   setupSortButtons((sort) => { currentSort = sort; rerender(); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) rerender(); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) rerender(); });
 
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
@@ -5635,12 +5629,9 @@ initializeDyeProfiles().catch(e => console.error('initializeDyeProfiles failed:'
 let beansCache = null;
 let selectedRoaster = null;
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey, nameField) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey);
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -5772,7 +5763,7 @@ async function initializeDyeRoasters() {
   render();
   updateConfirmButton();
   setupSortButtons((sort) => { currentSort = sort; render(); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) render(); });
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
     searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); render(); });
@@ -10107,6 +10098,9 @@ async function initializeDyeDashboard() {
     // jumping. Every other open paints from the seed.
     const editedId = sessionStorage.getItem('dye_editShotId');
     sessionStorage.removeItem('dye_editShotId');
+    // Being here means any Edit Shot picker trip was abandoned; a leftover flag would send the
+    // next bean/roaster pick to Edit Shot instead of the next shot.
+    sessionStorage.removeItem('dye_editShotReturn');
     // Editing the newest shot is the common case and the seed already is that shot, so only a
     // deeper one pays for the window. edit-shot lists more shots than SHOT_PAGE, so page until
     // the id turns up rather than silently landing on the newest.
@@ -12201,7 +12195,7 @@ function sortFavs(favs, sortKey) {
     // Shots in the favourite's own coffee + profile + grinder group (the key Rating matches by).
     case 'most-used':
     case 'least-used':
-      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey === 'least-used' ? 'asc' : 'desc');
+      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey);
     case 'rating':    return shotTail ? sortByMeanRating(s, shotTail, f => favouriteGroupKey(f, shotTail), t => t.key) : s;
   }
   return s;
@@ -12866,19 +12860,19 @@ let currentFav = null;
 // The pin saves the moment it is tapped; SAVE TO RECIPE only makes the recipe. Taps queue so the
 // last one wins. A saved favourite gets just its pin changed (unsaved form edits stay unsaved).
 // A recent or new favourite has no row yet, so pinning creates one from the form, and the
-// editor then works on that row; unpinning one that has no row has nothing to write.
+// editor then works on that row. No on a recent saves it unpinned, which takes the recent off the
+// strip (dropPinnedRecents); No on a new favourite has nothing to write.
 let pinWrites = Promise.resolve();
+let openedRecent = false;
 function queuePinSave() {
   pinWrites = pinWrites.then(savePin).catch(e => console.error('Failed to save favourite pin:', e));
-  return pinWrites;
 }
 async function savePin() {
   const favSlot = getAlwaysDisplay() ? getAssignedSlot() : null;
   const pin = { favSlot, alwaysOnDashboard: favSlot != null };
   if (currentFav && currentFav.id) {
-    if (currentFav.favSlot === pin.favSlot && (currentFav.alwaysOnDashboard !== false) === pin.alwaysOnDashboard) return;
     currentFav = await updateAutoFavourite(currentFav.id, { ...currentFav, ...pin });
-  } else if (favSlot != null) {
+  } else if (favSlot != null || openedRecent) {
     currentFav = await createAutoFavourite({ ...collectFavData(), ...pin });
   } else return;
   // assignSlots places the recents around the saved pins, so the strip needs a recompute.
@@ -13420,6 +13414,7 @@ async function initAutoFavEdit() {
   // Keep only what a fresh favourite should start from — its title, snapshot and copyMask —
   // and drop id/auto/recentRank/sourceShotId/workflow so pinning it creates a real one.
   if (fav && fav.auto) {
+    openedRecent = true;
     // The pin shows where the recent sits now (a cell, or No if it is off the strip), since a
     // tap saves it as it reads.
     fav = { title: fav.title, snapshot: fav.snapshot || {}, copyMask: fav.copyMask, alwaysOnDashboard: fav.favSlot != null, favSlot: fav.favSlot ?? null };

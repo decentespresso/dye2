@@ -2182,6 +2182,9 @@ async function initializeDyeDashboard() {
     // jumping. Every other open paints from the seed.
     const editedId = sessionStorage.getItem('dye_editShotId');
     sessionStorage.removeItem('dye_editShotId');
+    // Being here means any Edit Shot picker trip was abandoned; a leftover flag would send the
+    // next bean/roaster pick to Edit Shot instead of the next shot.
+    sessionStorage.removeItem('dye_editShotReturn');
     // Editing the newest shot is the common case and the seed already is that shot, so only a
     // deeper one pays for the window. edit-shot lists more shots than SHOT_PAGE, so page until
     // the id turns up rather than silently landing on the newest.

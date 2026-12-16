@@ -48,12 +48,9 @@ const pageScript = `
 let beansCache = null;
 let selectedRoaster = null;
 
-// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
-let useTail = null;
-
 function sortItems(items, sortKey, nameField) {
   if (sortKey === 'most-used' || sortKey === 'least-used')
-    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey === 'least-used' ? 'asc' : 'desc');
+    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey);
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -185,7 +182,7 @@ async function initializeDyeRoasters() {
   render();
   updateConfirmButton();
   setupSortButtons((sort) => { currentSort = sort; render(); });
-  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
+  loadShotTail().then(() => { if (currentSort.endsWith('-used')) render(); });
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
     searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); render(); });

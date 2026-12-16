@@ -240,19 +240,19 @@ let currentFav = null;
 // The pin saves the moment it is tapped; SAVE TO RECIPE only makes the recipe. Taps queue so the
 // last one wins. A saved favourite gets just its pin changed (unsaved form edits stay unsaved).
 // A recent or new favourite has no row yet, so pinning creates one from the form, and the
-// editor then works on that row; unpinning one that has no row has nothing to write.
+// editor then works on that row. No on a recent saves it unpinned, which takes the recent off the
+// strip (dropPinnedRecents); No on a new favourite has nothing to write.
 let pinWrites = Promise.resolve();
+let openedRecent = false;
 function queuePinSave() {
   pinWrites = pinWrites.then(savePin).catch(e => console.error('Failed to save favourite pin:', e));
-  return pinWrites;
 }
 async function savePin() {
   const favSlot = getAlwaysDisplay() ? getAssignedSlot() : null;
   const pin = { favSlot, alwaysOnDashboard: favSlot != null };
   if (currentFav && currentFav.id) {
-    if (currentFav.favSlot === pin.favSlot && (currentFav.alwaysOnDashboard !== false) === pin.alwaysOnDashboard) return;
     currentFav = await updateAutoFavourite(currentFav.id, { ...currentFav, ...pin });
-  } else if (favSlot != null) {
+  } else if (favSlot != null || openedRecent) {
     currentFav = await createAutoFavourite({ ...collectFavData(), ...pin });
   } else return;
   // assignSlots places the recents around the saved pins, so the strip needs a recompute.
@@ -794,6 +794,7 @@ async function initAutoFavEdit() {
   // Keep only what a fresh favourite should start from — its title, snapshot and copyMask —
   // and drop id/auto/recentRank/sourceShotId/workflow so pinning it creates a real one.
   if (fav && fav.auto) {
+    openedRecent = true;
     // The pin shows where the recent sits now (a cell, or No if it is off the strip), since a
     // tap saves it as it reads.
     fav = { title: fav.title, snapshot: fav.snapshot || {}, copyMask: fav.copyMask, alwaysOnDashboard: fav.favSlot != null, favSlot: fav.favSlot ?? null };
