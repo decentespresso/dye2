@@ -1,5 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { useSortScript } from "../utils/recipe-sort";
 import { cardLongPressScript } from "../utils/fav-card-tap";
 import { dyePickerCss, dyePickerHeaderHtml, dyePickerRailHtml } from "../utils/shared-components";
 
@@ -73,7 +74,12 @@ function matchesSearch(bean) {
   return hay.toLowerCase().includes(searchQuery);
 }
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az'), useTail, beanUseKeys, tailBeanKey, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -214,9 +220,13 @@ async function initializeDyeBeans() {
   const returnTo = applyHere ? null : pickerReturn();
   let currentSort = 'recent';
 
+  // ?roaster=: the roaster-first flow (dashboard roaster name -> roasters -> here) lists only
+  // that roaster's coffees. Matched as roasters.ts lists them, by the bean's roaster string.
+  const onlyRoaster = (new URLSearchParams(location.search).get('roaster') || '').trim().toLowerCase();
   try {
     const result = await getBeans(true);
     beansCache = Array.isArray(result) ? result : (result.items || []);
+    if (onlyRoaster) beansCache = beansCache.filter(b => (b.roaster || '').trim().toLowerCase() === onlyRoaster);
   } catch (e) {
     console.error('Failed to load beans:', e);
     beansCache = [];
@@ -229,6 +239,7 @@ async function initializeDyeBeans() {
   render();
   updateConfirmButton(confirmBtn);
   setupSortButtons((sort) => { currentSort = sort; render(); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
 
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
@@ -290,6 +301,6 @@ export function renderBeanPickerPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Select Beans", content, dyePickerCss + archivedCss, [devApiScript, pageScript]),
+    body: devPageShell("Select Beans", content, dyePickerCss + archivedCss, [devApiScript, useSortScript, pageScript]),
   };
 }

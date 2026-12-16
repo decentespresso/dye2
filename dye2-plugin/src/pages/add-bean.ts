@@ -3,7 +3,7 @@ import { devApiScript } from "../utils/dev-api";
 import { beanDeleteScript } from "../utils/bean-delete";
 import { datePickerCss, datePickerScript } from "../utils/date-picker";
 import { lucideIcon } from "../utils/lucide";
-import { toggleCss, toggleRowScript } from "../utils/shared-components";
+import { toggleCss, toggleRowScript, dyeConfirmCss, dyeConfirmScript } from "../utils/shared-components";
 
 const CALENDAR_ICON = `<svg class="dye-form-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>`;
 
@@ -492,7 +492,9 @@ async function initializeDyeAddBean() {
     archiveBtn.textContent = beanArchived ? 'UNARCHIVE' : 'ARCHIVE';
     archiveBtn.addEventListener('click', async () => {
       const next = !beanArchived;
-      if (next && !confirm('Archive this bean? It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.')) return;
+      if (next && !await dyeConfirm(
+        'It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.',
+        { title: 'Archive this bean?', confirmText: 'ARCHIVE' })) return;
       const errEl = document.getElementById('dye-delete-error');
       try {
         await updateBean(editBeanId, { archived: next });
@@ -514,7 +516,9 @@ async function initializeDyeAddBean() {
   if (deleteBtn && editBeanId) {
     deleteBtn.style.display = '';
     deleteBtn.addEventListener('click', async () => {
-      if (!confirm('Delete this bean and all its batches? Shots that used it keep their saved name, but the bean is gone.')) return;
+      if (!await dyeConfirm(
+        'Shots that used it keep their saved name, but the bean and all its bags are gone.',
+        { title: 'Delete this bean?', confirmText: 'DELETE', danger: true })) return;
       const errEl = document.getElementById('dye-delete-error');
       try {
         const batchIds = await deleteBeanWithBatches(editBeanId, { getBeanBatches, deleteBeanBatch, deleteBean });
@@ -571,6 +575,6 @@ export function renderAddBeanPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Add New Beans", content, styles, [devApiScript, datePickerScript(), toggleRowScript, pageScript]),
+    body: devPageShell("Add New Beans", content, styles + dyeConfirmCss, [devApiScript, datePickerScript(), toggleRowScript, dyeConfirmScript, pageScript]),
   };
 }

@@ -13,7 +13,7 @@ var createPlugin = (function() {
 	}
 	//#endregion
 	//#region src/styles/tailwind.generated.css?inline
-	var tailwind_generated_default = "*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:\"\"}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-\\[38px\\]{left:38px}.right-0{right:0}.right-\\[38px\\]{right:38px}.top-0{top:0}.top-\\[122px\\]{top:122px}.z-\\[45\\]{z-index:45}.mb-\\[14px\\]{margin-bottom:14px}.mb-\\[6px\\]{margin-bottom:6px}.mb-\\[8px\\]{margin-bottom:8px}.ml-\\[16px\\]{margin-left:16px}.ml-auto{margin-left:auto}.mt-\\[20px\\]{margin-top:20px}.mt-\\[4px\\]{margin-top:4px}.mt-\\[6px\\]{margin-top:6px}.mt-auto{margin-top:auto}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.\\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-\\[110px\\]{height:110px}.h-\\[124px\\]{height:124px}.h-\\[12px\\]{height:12px}.h-\\[134px\\]{height:134px}.h-\\[150px\\]{height:150px}.h-\\[165px\\]{height:165px}.h-\\[2px\\]{height:2px}.h-\\[40px\\]{height:40px}.h-\\[54px\\]{height:54px}.h-\\[60px\\]{height:60px}.h-\\[62px\\]{height:62px}.h-\\[70px\\]{height:70px}.h-\\[72px\\]{height:72px}.h-\\[76px\\]{height:76px}.h-\\[82px\\]{height:82px}.h-\\[90px\\]{height:90px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-\\[330px\\]{min-height:330px}.w-1\\/2{width:50%}.w-\\[1200px\\]{width:1200px}.w-\\[12px\\]{width:12px}.w-\\[180px\\]{width:180px}.w-\\[1px\\]{width:1px}.w-\\[240px\\]{width:240px}.w-\\[2px\\]{width:2px}.w-\\[300px\\]{width:300px}.w-\\[310px\\]{width:310px}.w-\\[520px\\]{width:520px}.w-\\[54px\\]{width:54px}.w-\\[60px\\]{width:60px}.w-\\[69px\\]{width:69px}.w-\\[720px\\]{width:720px}.w-\\[72px\\]{width:72px}.w-\\[75px\\]{width:75px}.w-\\[820px\\]{width:820px}.w-\\[960px\\]{width:960px}.w-full{width:100%}.min-w-0{min-width:0}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-text{cursor:text}.resize{resize:both}.auto-cols-\\[225px\\]{grid-auto-columns:225px}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-rows-\\[repeat\\(2\\2c 60px\\)\\]{grid-template-rows:repeat(2,60px)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-\\[10px\\]{gap:10px}.gap-\\[12px\\]{gap:12px}.gap-\\[14px\\]{gap:14px}.gap-\\[15px\\]{gap:15px}.gap-\\[16px\\]{gap:16px}.gap-\\[18px\\]{gap:18px}.gap-\\[20px\\]{gap:20px}.gap-\\[22px\\]{gap:22px}.gap-\\[24px\\]{gap:24px}.gap-\\[27px\\]{gap:27px}.gap-\\[28px\\]{gap:28px}.gap-\\[30px\\]{gap:30px}.gap-\\[38px\\]{gap:38px}.gap-\\[45px\\]{gap:45px}.gap-\\[48px\\]{gap:48px}.gap-\\[4px\\]{gap:4px}.gap-\\[60px\\]{gap:60px}.gap-\\[8px\\]{gap:8px}.gap-\\[90px\\]{gap:90px}.gap-x-\\[24px\\]{-moz-column-gap:24px;column-gap:24px}.gap-y-\\[18px\\]{row-gap:18px}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\\[12px\\]{border-radius:12px}.rounded-\\[15px\\]{border-radius:15px}.rounded-\\[16px\\]{border-radius:16px}.rounded-\\[23px\\]{border-radius:23px}.rounded-\\[68px\\]{border-radius:68px}.rounded-\\[8px\\]{border-radius:8px}.rounded-\\[9999px\\],.rounded-full{border-radius:9999px}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\\[var\\(--card-bg\\)\\]{border-color:var(--card-bg)}.border-\\[var\\(--mimoja-blue\\)\\]{border-color:var(--mimoja-blue)}.border-\\[var\\(--profile-button-outline-color\\)\\]{border-color:var(--profile-button-outline-color)}.bg-\\[var\\(--bgmain-color\\)\\]{background-color:var(--bgmain-color)}.bg-\\[var\\(--box-color\\)\\]{background-color:var(--box-color)}.bg-\\[var\\(--card-bg\\)\\]{background-color:var(--card-bg)}.bg-\\[var\\(--mimoja-blue\\)\\]{background-color:var(--mimoja-blue)}.bg-\\[var\\(--profile-button-outline-color\\)\\]{background-color:var(--profile-button-outline-color)}.bg-\\[var\\(--stepper-btn-bg\\)\\]{background-color:var(--stepper-btn-bg)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-\\[30px\\]{padding:30px}.px-\\[14px\\]{padding-left:14px;padding-right:14px}.px-\\[16px\\]{padding-left:16px;padding-right:16px}.px-\\[20px\\]{padding-left:20px;padding-right:20px}.px-\\[24px\\]{padding-left:24px;padding-right:24px}.px-\\[30px\\]{padding-left:30px;padding-right:30px}.px-\\[37px\\]{padding-left:37px;padding-right:37px}.px-\\[38px\\]{padding-left:38px;padding-right:38px}.px-\\[40px\\]{padding-left:40px;padding-right:40px}.px-\\[48px\\]{padding-left:48px;padding-right:48px}.py-\\[12px\\]{padding-top:12px;padding-bottom:12px}.py-\\[1px\\]{padding-top:1px;padding-bottom:1px}.py-\\[20px\\]{padding-top:20px;padding-bottom:20px}.py-\\[27px\\]{padding-top:27px;padding-bottom:27px}.py-\\[28px\\]{padding-top:28px;padding-bottom:28px}.py-\\[32px\\]{padding-top:32px;padding-bottom:32px}.py-\\[36px\\]{padding-top:36px;padding-bottom:36px}.py-\\[40px\\]{padding-top:40px;padding-bottom:40px}.pb-\\[20px\\]{padding-bottom:20px}.pb-\\[28px\\]{padding-bottom:28px}.pb-\\[40px\\]{padding-bottom:40px}.pl-\\[24px\\]{padding-left:24px}.pl-\\[37px\\]{padding-left:37px}.pr-\\[20px\\]{padding-right:20px}.pr-\\[30px\\]{padding-right:30px}.pr-\\[44px\\]{padding-right:44px}.pt-\\[20px\\]{padding-top:20px}.pt-\\[23px\\]{padding-top:23px}.pt-\\[28px\\]{padding-top:28px}.pt-\\[30px\\]{padding-top:30px}.pt-\\[32px\\]{padding-top:32px}.text-center{text-align:center}.font-\\[\\'Inter\\'\\2c sans-serif\\]{font-family:Inter,sans-serif}.text-\\[16px\\]{font-size:16px}.text-\\[18px\\]{font-size:18px}.text-\\[20px\\]{font-size:20px}.text-\\[21px\\]{font-size:21px}.text-\\[22px\\]{font-size:22px}.text-\\[24px\\]{font-size:24px}.text-\\[26px\\]{font-size:26px}.text-\\[30px\\]{font-size:30px}.text-\\[36px\\]{font-size:36px}.text-\\[38px\\]{font-size:38px}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.2\\]{line-height:1.2}.text-\\[var\\(--danger-text\\)\\]{color:var(--danger-text)}.text-\\[var\\(--low-contrast-white\\)\\]{color:var(--low-contrast-white)}.text-\\[var\\(--mimoja-blue\\)\\]{color:var(--mimoja-blue)}.text-\\[var\\(--on-accent\\)\\]{color:var(--on-accent)}.text-\\[var\\(--text-primary\\)\\]{color:var(--text-primary)}.underline{text-decoration-line:underline}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{--tw-shadow:0 8px 24px rgba(0,0,0,.12);--tw-shadow-colored:0 8px 24px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}";
+	var tailwind_generated_default = "*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:\"\"}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.left-\\[38px\\]{left:38px}.right-0{right:0}.right-\\[38px\\]{right:38px}.top-0{top:0}.top-\\[118px\\]{top:118px}.top-\\[122px\\]{top:122px}.z-\\[45\\]{z-index:45}.mb-\\[14px\\]{margin-bottom:14px}.mb-\\[6px\\]{margin-bottom:6px}.mb-\\[8px\\]{margin-bottom:8px}.ml-\\[16px\\]{margin-left:16px}.ml-auto{margin-left:auto}.mt-\\[20px\\]{margin-top:20px}.mt-\\[4px\\]{margin-top:4px}.mt-\\[6px\\]{margin-top:6px}.mt-auto{margin-top:auto}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.\\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-\\[110px\\]{height:110px}.h-\\[124px\\]{height:124px}.h-\\[12px\\]{height:12px}.h-\\[134px\\]{height:134px}.h-\\[150px\\]{height:150px}.h-\\[165px\\]{height:165px}.h-\\[2px\\]{height:2px}.h-\\[40px\\]{height:40px}.h-\\[54px\\]{height:54px}.h-\\[60px\\]{height:60px}.h-\\[62px\\]{height:62px}.h-\\[70px\\]{height:70px}.h-\\[72px\\]{height:72px}.h-\\[76px\\]{height:76px}.h-\\[82px\\]{height:82px}.h-\\[90px\\]{height:90px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-\\[330px\\]{min-height:330px}.w-1\\/2{width:50%}.w-\\[1200px\\]{width:1200px}.w-\\[12px\\]{width:12px}.w-\\[180px\\]{width:180px}.w-\\[1px\\]{width:1px}.w-\\[240px\\]{width:240px}.w-\\[2px\\]{width:2px}.w-\\[300px\\]{width:300px}.w-\\[310px\\]{width:310px}.w-\\[520px\\]{width:520px}.w-\\[54px\\]{width:54px}.w-\\[60px\\]{width:60px}.w-\\[69px\\]{width:69px}.w-\\[720px\\]{width:720px}.w-\\[72px\\]{width:72px}.w-\\[75px\\]{width:75px}.w-\\[820px\\]{width:820px}.w-\\[900px\\]{width:900px}.w-\\[960px\\]{width:960px}.w-full{width:100%}.min-w-0{min-width:0}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-text{cursor:text}.resize{resize:both}.auto-cols-\\[225px\\]{grid-auto-columns:225px}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-rows-\\[repeat\\(2\\2c 60px\\)\\]{grid-template-rows:repeat(2,60px)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-\\[10px\\]{gap:10px}.gap-\\[12px\\]{gap:12px}.gap-\\[14px\\]{gap:14px}.gap-\\[15px\\]{gap:15px}.gap-\\[16px\\]{gap:16px}.gap-\\[18px\\]{gap:18px}.gap-\\[20px\\]{gap:20px}.gap-\\[22px\\]{gap:22px}.gap-\\[24px\\]{gap:24px}.gap-\\[27px\\]{gap:27px}.gap-\\[28px\\]{gap:28px}.gap-\\[30px\\]{gap:30px}.gap-\\[38px\\]{gap:38px}.gap-\\[45px\\]{gap:45px}.gap-\\[48px\\]{gap:48px}.gap-\\[4px\\]{gap:4px}.gap-\\[60px\\]{gap:60px}.gap-\\[8px\\]{gap:8px}.gap-\\[90px\\]{gap:90px}.gap-x-\\[24px\\]{-moz-column-gap:24px;column-gap:24px}.gap-y-\\[18px\\]{row-gap:18px}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\\[12px\\]{border-radius:12px}.rounded-\\[15px\\]{border-radius:15px}.rounded-\\[16px\\]{border-radius:16px}.rounded-\\[23px\\]{border-radius:23px}.rounded-\\[68px\\]{border-radius:68px}.rounded-\\[8px\\]{border-radius:8px}.rounded-\\[9999px\\],.rounded-full{border-radius:9999px}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\\[var\\(--box-color\\)\\]{border-color:var(--box-color)}.border-\\[var\\(--card-bg\\)\\]{border-color:var(--card-bg)}.border-\\[var\\(--mimoja-blue\\)\\]{border-color:var(--mimoja-blue)}.border-\\[var\\(--profile-button-outline-color\\)\\]{border-color:var(--profile-button-outline-color)}.bg-\\[var\\(--bgmain-color\\)\\]{background-color:var(--bgmain-color)}.bg-\\[var\\(--box-color\\)\\]{background-color:var(--box-color)}.bg-\\[var\\(--card-bg\\)\\]{background-color:var(--card-bg)}.bg-\\[var\\(--mimoja-blue\\)\\]{background-color:var(--mimoja-blue)}.bg-\\[var\\(--profile-button-outline-color\\)\\]{background-color:var(--profile-button-outline-color)}.bg-\\[var\\(--stepper-btn-bg\\)\\]{background-color:var(--stepper-btn-bg)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-\\[30px\\]{padding:30px}.px-\\[14px\\]{padding-left:14px;padding-right:14px}.px-\\[16px\\]{padding-left:16px;padding-right:16px}.px-\\[20px\\]{padding-left:20px;padding-right:20px}.px-\\[24px\\]{padding-left:24px;padding-right:24px}.px-\\[30px\\]{padding-left:30px;padding-right:30px}.px-\\[37px\\]{padding-left:37px;padding-right:37px}.px-\\[38px\\]{padding-left:38px;padding-right:38px}.px-\\[40px\\]{padding-left:40px;padding-right:40px}.px-\\[48px\\]{padding-left:48px;padding-right:48px}.py-\\[12px\\]{padding-top:12px;padding-bottom:12px}.py-\\[1px\\]{padding-top:1px;padding-bottom:1px}.py-\\[20px\\]{padding-top:20px;padding-bottom:20px}.py-\\[27px\\]{padding-top:27px;padding-bottom:27px}.py-\\[28px\\]{padding-top:28px;padding-bottom:28px}.py-\\[32px\\]{padding-top:32px;padding-bottom:32px}.py-\\[36px\\]{padding-top:36px;padding-bottom:36px}.py-\\[40px\\]{padding-top:40px;padding-bottom:40px}.pb-\\[20px\\]{padding-bottom:20px}.pb-\\[28px\\]{padding-bottom:28px}.pb-\\[40px\\]{padding-bottom:40px}.pl-\\[24px\\]{padding-left:24px}.pl-\\[37px\\]{padding-left:37px}.pr-\\[20px\\]{padding-right:20px}.pr-\\[30px\\]{padding-right:30px}.pr-\\[44px\\]{padding-right:44px}.pt-\\[20px\\]{padding-top:20px}.pt-\\[23px\\]{padding-top:23px}.pt-\\[28px\\]{padding-top:28px}.pt-\\[30px\\]{padding-top:30px}.pt-\\[32px\\]{padding-top:32px}.text-center{text-align:center}.font-\\[\\'Inter\\'\\2c sans-serif\\]{font-family:Inter,sans-serif}.text-\\[16px\\]{font-size:16px}.text-\\[18px\\]{font-size:18px}.text-\\[20px\\]{font-size:20px}.text-\\[21px\\]{font-size:21px}.text-\\[22px\\]{font-size:22px}.text-\\[24px\\]{font-size:24px}.text-\\[26px\\]{font-size:26px}.text-\\[30px\\]{font-size:30px}.text-\\[36px\\]{font-size:36px}.text-\\[38px\\]{font-size:38px}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.2\\]{line-height:1.2}.text-\\[var\\(--danger-text\\)\\]{color:var(--danger-text)}.text-\\[var\\(--low-contrast-white\\)\\]{color:var(--low-contrast-white)}.text-\\[var\\(--mimoja-blue\\)\\]{color:var(--mimoja-blue)}.text-\\[var\\(--on-accent\\)\\]{color:var(--on-accent)}.text-\\[var\\(--text-primary\\)\\]{color:var(--text-primary)}.underline{text-decoration-line:underline}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{--tw-shadow:0 8px 24px rgba(0,0,0,.12);--tw-shadow-colored:0 8px 24px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.\\!filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)!important}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}";
 	/** Inline in <head>, before the stylesheet, so the attribute is set before first paint. */
 	var themeBootstrap = `
 (function () {
@@ -1228,6 +1228,20 @@ async function updateRecipe(id, patch) {
   return item;
 }
 
+// Removes the recipe row. If the live workflow still names it (the recipe was loaded last), the
+// id is cleared there too: a selection left on a missing row stands in for it from shot history
+// (workflow-record resolveRecipeFromHistory), and the strip's "Save changes" would write it back.
+// Shots keep their recipeId; they are history.
+async function deleteRecipe(id) {
+  const arr = await kvGetArray('recipes');
+  await kvSetArray('recipes', arr.filter(x => !(x && x.id === id)));
+  const wf = await getWorkflow().catch(() => null);
+  const dye = wf && wf.context && wf.context.extras && wf.context.extras.dye;
+  if (dye && String(dye.recipeId) === String(id)) {
+    await updateWorkflow({ context: { extras: { dye: { ...dye, recipeId: null } } } });
+  }
+}
+
 // One slot, one holder: taking a slot frees it on whoever else held it, in the same array the
 // caller is about to write. The single rule behind stripSlot (recipes) and favSlot (favourites).
 function takeSlot(arr, field, item) {
@@ -1379,6 +1393,783 @@ async function uploadShotToVisualizer(shotId) {
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
+`;
+	//#endregion
+	//#region src/utils/recent-favs.ts
+	var SHOT_PAGE_LIMIT = 100;
+	var ABORTED_STOP_REASONS = new Set([
+		"error",
+		"disconnected",
+		"aborted",
+		"cancelled",
+		"canceled"
+	]);
+	var PRIOR = .6;
+	var PRIOR_WEIGHT = 2;
+	var HALF_LIFE_DAYS = 15;
+	var TAIL_DAYS = 120;
+	var DAY_MS = 864e5;
+	var STALE_DAYS = 60;
+	var INDEX_KEY = "shotIndex";
+	var INDEX_VERSION = 3;
+	function norm(v) {
+		return String(v == null ? "" : v).trim().toLowerCase();
+	}
+	function isExecutableRecordedProfile(profile) {
+		if (!profile) return false;
+		return (typeof profile.title === "string" ? profile.title.trim() : "").length > 0 && Array.isArray(profile.steps) && profile.steps.length > 0 && profile.tank_temperature != null && profile.target_volume_count_start != null;
+	}
+	/**
+	* The grouping key for a shot: bean (roaster+name, never the batch id) + profile title +
+	* grinder (id, else model). Returns null for a shot that should never form its own
+	* recent group — a cleaning/calibrate run, or one with no bean identity at all.
+	*
+	* Deliberately NOT keyed by beanBatchId (dye2#44): a fresh bag of the same coffee gets a
+	* new batch id every time, so keying on it gave every bag its own "recent" — dozens of
+	* near-identical rows differing only by date. Grouping by name instead means reopening a
+	* bag of a coffee already in the strip updates that one row (newest shot wins the
+	* representative, see runRefresh) rather than adding another.
+	*/
+	function recentGroupKey(shot) {
+		const skipped = ["cleaning", "calibrate"];
+		const norm = (v) => String(v == null ? "" : v).trim().toLowerCase();
+		const wf = shot && shot.workflow || {};
+		const ctx = wf.context || {};
+		const profile = wf.profile || {};
+		if (skipped.indexOf(profile.beverage_type) >= 0) return null;
+		if (!ctx.beanBatchId && !ctx.coffeeName) return null;
+		return [
+			"name:" + norm(ctx.coffeeRoaster) + "::" + norm(ctx.coffeeName),
+			"profile:" + norm(profile.title),
+			ctx.grinderId ? "gid:" + norm(ctx.grinderId) : "gmodel:" + norm(ctx.grinderModel)
+		].join("|");
+	}
+	/**
+	* Can this shotUpdated patch change a recent? The workflow (recentGroupKey, the recorded
+	* profile), the rpm annotation (resolveRpm) and the rating (the ranking) feed them; a note
+	* edit does not. A patch that is missing or unreadable answers true (fail safe).
+	*/
+	function shotPatchAffectsRecents(patch) {
+		let p = patch;
+		if (typeof p === "string") try {
+			p = JSON.parse(p);
+		} catch {
+			return true;
+		}
+		if (!p || typeof p !== "object") return true;
+		if ("workflow" in p) return true;
+		if (p.annotations && "enjoyment" in p.annotations) return true;
+		const extras = p.annotations && p.annotations.extras;
+		return !!extras && typeof extras === "object" && ("rpm" in extras || "feedRate" in extras);
+	}
+	/** The index row for a shot, or null if it never counts (no group, aborted, no usable time). */
+	function tailEntry(shot) {
+		const key = recentGroupKey(shot);
+		const ts = Date.parse(shot && shot.timestamp);
+		if (!key || isNaN(ts) || ABORTED_STOP_REASONS.has(norm(shot.stopReason))) return null;
+		const e = shot.annotations && shot.annotations.enjoyment;
+		return {
+			id: shot.id,
+			ts,
+			key,
+			rid: shotRecipeId(shot),
+			rating: typeof e === "number" ? Math.min(10, Math.max(0, e)) / 10 : null
+		};
+	}
+	function shotRecipeId(shot) {
+		const id = shot && shot.workflow && shot.workflow.context && shot.workflow.context.extras && shot.workflow.context.extras.dye && shot.workflow.context.extras.dye.recipeId;
+		return id == null || id === "" ? null : String(id);
+	}
+	/** Shots per recipe id over the tail; rows without a recipe id (or an old v1 row) are ignored. */
+	function countUses(tail) {
+		const uses = {};
+		for (const t of tail) if (t.rid) uses[t.rid] = (uses[t.rid] || 0) + 1;
+		return uses;
+	}
+	/** Folds one full shot into the index (insert, or replace the same id). Pure apart from `idx`/`known`. */
+	function foldShot(idx, shot, known) {
+		idx.tail = idx.tail.filter((t) => t.id !== shot.id);
+		const e = tailEntry(shot);
+		if (e) idx.tail.push(e);
+		if (known) known.set(shot.id, shot);
+	}
+	/** Drops tail rows outside TAIL_DAYS, and rows whose id is not in `liveIds` when given. */
+	function pruneTail(idx, now, liveIds) {
+		idx.tail = idx.tail.filter((t) => now - t.ts <= TAIL_DAYS * DAY_MS && (!liveIds || liveIds.has(t.id)));
+	}
+	/**
+	* Every group in the tail, scored and ordered. now is a parameter, never Date.now(), so this is
+	* deterministic.
+	*   quality = (Σ rating + m·prior) / (n + m)          rating 0..1, n = rated shots
+	*   w(shot) = 0.5 ^ (ageDays / HALF_LIFE_DAYS);  volume = Σ w
+	*   score   = quality × volume / (volume + 1)
+	* Groups whose newest shot is older than STALE_DAYS are dropped. Ties: newest shot desc, key asc.
+	*/
+	function rankGroups(tail, now) {
+		const groups = /* @__PURE__ */ new Map();
+		for (const t of tail) {
+			const g = groups.get(t.key) || {
+				vol: 0,
+				sum: 0,
+				n: 0,
+				newestTs: 0,
+				shots: 0
+			};
+			g.vol += Math.pow(.5, Math.max(0, now - t.ts) / DAY_MS / HALF_LIFE_DAYS);
+			if (t.rating != null) {
+				g.sum += t.rating;
+				g.n++;
+			}
+			g.shots++;
+			g.newestTs = Math.max(g.newestTs, t.ts);
+			groups.set(t.key, g);
+		}
+		const ranked = [];
+		groups.forEach((g, key) => {
+			if (now - g.newestTs > STALE_DAYS * DAY_MS) return;
+			const quality = (g.n, (g.sum + PRIOR_WEIGHT * PRIOR) / (g.n + PRIOR_WEIGHT));
+			ranked.push({
+				key,
+				score: quality * g.vol / (g.vol + 1),
+				newestTs: g.newestTs,
+				shots: g.shots,
+				quality
+			});
+		});
+		return ranked.sort((a, b) => b.score - a.score || b.newestTs - a.newestTs || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+	}
+	/**
+	* The strip positions 1..5 are `recipes[].stripSlot`, not the row id (ids are opaque and stable).
+	* A recipe is NEVER placed automatically: only an explicit request names a slot. Returns that slot
+	* (1..5, a numeric string is accepted), or null for anything missing/invalid = save to the library.
+	*/
+	function explicitRecipeSlot(requested) {
+		if (requested == null || requested === "") return null;
+		const want = Number(requested);
+		return [
+			1,
+			2,
+			3,
+			4,
+			5
+		].includes(want) ? want : null;
+	}
+	/**
+	* One-shot, idempotent: a legacy row whose id is '1'..'5' and that has no `stripSlot` gets
+	* `stripSlot = Number(id)`. The id stays put: extras.dye.recipeId in the live workflow and in shot
+	* history points at it (dye2#36). Returns the same array when nothing needed migrating.
+	*/
+	function migrateRecipeSlots(recipes) {
+		if (!(recipes || []).some((r) => r && r.stripSlot === void 0 && /^[1-5]$/.test(String(r.id)))) return recipes;
+		return recipes.map((r) => r && r.stripSlot === void 0 && /^[1-5]$/.test(String(r.id)) ? {
+			...r,
+			stripSlot: Number(r.id)
+		} : r);
+	}
+	/**
+	* The R strip applies a recipe by PUTting its STORED `workflow` body (streamline_project
+	* dyeStrip.js applyRecipe -> applyStoredWorkflow), and that body is only rebuilt when DYE2
+	* next writes the row. Rows saved before the bean-clearing rule carry no bean keys at all, so
+	* applying one still inherits the previous recipe's coffee. One-shot, idempotent: a row naming
+	* no bean gets explicit nulls in its stored context. Returns the same array when nothing needs it.
+	*/
+	function clearBeanlessRecipeWorkflows(recipes) {
+		if (!Array.isArray(recipes)) return recipes;
+		const needs = (r) => r && !r.beanId && !r.beanName && r.workflow && r.workflow.context && (r.workflow.context.coffeeName !== null || r.workflow.context.coffeeRoaster !== null || r.workflow.context.beanBatchId !== null);
+		if (!recipes.some(needs)) return recipes;
+		return recipes.map((r) => needs(r) ? {
+			...r,
+			workflow: {
+				...r.workflow,
+				context: {
+					...r.workflow.context,
+					coffeeName: null,
+					coffeeRoaster: null,
+					beanBatchId: null
+				}
+			}
+		} : r);
+	}
+	/**
+	* Before dye2#47 a recipe saved at grind 0 stored a null in the workflow body the R strip PUTs.
+	* Only the number 0 was lost: the text "0" was always kept. Returns the same array when no row
+	* needs it.
+	*/
+	function restoreZeroGrindRecipeWorkflows(recipes) {
+		if (!Array.isArray(recipes)) return recipes;
+		const needs = (r) => r && r.dashboardVariables && r.dashboardVariables.grind === 0 && r.workflow && r.workflow.context && r.workflow.context.grinderSetting == null;
+		if (!recipes.some(needs)) return recipes;
+		return recipes.map((r) => needs(r) ? {
+			...r,
+			workflow: {
+				...r.workflow,
+				context: {
+					...r.workflow.context,
+					grinderSetting: "0"
+				}
+			}
+		} : r);
+	}
+	/**
+	* The favourites' sibling of clearBeanlessRecipeWorkflows, for the same reason: the F strip
+	* PUTs a favourite's STORED body, rebuilt only when DYE2 next writes the row. Recents
+	* (`auto: true`) already carry explicit bean nulls from toRecentFavourite, and a favourite
+	* whose `copyMask.beans` is false must keep the live bean, so both are skipped. One-shot,
+	* idempotent; returns the same array when nothing needs it.
+	*/
+	function clearBeanlessFavouriteWorkflows(favs) {
+		if (!Array.isArray(favs)) return favs;
+		const needs = (f) => {
+			if (!f || f.auto || f.copyMask && f.copyMask.beans === false) return false;
+			const snp = f.snapshot || {};
+			if (snp.beanBatchId || snp.coffeeName || snp.coffeeRoaster) return false;
+			const c = f.workflow && f.workflow.context;
+			return !!c && (c.coffeeName !== null || c.coffeeRoaster !== null || c.beanBatchId !== null);
+		};
+		if (!favs.some(needs)) return favs;
+		return favs.map((f) => needs(f) ? {
+			...f,
+			workflow: {
+				...f.workflow,
+				context: {
+					...f.workflow.context,
+					coffeeName: null,
+					coffeeRoaster: null,
+					beanBatchId: null
+				}
+			}
+		} : f);
+	}
+	/**
+	* Self-heal: two rows must never share a `stripSlot` (updateRecipe clears the previous holder, but
+	* two writers on the `recipes` key could still interleave and leave both). For each slot held by
+	* more than one row the row with the newest `capturedAt` keeps it (ties, and rows with no valid
+	* `capturedAt`, go to the larger id by string compare); the others become `stripSlot: null` and
+	* keep everything else. Idempotent; returns the same array when no slot is shared.
+	*/
+	function dedupeRecipeSlots(recipes) {
+		if (!Array.isArray(recipes)) return recipes;
+		const ts = (r) => {
+			const t = Date.parse(String(r.capturedAt));
+			return Number.isFinite(t) ? t : -Infinity;
+		};
+		const beats = (a, b) => ts(a) !== ts(b) ? ts(a) > ts(b) : String(a.id) > String(b.id);
+		const winner = /* @__PURE__ */ new Map();
+		for (const r of recipes) {
+			if (!r || r.stripSlot == null) continue;
+			const w = winner.get(r.stripSlot);
+			if (!w || beats(r, w)) winner.set(r.stripSlot, r);
+		}
+		const loses = (r) => r && r.stripSlot != null && winner.get(r.stripSlot) !== r;
+		if (!recipes.some(loses)) return recipes;
+		return recipes.map((r) => loses(r) ? {
+			...r,
+			stripSlot: null
+		} : r);
+	}
+	var wholeProfile = (p) => !!(p && Array.isArray(p.steps) && p.steps.length);
+	function favouriteProfileIsThin(fav) {
+		const snp = fav && fav.snapshot;
+		if (!snp) return false;
+		const wf = fav.workflow || {};
+		if (wholeProfile(snp.profileSnapshot) && wholeProfile(wf.profile)) return false;
+		return !!(snp.profileId || snp.profileTitle || wf.profile && (wf.profile.id || wf.profile.title));
+	}
+	/** Is the library worth fetching? True when any row names a profile it does not hold. */
+	function favouritesNeedProfileRepair(favs) {
+		return Array.isArray(favs) && favs.some(favouriteProfileIsThin);
+	}
+	function fattenFavouriteProfiles(favs, profileRecords) {
+		if (!Array.isArray(favs)) return favs;
+		const whole = wholeProfile;
+		const byId = /* @__PURE__ */ new Map();
+		const byTitle = /* @__PURE__ */ new Map();
+		for (const rec of Array.isArray(profileRecords) ? profileRecords : []) {
+			const prof = rec && rec.profile;
+			if (!whole(prof)) continue;
+			byId.set(String(rec.id), prof);
+			if (prof.title && !byTitle.has(String(prof.title))) byTitle.set(String(prof.title), {
+				id: rec.id,
+				profile: prof
+			});
+		}
+		let changed = false;
+		const out = favs.map((fav) => {
+			if (!favouriteProfileIsThin(fav)) return fav;
+			const snp = fav.snapshot;
+			const wf = fav.workflow || {};
+			const title = snp.profileTitle || wf.profile && wf.profile.title || null;
+			const id = snp.profileId || wf.profile && wf.profile.id || null;
+			const hit = (id != null ? byId.get(String(id)) : null) || null;
+			const byName = !hit && title ? byTitle.get(String(title)) : null;
+			const full = hit || (byName ? byName.profile : null);
+			if (!whole(full)) return fav;
+			changed = true;
+			return {
+				...fav,
+				snapshot: {
+					...snp,
+					profileId: id != null ? id : byName ? byName.id : null,
+					profileTitle: title || full.title || null,
+					profileSnapshot: full
+				},
+				workflow: {
+					...wf,
+					profile: full
+				}
+			};
+		});
+		return changed ? out : favs;
+	}
+	/**
+	* Self-heal for favourites: two SAVED rows must never share a `favSlot` (the pages clear the
+	* previous holder on write, this repairs data written before that). Of rows sharing a slot, one
+	* that is shown (`alwaysOnDashboard !== false`) beats a hidden one, then the newest `capturedAt`,
+	* then the larger id by string compare; losers become `favSlot: null` and keep every other field.
+	* `auto: true` recents are ignored (assignSlots re-places them on every refresh). Idempotent;
+	* returns the same array when no slot is shared.
+	*/
+	function dedupeFavSlots(favs) {
+		if (!Array.isArray(favs)) return favs;
+		const ts = (r) => {
+			const t = Date.parse(String(r.capturedAt));
+			return Number.isFinite(t) ? t : -Infinity;
+		};
+		const shown = (r) => r.alwaysOnDashboard !== false;
+		const beats = (a, b) => shown(a) !== shown(b) ? shown(a) : ts(a) !== ts(b) ? ts(a) > ts(b) : String(a.id) > String(b.id);
+		const saved = (r) => r && !r.auto && r.favSlot != null;
+		const winner = /* @__PURE__ */ new Map();
+		for (const r of favs) {
+			if (!saved(r)) continue;
+			const w = winner.get(r.favSlot);
+			if (!w || beats(r, w)) winner.set(r.favSlot, r);
+		}
+		const loses = (r) => saved(r) && winner.get(r.favSlot) !== r;
+		if (!favs.some(loses)) return favs;
+		return favs.map((r) => loses(r) ? {
+			...r,
+			favSlot: null
+		} : r);
+	}
+	/**
+	* One-off cleanup: an earlier release wrote `suggested: true` rows into `recipes`. Drops them and
+	* leaves every other row untouched. Returns the same array when there is nothing to drop.
+	*/
+	function dropSuggestedRecipes(recipes) {
+		if (!Array.isArray(recipes) || !recipes.some((r) => r && r.suggested === true)) return recipes;
+		return recipes.filter((r) => !(r && r.suggested === true));
+	}
+	/**
+	* RPM as corrected in Edit Shot wins over the pre-shot value, same precedence as
+	* shotBasketRpm() in src/utils/recorded-shot.ts (annotations.extras, then
+	* workflow.context.extras, then legacy grinderData). Restated here rather than
+	* shared because this file runs in the plugin runtime and can't import that
+	* browser-side script string (AI_RUNTIME_NOTES.md).
+	*/
+	function resolveRpm(shot) {
+		const wf = shot.workflow || {};
+		const extras = wf.context && wf.context.extras || {};
+		const gd = wf.grinderData || {};
+		const ax = shot.annotations && shot.annotations.extras || {};
+		const rpm = ax.rpm != null ? ax.rpm : extras.rpm != null ? extras.rpm : gd.rpm;
+		return rpm != null ? rpm : null;
+	}
+	/** Same rule as resolveRpm, but feed rate has no legacy grinderData fallback (a new field). */
+	function resolveFeedRate(shot) {
+		const wf = shot.workflow || {};
+		const extras = wf.context && wf.context.extras || {};
+		const ax = shot.annotations && shot.annotations.extras || {};
+		const feedRate = ax.feedRate != null ? ax.feedRate : extras.feedRate;
+		return feedRate != null ? feedRate : null;
+	}
+	/** Builds one auto-favourite from a representative shot. No title de-duplication yet
+	*  — that depends on the other recents in the batch, see applyTitleDisambiguation. */
+	function toRecentFavourite(shot, rank) {
+		const wf = shot.workflow || {};
+		const ctx = wf.context || {};
+		const profile = wf.profile || {};
+		const grinderModel = ctx.grinderModel != null ? ctx.grinderModel : null;
+		const rpm = resolveRpm(shot);
+		const feedRate = resolveFeedRate(shot);
+		const context = {
+			beanBatchId: ctx.beanBatchId != null ? ctx.beanBatchId : null,
+			coffeeName: ctx.coffeeName != null ? ctx.coffeeName : null,
+			coffeeRoaster: ctx.coffeeRoaster != null ? ctx.coffeeRoaster : null,
+			grinderId: ctx.grinderId != null ? ctx.grinderId : null,
+			grinderModel
+		};
+		if (ctx.grinderSetting != null) context.grinderSetting = ctx.grinderSetting;
+		if (ctx.targetDoseWeight != null) context.targetDoseWeight = ctx.targetDoseWeight;
+		if (ctx.targetYield != null) context.targetYield = ctx.targetYield;
+		if (rpm != null || feedRate != null) context.extras = {
+			...rpm != null ? { rpm } : {},
+			...feedRate != null ? { feedRate } : {}
+		};
+		return {
+			id: "recent:" + shot.id,
+			auto: true,
+			recentRank: rank,
+			sourceShotId: shot.id,
+			title: ctx.coffeeName || "Recent shot",
+			subtitle: [
+				ctx.coffeeRoaster,
+				profile.title,
+				grinderModel
+			].filter(Boolean).join(" · "),
+			beverage: "",
+			alwaysOnDashboard: false,
+			favSlot: null,
+			copyMask: {
+				profile: true,
+				beans: true,
+				grinder: true,
+				grindSetting: true,
+				dose: true,
+				drink: true,
+				roastDate: false,
+				basket: false,
+				equipment: false,
+				barista: false,
+				drinker: false,
+				note: false
+			},
+			snapshot: {
+				profileTitle: profile.title || null,
+				profileSnapshot: isExecutableRecordedProfile(profile) ? profile : null,
+				beanBatchId: ctx.beanBatchId || null,
+				coffeeName: ctx.coffeeName || null,
+				coffeeRoaster: ctx.coffeeRoaster || null,
+				grinderId: ctx.grinderId || null,
+				grinderModel,
+				grindSetting: ctx.grinderSetting != null ? ctx.grinderSetting : null,
+				rpm,
+				feedRate,
+				dose: ctx.targetDoseWeight != null ? ctx.targetDoseWeight : null,
+				drink: ctx.targetYield != null ? ctx.targetYield : null
+			},
+			capturedAt: shot.timestamp,
+			workflow: isExecutableRecordedProfile(profile) ? {
+				context,
+				profile
+			} : { context }
+		};
+	}
+	/** Two same-titled recents get the profile title appended; if that still collides
+	*  (same bean, same profile, different grinder) the grinder model is appended too.
+	*  Mutates and returns the given array. */
+	function applyTitleDisambiguation(recents) {
+		const appendWhereDuplicate = (suffixOf) => {
+			const counts = /* @__PURE__ */ new Map();
+			recents.forEach((r) => counts.set(r.title, (counts.get(r.title) || 0) + 1));
+			recents.forEach((r) => {
+				if ((counts.get(r.title) || 0) <= 1) return;
+				const suffix = suffixOf(r);
+				if (suffix) r.title = r.title + " · " + suffix;
+			});
+		};
+		appendWhereDuplicate((r) => r.snapshot && r.snapshot.profileTitle);
+		appendWhereDuplicate((r) => r.snapshot && r.snapshot.grinderModel);
+		return recents;
+	}
+	/**
+	* A saved favourite claims a dashboard slot 1..FAV_SLOT_MAX when it opts in (alwaysOnDashboard
+	* !== false) and has a favSlot in range. Recents fill whatever slots are left, in
+	* recentRank order; any that don't fit get favSlot: null, alwaysOnDashboard: false —
+	* still readable from the KV array, just not shown on the Streamline dashboard strip.
+	*/
+	function assignSlots(recents, saved) {
+		const claimed = /* @__PURE__ */ new Set();
+		(saved || []).forEach((f) => {
+			if (f && f.alwaysOnDashboard !== false && f.favSlot >= 1 && f.favSlot <= 4) claimed.add(f.favSlot);
+		});
+		let slot = 1;
+		return recents.map((r) => {
+			while (slot <= 4 && claimed.has(slot)) slot++;
+			if (slot > 4) return {
+				...r,
+				favSlot: null,
+				alwaysOnDashboard: false
+			};
+			const placed = {
+				...r,
+				favSlot: slot,
+				alwaysOnDashboard: true
+			};
+			claimed.add(slot);
+			slot++;
+			return placed;
+		});
+	}
+	/**
+	* Recents that a pinned saved favourite already stands for. Pinning a recent (auto-fav-edit's
+	* "Always display on Dashboard") saves a copy of it in a cell; without this the recent itself
+	* would be placed in the next free cell too, and the strip would show the same favourite twice.
+	* Pinned = shown and holding a slot, the rows assignSlots lets claim one. Keyed by
+	* recentGroupKey on the saved row's workflow; a row with no key drops nothing.
+	*/
+	function dropPinnedRecents(recents, saved) {
+		const pinned = /* @__PURE__ */ new Set();
+		(saved || []).forEach((f) => {
+			if (!f || f.alwaysOnDashboard === false || !(f.favSlot >= 1 && f.favSlot <= 4)) return;
+			const key = recentGroupKey(f);
+			if (key) pinned.add(key);
+		});
+		return recents.filter((r) => !pinned.has(recentGroupKey(r)));
+	}
+	var refreshInFlight = null;
+	var rerunRequested = false;
+	var pendingUpdates = [];
+	/** Queue an edited shot (shotUpdated's `shot`) for the next refresh to fold in. */
+	function noteShotUpdated(shot) {
+		if (shot && typeof shot === "object" && shot.id) pendingUpdates.push(shot);
+	}
+	var slim = (shot) => {
+		const ax = shot.annotations && shot.annotations.extras;
+		const rpm = ax && ax.rpm;
+		const feedRate = ax && ax.feedRate;
+		return {
+			id: shot.id,
+			timestamp: shot.timestamp,
+			workflow: shot.workflow,
+			...rpm != null || feedRate != null ? { annotations: { extras: {
+				...rpm != null ? { rpm } : {},
+				...feedRate != null ? { feedRate } : {}
+			} } } : {}
+		};
+	};
+	async function runRefresh(fetchFn, base) {
+		const kvUrl = (k) => base + "/store/dye2.reaplugin/" + k;
+		async function kvRead(k) {
+			const res = await fetchFn(kvUrl(k));
+			if (!res.ok) throw new Error("HTTP " + res.status + " reading " + k);
+			return res.json();
+		}
+		async function kvWrite(k, v) {
+			const res = await fetchFn(kvUrl(k), {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(v)
+			});
+			if (!res.ok) throw new Error("HTTP " + res.status + " writing " + k);
+		}
+		async function getPage(offset, limit = SHOT_PAGE_LIMIT, init) {
+			const res = await fetchFn(base + "/shots?limit=" + limit + "&offset=" + offset + "&order=desc", init);
+			if (res.status === 304) return {
+				notModified: true,
+				items: [],
+				total: 0,
+				etag: null
+			};
+			if (!res.ok) throw new Error("HTTP " + res.status + " fetching shots");
+			const data = await res.json();
+			const items = Array.isArray(data) ? data : data && data.items ? data.items : [];
+			const etag = res.headers && res.headers.get ? res.headers.get("ETag") : null;
+			return {
+				notModified: false,
+				items,
+				total: data && typeof data.total === "number" ? data.total : items.length,
+				etag
+			};
+		}
+		const now = Date.now();
+		const stored = await kvRead(INDEX_KEY);
+		const fresh = !stored || stored.v !== INDEX_VERSION || !Array.isArray(stored.tail);
+		const idx = fresh ? {
+			v: INDEX_VERSION,
+			builtAt: now,
+			newestShotId: null,
+			newestTs: null,
+			total: 0,
+			etag: null,
+			reps: {},
+			tail: [],
+			uses: {}
+		} : stored;
+		const before = JSON.stringify(idx);
+		const known = /* @__PURE__ */ new Map();
+		const probe = await getPage(0, 1, !fresh && idx.etag ? { headers: { "If-None-Match": idx.etag } } : void 0);
+		const head = probe.items[0];
+		if (!(!fresh && (probe.notModified || probe.total === idx.total && (head ? head.id : null) === idx.newestShotId))) {
+			let offset = 0, added = 0, hitKnown = false;
+			while (!hitKnown) {
+				const page = await getPage(offset);
+				for (const shot of page.items) {
+					if (!fresh && shot.id === idx.newestShotId) {
+						hitKnown = true;
+						break;
+					}
+					if (now - Date.parse(shot.timestamp) > TAIL_DAYS * DAY_MS) {
+						hitKnown = true;
+						break;
+					}
+					foldShot(idx, shot, known);
+					added++;
+				}
+				offset += page.items.length;
+				if (page.items.length === 0 || offset >= page.total) break;
+			}
+			if (!fresh && probe.total !== idx.total + added) {
+				const res = await fetchFn(base + "/shots/ids");
+				if (!res.ok) throw new Error("HTTP " + res.status + " fetching shot ids");
+				pruneTail(idx, now, new Set(await res.json()));
+			}
+			idx.newestShotId = head ? head.id : null;
+			idx.newestTs = head ? Date.parse(head.timestamp) : null;
+			idx.total = probe.total;
+			idx.etag = probe.etag;
+		}
+		for (const shot of pendingUpdates.splice(0)) foldShot(idx, shot, known);
+		pruneTail(idx, now);
+		const newest = /* @__PURE__ */ new Map();
+		idx.uses = countUses(idx.tail);
+		idx.tail.forEach((t) => {
+			const n = newest.get(t.key);
+			if (!n || t.ts > n.ts || t.ts === n.ts && t.id < n.id) newest.set(t.key, t);
+		});
+		const reps = {};
+		for (const [key, e] of newest) {
+			const have = known.get(e.id);
+			if (have) reps[key] = slim(have);
+			else if (idx.reps[key] && idx.reps[key].id === e.id) reps[key] = idx.reps[key];
+			else {
+				const res = await fetchFn(base + "/shots/" + encodeURIComponent(e.id));
+				if (!res.ok) throw new Error("HTTP " + res.status + " fetching shot " + e.id);
+				reps[key] = slim(await res.json());
+			}
+		}
+		idx.reps = reps;
+		if (JSON.stringify(idx) !== before) {
+			idx.builtAt = now;
+			await kvWrite(INDEX_KEY, idx);
+		}
+		const recents = applyTitleDisambiguation(rankGroups(idx.tail, now).map((r, i) => toRecentFavourite(idx.reps[r.key], i + 1)));
+		const storeVal = await kvRead("autoFavourites");
+		const saved = dedupeFavSlots((Array.isArray(storeVal) ? storeVal : []).filter((x) => x && !x.auto));
+		const placedRecents = assignSlots(dropPinnedRecents(recents, saved), saved);
+		await kvWrite("autoFavourites", [...placedRecents, ...saved]);
+		return placedRecents;
+	}
+	/**
+	* Recomputes the recent auto-favourites and rewrites the whole autoFavourites KV
+	* array (recents first, then untouched saved favourites). Single-flight: a call made
+	* while one is already running does not start a second run — it sets a rerun flag and
+	* returns the SAME in-flight promise, then a fresh run starts right after the first
+	* finishes, so a shot stored mid-refresh is never missed. Concurrent overlapping
+	* callers therefore never see more than one run each, and never more than two runs
+	* happen back to back.
+	*/
+	function refreshRecentFavourites(fetchFn, base = "http://localhost:8080/api/v1") {
+		if (refreshInFlight) {
+			rerunRequested = true;
+			return refreshInFlight;
+		}
+		refreshInFlight = runRefresh(fetchFn, base).finally(() => {
+			refreshInFlight = null;
+			if (rerunRequested) {
+				rerunRequested = false;
+				refreshRecentFavourites(fetchFn, base).catch(() => {});
+			}
+		});
+		return refreshInFlight;
+	}
+	//#endregion
+	//#region src/utils/recipe-sort.ts
+	/**
+	* Select Recipe's use sorts, as a browser-side script string that
+	* test/select-recipe.test.mjs evals directly. `uses` is shotIndex.uses: shots per recipe id in the
+	* last TAIL_DAYS. A recipe with no shots counts 0; ties go newest capturedAt first.
+	*/
+	var recipeUseSortScript = `
+function sortRecipesByUse(list, uses, dir) {
+  const u = uses || {};
+  const n = r => u[r.id] || 0;
+  const t = r => new Date(r.capturedAt || 0).getTime() || 0;
+  return [...list].sort((a, b) => (dir === 'asc' ? n(a) - n(b) : n(b) - n(a)) || t(b) - t(a));
+}
+`;
+	/**
+	* Rating sort for Select Recipe and Auto Favs. `tail` is shotIndex.tail: rows { id, ts, rating, key,
+	* rid }, rating null when unrated. An item's rating is the plain mean of its non-null ratings;
+	* rated items go best first, unrated last, ties and unrated newest capturedAt first.
+	* `idOf(item)` and `fieldOf(row)` pick what to match: recipe id vs rid, or favourite group key vs
+	* key. recentGroupKey is embedded from recent-favs.ts itself (it is self-contained for exactly
+	* that reason), so a favourite is keyed by the one formula the index used; no usable workflow ->
+	* null -> unrated. The embedded source is assigned to a `const` of a name we choose rather than
+	* relied on to declare one: what the bundler calls the function is its business, and a rename
+	* would otherwise leave the pages calling a name that no longer exists -- in string code, with
+	* nothing to catch it before the tablet.
+	*/
+	var ratingSortScript = `
+const recentGroupKey = (${recentGroupKey.toString()});
+// A recent favourite's own shot is a tail row, so take that row's key instead of recomputing it:
+// a shot whose recorded profile is not executable is stored with no workflow.profile at all
+// (recent-favs.ts toRecentFavourite), and a recomputed key would then miss its own group.
+function favouriteGroupKey(fav, tail) {
+  if (fav && fav.sourceShotId) {
+    const own = tail.find(t => t && t.id === fav.sourceShotId);
+    if (own && own.key) return own.key;
+  }
+  return recentGroupKey(fav);
+}
+function sortByMeanRating(list, tail, idOf, fieldOf) {
+  const sum = {}, n = {};
+  for (const row of tail) {
+    if (!row || typeof row.rating !== 'number' || isNaN(row.rating)) continue;
+    const k = fieldOf(row);
+    if (k == null) continue;
+    sum[k] = (sum[k] || 0) + row.rating; n[k] = (n[k] || 0) + 1;
+  }
+  const mean = item => { const k = idOf(item); return k != null && n[k] ? sum[k] / n[k] : null; };
+  const captured = r => new Date(r.capturedAt || 0).getTime() || 0;
+  const m = new Map(list.map(i => [i, mean(i)]));
+  return [...list].sort((a, b) => {
+    const x = m.get(a), y = m.get(b);
+    if (x == null && y == null) return captured(b) - captured(a);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (y - x) || captured(b) - captured(a);
+  });
+}
+`;
+	/**
+	* Most / Least Used for the coffee, roaster and grinder lists and Auto Favs, as a browser-side
+	* script string that test/use-sort.test.mjs evals. Counts shotIndex.tail rows (the last TAIL_DAYS,
+	* the window the recipe use sort counts too). A row's key is recentGroupKey's
+	* "name:<roaster>::<coffee>|profile:<title>|gid:<id>" (or "|gmodel:<model>"), lower-cased.
+	* ponytail: shots with no coffee are not in the tail, so a grinder's count misses them.
+	* `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row.
+	* No tail -> the list comes back as given (the pages pass it A-Z). Ties keep the given order.
+	*/
+	var useSortScript = `
+const useNorm = v => String(v == null ? '' : v).trim().toLowerCase();
+function tailBeanKey(key) { const i = key.indexOf('|profile:'); return i < 0 ? null : key.slice(0, i); }
+function tailRoaster(key) {
+  const b = tailBeanKey(key);
+  return b && b.indexOf('name:') === 0 && b.indexOf('::') > 0 ? b.slice(5, b.indexOf('::')) : null;
+}
+function tailGrinderKey(key) {
+  const i = Math.max(key.lastIndexOf('|gid:'), key.lastIndexOf('|gmodel:'));
+  return i < 0 ? null : key.slice(i + 1);
+}
+function sortByUse(list, tail, keysOf, fieldOf, dir) {
+  if (!Array.isArray(tail)) return list;
+  const c = {};
+  for (const r of tail) {
+    const k = r && typeof r.key === 'string' ? fieldOf(r.key) : null;
+    if (k) c[k] = (c[k] || 0) + 1;
+  }
+  const n = new Map(list.map(i => [i, keysOf(i).reduce((s, k) => s + (c[k] || 0), 0)]));
+  return [...list].sort((a, b) => dir === 'asc' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
+}
+async function loadShotTail() {
+  try {
+    const res = await fetch(API_BASE_URL + '/store/' + DYE_KV_NS + '/shotIndex');
+    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return idx.tail; }
+  } catch (e) {}
+  return null;
+}
+const beanUseKeys = b => ['name:' + useNorm(b.roaster) + '::' + useNorm(b.name)];
+const grinderUseKeys = g => ['gid:' + useNorm(g.id), 'gmodel:' + useNorm(g.model)];
 `;
 	//#endregion
 	//#region src/utils/grinder-form.ts
@@ -1614,973 +2405,6 @@ function attachCardLongPress(card, onLong) {
   }, true);
 }
 `;
-	//#endregion
-	//#region src/pages/grinders.ts
-	var styles$13 = `
-  .dye-sort-btn {
-    width: 100%;
-    padding: 12px 0;
-    border: 2px solid var(--mimoja-blue);
-    border-radius: 9999px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 19px;
-    text-align: center;
-    color: var(--mimoja-blue);
-    background: transparent;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .dye-sort-btn.dye-sort-active {
-    background: var(--mimoja-blue);
-    color: var(--on-accent);
-    border-color: var(--mimoja-blue);
-  }
-
-  .dye-card {
-    width: 100%;
-    min-height: 80px;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 14px 18px;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    background: var(--box-color);
-    border: 1px solid var(--profile-button-outline-color);
-    color: var(--text-primary);
-    transition: background 0.15s, color 0.15s;
-    user-select: none;
-    gap: 8px;
-  }
-  .dye-card:hover { opacity: 0.85; }
-  /* Same selected treatment as grinder-picker, so the two grids read alike. */
-  .dye-card.dye-card-selected {
-    background: var(--mimoja-blue);
-    border-color: var(--mimoja-blue);
-    color: var(--on-accent);
-  }
-  .dye-card.dye-card-selected .dye-card-sub,
-  .dye-card.dye-card-selected .dye-card-date { opacity: 0.85; }
-  .dye-card-add {
-    border: 2px solid var(--mimoja-blue);
-    color: var(--mimoja-blue);
-    font-weight: 700;
-    gap: 8px;
-    background: var(--box-color);
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    min-height: 80px;
-  }
-  .dye-card-add svg { stroke: var(--mimoja-blue); }
-  /* Archived: still listed here, and only here -- the pickers never offer one. Dimmed and
-     dashed so it reads as set aside rather than deleted. */
-  .dye-card.dye-card-archived {
-    opacity: 0.45;
-    border-style: dashed;
-  }
-  .dye-card.dye-card-archived:hover { opacity: 0.65; }
-
-  .dye-card-name  { font-size: 22px; font-weight: 600; line-height: 1.3; }
-  .dye-card-sub   { font-size: 20px; font-weight: 400; opacity: 0.7; }
-  .dye-card-date  { font-size: 19px; font-weight: 400; opacity: 0.6; margin-top: 4px; }
-
-  .dye-search-wrap { position: relative; width: 100%; margin-bottom: 10px; }
-  .dye-search-input {
-    width: 100%; height: 54px; border-radius: 12px; border: none;
-    background: var(--field-bg); padding: 0 46px 0 16px;
-    font-family: 'Inter', sans-serif; font-size: 19px;
-    color: var(--text-primary); outline: none;
-  }
-  .dye-search-input::placeholder { color: var(--text-primary-disabled); }
-  .dye-search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-
-  #dye-cards-container::-webkit-scrollbar { width: 36px; }
-  #dye-cards-container::-webkit-scrollbar-track { background: transparent; }
-  #dye-cards-container::-webkit-scrollbar-thumb {
-    background: var(--profile-button-outline-color);
-    border-radius: 9999px;
-    border: 12px solid transparent;
-    background-clip: padding-box;
-  }
-
-  /* Add/edit modal */
-  .dye-modal-backdrop {
-    position: fixed; inset: 0; background: var(--overlay-scrim);
-    display: none; align-items: center; justify-content: center; z-index: 50;
-  }
-  .dye-modal-backdrop.open { display: flex; }
-  .dye-modal {
-    background: var(--box-color); color: var(--text-primary);
-    width: min(760px, 92vw); max-height: 90vh; overflow-y: auto;
-    border-radius: 18px; padding: 32px 36px;
-    font-family: 'Inter', sans-serif;
-  }
-  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
-  .dye-field { margin-bottom: 16px; }
-  .dye-field label { display: block; font-size: 17px; font-weight: 600; color: var(--text-primary-disabled); margin-bottom: 6px; }
-  .dye-field input, .dye-field select, .dye-field textarea {
-    width: 100%; height: 50px; border-radius: 10px;
-    border: 1px solid var(--profile-button-outline-color);
-    background: var(--field-bg); padding: 0 14px; font-size: 19px;
-    color: var(--text-primary); font-family: 'Inter', sans-serif; outline: none;
-  }
-  .dye-field textarea { height: auto; padding: 12px 14px; resize: vertical; }
-  .dye-field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .dye-field-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
-  .dye-btn {
-    height: 56px; padding: 0 30px; border-radius: 9999px;
-    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
-    font-family: 'Inter', sans-serif;
-  }
-  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
-  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
-  .dye-btn-danger { background: transparent; color: var(--danger-text); margin-right: auto; }
-  .dye-modal-error { color: var(--danger-text); font-size: 18px; margin-top: 12px; }
-  .dye-hidden { display: none !important; }
-`;
-	var content$11 = `
-<div class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col">
-
-  <!-- Top bar -->
-  <div class="flex justify-between items-center px-[38px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[134px] shrink-0">
-    <h1 class="text-[36px] font-bold text-[var(--text-primary)]">Grinders</h1>
-    <button id="dye-done-btn" class="flex items-center justify-center h-[60px] px-[30px] rounded-[9999px] font-bold text-[24px] bg-[var(--mimoja-blue)] text-[var(--on-accent)] cursor-pointer">
-      DONE
-    </button>
-  </div>
-
-  <!-- Body: sort rail + grid -->
-  <div class="flex flex-1 overflow-hidden">
-
-    <!-- Sort rail -->
-    <div id="dye-sort-sidebar" class="flex flex-col gap-[18px] items-stretch pt-[28px] px-[20px] shrink-0 w-[180px]">
-      <div class="dye-search-wrap">
-        <input id="dye-search-input" class="dye-search-input" type="text" placeholder="Search" />
-        <svg class="dye-search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary-disabled)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </div>
-      <button class="dye-sort-btn dye-sort-active" data-sort="recent">Recent</button>
-      <button class="dye-sort-btn" data-sort="oldest">Oldest</button>
-      <button class="dye-sort-btn" data-sort="az">A-Z</button>
-      <button class="dye-sort-btn" data-sort="za">Z-A</button>
-      <button class="dye-sort-btn" data-sort="most-used">Most Used</button>
-      <button class="dye-sort-btn" data-sort="least-used">Least Used</button>
-    </div>
-
-    <!-- Card grid -->
-    <div id="dye-cards-container" class="flex-1 overflow-y-auto pt-[28px] px-[38px] pb-[28px]">
-      <div id="dye-cards-grid" class="grid grid-cols-3 gap-[20px]"></div>
-    </div>
-
-  </div>
-
-  <!-- Add/edit modal -->
-  <div id="dye-modal-backdrop" class="dye-modal-backdrop">
-    <div class="dye-modal">
-      <h2 id="dye-modal-title">New Grinder</h2>
-      <form id="dye-grinder-form">
-        <div class="dye-field">
-          <label>Model *</label>
-          <input name="model" required placeholder="Grinder model" />
-        </div>
-        <div class="dye-field dye-field-2">
-          <div>
-            <label>Burrs</label>
-            <input name="burrs" placeholder="Burr set name" />
-          </div>
-          <div>
-            <label>Burr Type</label>
-            <select name="burrType">
-              <option value="">-- Select --</option>
-              <option value="flat">Flat</option>
-              <option value="conical">Conical</option>
-            </select>
-          </div>
-        </div>
-        <div class="dye-field dye-field-2">
-          <div>
-            <label>Burr Size (mm)</label>
-            <input name="burrSize" type="number" step="any" placeholder="e.g. 64" />
-          </div>
-          <div>
-            <label>Setting Type</label>
-            <select name="settingType">
-              <option value="numeric">Numeric</option>
-              <option value="preset">Preset</option>
-            </select>
-          </div>
-        </div>
-        <div id="dye-numeric-settings" class="dye-field dye-field-2">
-          <div>
-            <label>Setting Small Step</label>
-            <input name="settingSmallStep" type="number" step="any" placeholder="e.g. 0.1" />
-          </div>
-          <div>
-            <label>Setting Big Step</label>
-            <input name="settingBigStep" type="number" step="any" placeholder="e.g. 1" />
-          </div>
-        </div>
-        <div id="dye-numeric-range" class="dye-field dye-field-3">
-          <div>
-            <label>Setting Min</label>
-            <input name="settingMin" type="number" step="any" placeholder="e.g. 0" />
-          </div>
-          <div>
-            <label>Setting Max</label>
-            <input name="settingMax" type="number" step="any" placeholder="e.g. 50" />
-          </div>
-          <div>
-            <label>Setting Default</label>
-            <input name="settingDefault" type="number" step="any" placeholder="blank = middle of the range" />
-          </div>
-        </div>
-        <div id="dye-numeric-highest" class="dye-field">
-          <label>Highest Setting (multi-part dial)</label>
-          <input name="settingHighest" type="text" autocomplete="off" placeholder="e.g. 3.39.4 -- where each part carries; blank = last number only" />
-        </div>
-        <div id="dye-preset-settings" class="dye-field dye-hidden">
-          <label>Setting Values (comma-separated)</label>
-          <input name="settingValues" placeholder="e.g. Fine, Medium, Coarse" />
-        </div>
-        <div class="dye-field dye-field-2">
-          <div>
-            <label>RPM Small Step</label>
-            <input name="rpmSmallStep" type="number" step="any" placeholder="e.g. 10" />
-          </div>
-          <div>
-            <label>RPM Big Step</label>
-            <input name="rpmBigStep" type="number" step="any" placeholder="e.g. 100" />
-          </div>
-        </div>
-        <div class="dye-field dye-field-3">
-          <div>
-            <label>RPM Min</label>
-            <input name="rpmMin" type="number" step="any" placeholder="e.g. 300" />
-          </div>
-          <div>
-            <label>RPM Max</label>
-            <input name="rpmMax" type="number" step="any" placeholder="e.g. 1400" />
-          </div>
-          <div>
-            <label>RPM Default</label>
-            <input name="rpmDefault" type="number" step="any" placeholder="blank = middle of the range" />
-          </div>
-        </div>
-        <div class="dye-field">
-          <label>Feed Rate</label>
-          <input name="feedRate" placeholder="e.g. FF/MF/SF or feeder RPM range" />
-        </div>
-        <div class="dye-field">
-          <label>Notes</label>
-          <textarea name="notes" rows="3" placeholder="Notes about this grinder..."></textarea>
-        </div>
-        <div id="dye-modal-error" class="dye-modal-error dye-hidden"></div>
-        <div class="dye-modal-actions">
-          <button type="button" id="dye-modal-delete" class="dye-btn dye-btn-danger dye-hidden">DELETE</button>
-          <button type="button" id="dye-modal-archive" class="dye-btn dye-btn-ghost dye-hidden">ARCHIVE</button>
-          <button type="button" id="dye-modal-cancel" class="dye-btn dye-btn-ghost">CANCEL</button>
-          <button type="submit" id="dye-modal-save" class="dye-btn dye-btn-primary">SAVE</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-`;
-	var pageScript$15 = `
-let grindersCache = [];
-let searchQuery = '';
-let editingId = null;
-let editingExtras = {};
-let editingArchived = false;
-let currentSort = 'recent';
-let selectedGrinderId = null;
-
-
-function grinderName(g) { return g.model || g.name || 'Unnamed'; }
-function grinderSub(g) {
-  const parts = [];
-  if (g.burrs) parts.push(g.burrs);
-  if (g.burrType) parts.push(g.burrType);
-  if (g.burrSize) parts.push(g.burrSize + 'mm');
-  return parts.join(' · ');
-}
-function grinderMeta(g) {
-  const parts = [];
-  if (g.settingType) parts.push(g.settingType);
-  if (g.notes) parts.push(g.notes);
-  return parts.join(' · ');
-}
-
-function matchesSearch(g) {
-  if (!searchQuery) return true;
-  return (grinderName(g) + ' ' + grinderSub(g) + ' ' + grinderMeta(g)).toLowerCase().includes(searchQuery);
-}
-
-function sortItems(items, sortKey) {
-  const sorted = [...items];
-  const name = (g) => grinderName(g).toLowerCase();
-  switch (sortKey) {
-    case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
-    case 'oldest':  sorted.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)); break;
-    case 'az':      sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
-    case 'za':      sorted.sort((a, b) => name(b).localeCompare(name(a))); break;
-    default:        sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
-  }
-  return sorted;
-}
-
-function setupSortButtons(onSort) {
-  const sidebar = document.getElementById('dye-sort-sidebar');
-  if (!sidebar) return;
-  sidebar.querySelectorAll('.dye-sort-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sidebar.querySelectorAll('.dye-sort-btn').forEach(b => b.classList.remove('dye-sort-active'));
-      btn.classList.add('dye-sort-active');
-      onSort(btn.dataset.sort);
-    });
-  });
-}
-
-function renderGrinderCards(grid) {
-  grid.innerHTML = '';
-
-  const addCard = document.createElement('div');
-  addCard.className = 'dye-card dye-card-add';
-  addCard.innerHTML = '<span>ADD NEW GRINDER +</span><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-  addCard.addEventListener('click', () => openModal(null));
-  grid.appendChild(addCard);
-
-  // Archived grinders sort to the end of whatever order is picked, so the ones in rotation
-  // stay at the top and the set-aside ones are still reachable without a second screen.
-  const inOrder = sortItems(grindersCache.filter(matchesSearch), currentSort);
-  [...inOrder.filter(g => !g.archived), ...inOrder.filter(g => g.archived)].forEach(g => {
-    const card = document.createElement('div');
-    card.className = 'dye-card' + (g.archived ? ' dye-card-archived' : '');
-    const sub = grinderSub(g);
-    const meta = [g.archived ? 'Archived' : '', grinderMeta(g)].filter(Boolean).join(' · ');
-    card.innerHTML =
-      '<div class="dye-card-name">' + esc(grinderName(g)) + '</div>' +
-      (sub ? '<div class="dye-card-sub">' + esc(sub) + '</div>' : '') +
-      (meta ? '<div class="dye-card-date">' + esc(meta) + '</div>' : '');
-    if (g.id === selectedGrinderId) card.classList.add('dye-card-selected');
-    // An archived grinder is not offerable: a tap opens its editor (where UNARCHIVE is)
-    // instead of writing it to the workflow as the next shot's grinder.
-    if (g.archived) {
-      card.addEventListener('click', () => openModal(g));
-      grid.appendChild(card);
-      return;
-    }
-    // Tap picks the grinder for the next shot, a 500ms hold edits it -- the same split as
-    // bean-picker and the dashboard's grinder tabs. There is no CONFIRM on this page, so the
-    // tap writes straight through; PUT /workflow deep-merges, so this partial context is safe.
-    // attachCardLongPress swallows the click that ends the hold, so the hold does not also
-    // select. Verified in Chrome: it swallows regardless of which of the two is wired first.
-    attachCardLongPress(card, () => openModal(g));
-    card.addEventListener('click', () => {
-      grid.querySelectorAll('.dye-card').forEach(c => c.classList.remove('dye-card-selected'));
-      card.classList.add('dye-card-selected');
-      selectedGrinderId = g.id;
-      // The grinder's own defaults ride along, clamped to its own range: a dial position
-      // belongs to the grinder it was read off. A grinder declaring neither default nor
-      // range clears the value instead of keeping the previous grinder's number. Same rule
-      // as the dashboard's grinder tabs.
-      const d = grinderDefaultsPatch(g);
-      const ctx = {
-        grinderId: g.id,
-        grinderModel: grinderName(g),
-        grinderSetting: d.grinderSetting != null ? d.grinderSetting : null,
-        extras: { rpm: d.rpm != null ? d.rpm : null },
-      };
-      updateWorkflow({ context: markDye(ctx) })
-        .catch(e => console.warn('workflow update failed:', e));
-    });
-    grid.appendChild(card);
-  });
-}
-
-/* ── Modal ── */
-function form() { return document.getElementById('dye-grinder-form'); }
-function setField(name, val) { const el = form().elements[name]; if (el) el.value = val == null ? '' : val; }
-function toggleSettingSections() {
-  const isNumeric = form().elements['settingType'].value === 'numeric';
-  document.getElementById('dye-numeric-settings').classList.toggle('dye-hidden', !isNumeric);
-  // A preset grinder's positions are named, not numbered, so a numeric range and default
-  // mean nothing there -- settingValues is its whole vocabulary. RPM is independent of the
-  // setting type and stays visible either way.
-  document.getElementById('dye-numeric-range').classList.toggle('dye-hidden', !isNumeric);
-  document.getElementById('dye-numeric-highest').classList.toggle('dye-hidden', !isNumeric);
-  document.getElementById('dye-preset-settings').classList.toggle('dye-hidden', isNumeric);
-}
-
-function openModal(g) {
-  editingId = g ? g.id : null;
-  editingExtras = (g && g.extras) || {};
-  editingArchived = !!(g && g.archived);
-  document.getElementById('dye-modal-title').textContent = g ? 'Edit Grinder' : 'New Grinder';
-  document.getElementById('dye-modal-error').classList.add('dye-hidden');
-  form().reset();
-  if (g) {
-    ['model','burrs','burrType','burrSize','settingType','settingSmallStep','settingBigStep','rpmSmallStep','rpmBigStep','notes'].forEach(k => setField(k, g[k]));
-    setField('feedRate', editingExtras.feedRate);
-    setField('settingHighest', editingExtras.settingHighest);
-    ['settingMin','settingMax','settingDefault','rpmMin','rpmMax','rpmDefault']
-      .forEach(k => setField(k, editingExtras[k]));
-    setField('settingValues', Array.isArray(g.settingValues) ? g.settingValues.join(', ') : (g.settingValues || ''));
-    if (!g.settingType) setField('settingType', 'numeric');
-  } else {
-    setField('settingType', 'numeric');
-  }
-  toggleSettingSections();
-  document.getElementById('dye-modal-delete').classList.toggle('dye-hidden', !g);
-  // One button, both directions: this page is the only place an archived grinder is listed,
-  // so if it could not bring one back, archiving would strand it exactly as the Beanconqueror
-  // import used to (nothing else in DYE2 ever wrote the flag, and nothing showed it).
-  const archiveBtn = document.getElementById('dye-modal-archive');
-  archiveBtn.classList.toggle('dye-hidden', !g);
-  archiveBtn.textContent = editingArchived ? 'UNARCHIVE' : 'ARCHIVE';
-  document.getElementById('dye-modal-backdrop').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('dye-modal-backdrop').classList.remove('open');
-  editingId = null;
-}
-
-async function submitForm() {
-  const fd = new FormData(form());
-  const fields = {};
-  ['model','burrs','burrType','burrSize','feedRate','notes','settingType','settingSmallStep','settingBigStep','rpmSmallStep','rpmBigStep','settingValues',
-   'settingMin','settingMax','settingDefault','rpmMin','rpmMax','rpmDefault','settingHighest']
-    .forEach(k => { fields[k] = fd.get(k); });
-  const body = buildGrinderBody(fields, !!editingId, editingExtras);
-  // A highest setting the steppers cannot read would be silently ignored on every +/−.
-  const hsErr = body.extras && body.extras.settingHighest != null && !grindParts(body.extras.settingHighest);
-  if (hsErr) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = 'Highest Setting must be whole numbers separated by dots, e.g. 3.39.4.';
-    errEl.classList.remove('dye-hidden');
-    return;
-  }
-  // A reversed range silently breaks every clamp that reads it, so it is refused at the one
-  // place it can be entered rather than defended at each of the places it is used.
-  const ex = body.extras || {};
-  const reversed = [['Setting', ex.settingMin, ex.settingMax], ['RPM', ex.rpmMin, ex.rpmMax]]
-    .find(([, lo, hi]) => lo != null && hi != null && lo > hi);
-  if (reversed) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = reversed[0] + ' Min must not be greater than ' + reversed[0] + ' Max.';
-    errEl.classList.remove('dye-hidden');
-    return;
-  }
-
-  try {
-    const url = editingId ? '/api/v1/grinders/' + editingId : '/api/v1/grinders';
-    const res = await fetch(url, {
-      method: editingId ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
-    closeModal();
-    await reload();
-  } catch (err) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = 'Save failed: ' + err.message;
-    errEl.classList.remove('dye-hidden');
-  }
-}
-
-// Archive is the reversible one, and it is NOT delete: the grinder leaves the pickers but
-// stays in the database, so recipes that name it keep working and shots keep resolving it.
-// PUT deep-merges, so the flag alone is the whole body -- every other field is left as is.
-async function toggleArchive() {
-  if (!editingId) return;
-  const next = !editingArchived;
-  if (next && !confirm('Archive this grinder? It leaves the pickers but keeps working in the recipes and shots that name it, and you can bring it back from this page.')) return;
-  try {
-    const res = await fetch('/api/v1/grinders/' + editingId, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ archived: next }),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
-    closeModal();
-    await reload();
-  } catch (err) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = (next ? 'Archive' : 'Unarchive') + ' failed: ' + err.message;
-    errEl.classList.remove('dye-hidden');
-  }
-}
-
-async function deleteGrinder() {
-  if (!editingId) return;
-  if (!confirm('Delete this grinder? Shots that used it keep their saved name, but the grinder itself is gone.')) return;
-  try {
-    const res = await fetch('/api/v1/grinders/' + editingId, { method: 'DELETE' });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
-    closeModal();
-    await reload();
-  } catch (err) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = 'Delete failed: ' + err.message;
-    errEl.classList.remove('dye-hidden');
-  }
-}
-
-async function reload() {
-  try {
-    // Archived included: this page is the one place they are listed, and without them an
-    // archived grinder is invisible, unpickable and impossible to bring back or delete.
-    // The pickers (grinder-picker, auto-fav-edit, recipe-edit chips) deliberately do NOT
-    // pass the flag -- an archived grinder must not be offered for a new shot.
-    const result = await getGrinders(true);
-    grindersCache = Array.isArray(result) ? result : (result.items || []);
-  } catch (e) {
-    console.error('Failed to load grinders:', e);
-    grindersCache = [];
-  }
-  renderGrinderCards(document.getElementById('dye-cards-grid'));
-}
-
-/* The grid shows which grinder the next shot will use, so the live workflow is the source of
-   truth for the highlight -- not sessionStorage, which a Streamline-side change would not
-   touch. Match by id; older workflow state only ever carried the model string. */
-async function loadSelectedGrinder() {
-  try {
-    const ctx = ((await getWorkflow()) || {}).context || {};
-    selectedGrinderId = (ctx.grinderId && grindersCache.some(g => g.id === ctx.grinderId))
-      ? ctx.grinderId
-      : ((grindersCache.find(g => grinderName(g) === ctx.grinderModel) || {}).id || null);
-  } catch (e) { console.warn('Could not read the live workflow:', e); }
-}
-
-async function initializeDyeGrinders() {
-  const grid = document.getElementById('dye-cards-grid');
-  if (!grid) return;
-
-  await reload();
-  await loadSelectedGrinder();
-  renderGrinderCards(grid);
-  setupSortButtons((sort) => { currentSort = sort; renderGrinderCards(grid); });
-
-  const editId = new URLSearchParams(window.location.search).get('edit');
-  if (editId) {
-    const g = grindersCache.find(x => x.id === editId);
-    if (g) openModal(g);
-  }
-
-  const searchInput = document.getElementById('dye-search-input');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); renderGrinderCards(grid); });
-  }
-
-  document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
-  document.getElementById('dye-modal-cancel')?.addEventListener('click', closeModal);
-  document.getElementById('dye-modal-delete')?.addEventListener('click', deleteGrinder);
-  document.getElementById('dye-modal-archive')?.addEventListener('click', toggleArchive);
-  document.getElementById('dye-modal-backdrop')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeModal();
-  });
-  form().elements['settingType'].addEventListener('change', toggleSettingSections);
-  form().addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
-}
-
-initializeDyeGrinders().catch(e => console.error('initializeDyeGrinders failed:', e));
-`;
-	function renderGrindersPage(request) {
-		return {
-			requestId: request.requestId,
-			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Grinders", content$11, styles$13, [
-				devApiScript,
-				buildGrinderBodyScript,
-				grinderLimitsScript,
-				grindStepScript,
-				cardLongPressScript,
-				pageScript$15
-			])
-		};
-	}
-	//#endregion
-	//#region src/pages/equipment.ts
-	var styles$12 = `
-  .dye-sort-btn {
-    width: 100%;
-    padding: 12px 0;
-    border: 2px solid var(--mimoja-blue);
-    border-radius: 9999px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 19px;
-    text-align: center;
-    color: var(--mimoja-blue);
-    background: transparent;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .dye-sort-btn.dye-sort-active {
-    background: var(--mimoja-blue);
-    color: var(--on-accent);
-    border-color: var(--mimoja-blue);
-  }
-
-  .dye-card {
-    width: 100%;
-    min-height: 80px;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 14px 18px;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    background: var(--box-color);
-    border: 1px solid var(--profile-button-outline-color);
-    color: var(--text-primary);
-    transition: background 0.15s, color 0.15s;
-    user-select: none;
-    gap: 8px;
-  }
-  .dye-card:hover { opacity: 0.85; }
-  .dye-card-add {
-    border: 2px solid var(--mimoja-blue);
-    color: var(--mimoja-blue);
-    font-weight: 700;
-    gap: 8px;
-    background: var(--box-color);
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    min-height: 80px;
-  }
-  .dye-card-add svg { stroke: var(--mimoja-blue); }
-
-  .dye-card-name  { font-size: 22px; font-weight: 600; line-height: 1.3; }
-  .dye-card-sub   { font-size: 18px; font-weight: 400; opacity: 0.7; line-height: 1.4; }
-
-  .dye-search-wrap { position: relative; width: 100%; margin-bottom: 10px; }
-  .dye-search-input {
-    width: 100%; height: 54px; border-radius: 12px; border: none;
-    background: var(--field-bg); padding: 0 46px 0 16px;
-    font-family: 'Inter', sans-serif; font-size: 19px;
-    color: var(--text-primary); outline: none;
-  }
-  .dye-search-input::placeholder { color: var(--text-primary-disabled); }
-  .dye-search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-
-  #dye-cards-container::-webkit-scrollbar { width: 36px; }
-  #dye-cards-container::-webkit-scrollbar-track { background: transparent; }
-  #dye-cards-container::-webkit-scrollbar-thumb {
-    background: var(--profile-button-outline-color);
-    border-radius: 9999px;
-    border: 12px solid transparent;
-    background-clip: padding-box;
-  }
-
-  /* Add/edit modal */
-  .dye-modal-backdrop {
-    position: fixed; inset: 0; background: var(--overlay-scrim);
-    display: none; align-items: center; justify-content: center; z-index: 50;
-  }
-  .dye-modal-backdrop.open { display: flex; }
-  .dye-modal {
-    background: var(--box-color); color: var(--text-primary);
-    width: min(760px, 92vw); max-height: 90vh; overflow-y: auto;
-    border-radius: 18px; padding: 32px 36px;
-    font-family: 'Inter', sans-serif;
-  }
-  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
-  .dye-field { margin-bottom: 16px; }
-  .dye-field label { display: block; font-size: 17px; font-weight: 600; color: var(--text-primary-disabled); margin-bottom: 6px; }
-  .dye-field input {
-    width: 100%; height: 50px; border-radius: 10px;
-    border: 1px solid var(--profile-button-outline-color);
-    background: var(--field-bg); padding: 0 14px; font-size: 19px;
-    color: var(--text-primary); font-family: 'Inter', sans-serif; outline: none;
-  }
-  .dye-field-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
-  .dye-field-row input { flex: 1; }
-  .dye-field-remove {
-    flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; border: none;
-    background: transparent; color: var(--danger-text); font-size: 24px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .dye-add-field-btn {
-    background: transparent; border: 1px dashed var(--mimoja-blue); color: var(--mimoja-blue);
-    border-radius: 10px; height: 44px; padding: 0 16px; font-size: 17px; font-weight: 600;
-    cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 4px;
-  }
-  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
-  .dye-btn {
-    height: 56px; padding: 0 30px; border-radius: 9999px;
-    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
-    font-family: 'Inter', sans-serif;
-  }
-  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
-  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
-  .dye-btn-danger { background: transparent; color: var(--danger); border: 2px solid var(--danger); margin-right: auto; }
-  .dye-modal-error { color: var(--danger-text); font-size: 18px; margin-top: 12px; }
-  .dye-hidden { display: none !important; }
-`;
-	var content$10 = `
-<div class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col">
-
-  <!-- Top bar -->
-  <div class="flex justify-between items-center px-[38px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[134px] shrink-0">
-    <h1 class="text-[36px] font-bold text-[var(--text-primary)]">Equipment</h1>
-    <button id="dye-done-btn" class="flex items-center justify-center h-[60px] px-[30px] rounded-[9999px] font-bold text-[24px] bg-[var(--mimoja-blue)] text-[var(--on-accent)] cursor-pointer">
-      DONE
-    </button>
-  </div>
-
-  <!-- Body: sort rail + grid -->
-  <div class="flex flex-1 overflow-hidden">
-
-    <!-- Sort rail -->
-    <div id="dye-sort-sidebar" class="flex flex-col gap-[18px] items-stretch pt-[28px] px-[20px] shrink-0 w-[180px]">
-      <div class="dye-search-wrap">
-        <input id="dye-search-input" class="dye-search-input" type="text" placeholder="Search" />
-        <svg class="dye-search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary-disabled)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </div>
-      <button class="dye-sort-btn dye-sort-active" data-sort="recent">Recent</button>
-      <button class="dye-sort-btn" data-sort="oldest">Oldest</button>
-      <button class="dye-sort-btn" data-sort="az">A-Z</button>
-      <button class="dye-sort-btn" data-sort="za">Z-A</button>
-    </div>
-
-    <!-- Card grid -->
-    <div id="dye-cards-container" class="flex-1 overflow-y-auto pt-[28px] px-[38px] pb-[28px]">
-      <div id="dye-cards-grid" class="grid grid-cols-3 gap-[20px]"></div>
-    </div>
-
-  </div>
-
-  <!-- Add/edit modal -->
-  <div id="dye-modal-backdrop" class="dye-modal-backdrop">
-    <div class="dye-modal">
-      <h2 id="dye-modal-title">New Equipment</h2>
-      <form id="dye-equipment-form">
-        <div class="dye-field">
-          <label>Name *</label>
-          <input name="name" required placeholder="e.g. Acaia Pearl scale" />
-        </div>
-        <div class="dye-field">
-          <label>Your own fields</label>
-          <div id="dye-custom-fields"></div>
-          <button type="button" id="dye-add-field-btn" class="dye-add-field-btn">+ Add field</button>
-        </div>
-        <div id="dye-modal-error" class="dye-modal-error dye-hidden"></div>
-        <div class="dye-modal-actions">
-          <button type="button" id="dye-modal-delete" class="dye-btn dye-btn-danger dye-hidden">DELETE</button>
-          <button type="button" id="dye-modal-cancel" class="dye-btn dye-btn-ghost">CANCEL</button>
-          <button type="submit" id="dye-modal-save" class="dye-btn dye-btn-primary">SAVE</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-`;
-	var pageScript$14 = `
-let equipmentCache = [];
-let searchQuery = '';
-let editingId = null;
-let currentSort = 'recent';
-
-// Set by edit-shot's goToPicker() right before navigating here for its "+ New…" equipment
-// flow — same round-trip flag the bean/grinder/basket pickers use. When present, saving
-// (new or edited) selects that row and returns to edit-shot instead of staying on this page.
-const pickerMode = sessionStorage.getItem('dye_editShotReturn') === '1';
-
-
-function itemName(e) { return e.name || 'Unnamed'; }
-function itemFields(e) { return Array.isArray(e.custom) ? e.custom : []; }
-function itemSub(e) {
-  return itemFields(e).filter(f => f && f.key).map(f => f.key + ': ' + f.value).join(' · ');
-}
-
-function matchesSearch(e) {
-  if (!searchQuery) return true;
-  return (itemName(e) + ' ' + itemSub(e)).toLowerCase().includes(searchQuery);
-}
-
-function sortItems(items, sortKey) {
-  const sorted = [...items];
-  const name = (e) => itemName(e).toLowerCase();
-  switch (sortKey) {
-    case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
-    case 'oldest':  sorted.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)); break;
-    case 'az':      sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
-    case 'za':      sorted.sort((a, b) => name(b).localeCompare(name(a))); break;
-    default:        sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
-  }
-  return sorted;
-}
-
-function setupSortButtons(onSort) {
-  const sidebar = document.getElementById('dye-sort-sidebar');
-  if (!sidebar) return;
-  sidebar.querySelectorAll('.dye-sort-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sidebar.querySelectorAll('.dye-sort-btn').forEach(b => b.classList.remove('dye-sort-active'));
-      btn.classList.add('dye-sort-active');
-      onSort(btn.dataset.sort);
-    });
-  });
-}
-
-function renderEquipmentCards(grid) {
-  grid.innerHTML = '';
-
-  const addCard = document.createElement('div');
-  addCard.className = 'dye-card dye-card-add';
-  addCard.innerHTML = '<span>ADD NEW EQUIPMENT +</span><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-  addCard.addEventListener('click', () => openModal(null));
-  grid.appendChild(addCard);
-
-  sortItems(equipmentCache.filter(matchesSearch), currentSort).forEach(e => {
-    const card = document.createElement('div');
-    card.className = 'dye-card';
-    const sub = itemSub(e);
-    card.innerHTML =
-      '<div class="dye-card-name">' + esc(itemName(e)) + '</div>' +
-      (sub ? '<div class="dye-card-sub">' + esc(sub) + '</div>' : '');
-    card.addEventListener('click', () => openModal(e));
-    grid.appendChild(card);
-  });
-}
-
-/* ── Modal ── */
-function form() { return document.getElementById('dye-equipment-form'); }
-
-// Custom fields: free-form key/value rows the user defines per equipment item.
-function fieldsContainer() { return document.getElementById('dye-custom-fields'); }
-
-function addFieldRow(key, value) {
-  const row = document.createElement('div');
-  row.className = 'dye-field-row';
-  row.innerHTML =
-    '<input class="dye-field-key" placeholder="Field (e.g. Weight)" value="' + esc(key || '') + '" />' +
-    '<input class="dye-field-value" placeholder="Value (e.g. 250g)" value="' + esc(value || '') + '" />' +
-    '<button type="button" class="dye-field-remove">×</button>';
-  row.querySelector('.dye-field-remove').addEventListener('click', () => row.remove());
-  fieldsContainer().appendChild(row);
-}
-
-function readFieldRows() {
-  return Array.from(fieldsContainer().querySelectorAll('.dye-field-row')).map(row => ({
-    key: row.querySelector('.dye-field-key').value.trim(),
-    value: row.querySelector('.dye-field-value').value.trim(),
-  })).filter(f => f.key);
-}
-
-function openModal(e) {
-  editingId = e ? e.id : null;
-  document.getElementById('dye-modal-title').textContent = e ? 'Edit Equipment' : 'New Equipment';
-  document.getElementById('dye-modal-error').classList.add('dye-hidden');
-  document.getElementById('dye-modal-delete').classList.toggle('dye-hidden', !e);
-  form().reset();
-  fieldsContainer().innerHTML = '';
-  if (e) {
-    form().elements['name'].value = e.name || '';
-    itemFields(e).forEach(f => addFieldRow(f.key, f.value));
-  }
-  document.getElementById('dye-modal-backdrop').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('dye-modal-backdrop').classList.remove('open');
-  editingId = null;
-}
-
-async function removeEditing() {
-  if (!editingId) return;
-  if (!confirm('Delete this equipment item? Shots that reference it keep their saved name, but the row itself is gone.')) return;
-  try {
-    await deleteEquipment(editingId);
-    closeModal();
-    await reload();
-  } catch (err) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = 'Delete failed: ' + err.message;
-    errEl.classList.remove('dye-hidden');
-  }
-}
-
-async function submitForm() {
-  const fd = new FormData(form());
-  const body = { name: fd.get('name') || '', custom: readFieldRows() };
-
-  try {
-    const saved = editingId ? await updateEquipment(editingId, body) : await createEquipment(body);
-    closeModal();
-    if (pickerMode) {
-      // Came from edit-shot's equipment "+ New…" — hand the saved row back and return,
-      // same as picking an existing row does, instead of staying on the manage page.
-      sessionStorage.setItem('dye_selectedEquipmentId', saved.id);
-      sessionStorage.setItem('dye_selectedEquipmentName', saved.name || '');
-      window.history.back();
-      return;
-    }
-    await reload();
-  } catch (err) {
-    const errEl = document.getElementById('dye-modal-error');
-    errEl.textContent = 'Save failed: ' + err.message;
-    errEl.classList.remove('dye-hidden');
-  }
-}
-
-async function reload() {
-  try {
-    equipmentCache = await getEquipment();
-  } catch (e) {
-    console.error('Failed to load equipment:', e);
-    equipmentCache = [];
-  }
-  renderEquipmentCards(document.getElementById('dye-cards-grid'));
-}
-
-async function initializeDyeEquipment() {
-  const grid = document.getElementById('dye-cards-grid');
-  if (!grid) return;
-
-  await reload();
-  setupSortButtons((sort) => { currentSort = sort; renderEquipmentCards(grid); });
-  if (pickerMode) openModal(null);   // came here specifically to add one — skip the extra tap
-
-  const searchInput = document.getElementById('dye-search-input');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); renderEquipmentCards(grid); });
-  }
-
-  document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
-  document.getElementById('dye-modal-cancel')?.addEventListener('click', closeModal);
-  document.getElementById('dye-modal-delete')?.addEventListener('click', removeEditing);
-  document.getElementById('dye-add-field-btn')?.addEventListener('click', () => addFieldRow('', ''));
-  document.getElementById('dye-modal-backdrop')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeModal();
-  });
-  form().addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
-}
-
-initializeDyeEquipment().catch(e => console.error('initializeDyeEquipment failed:', e));
-`;
-	function renderEquipmentPage(request) {
-		return {
-			requestId: request.requestId,
-			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Equipment", content$10, styles$12, [devApiScript, pageScript$14])
-		};
-	}
 	//#endregion
 	//#region src/utils/lucide.ts
 	/** Inline Lucide SVG icons — only icons used in DYE2 redesign */
@@ -3037,6 +2861,28 @@ function syncPresetActive(idPrefix, currentVal) {
       ${sorts.map(([k, l], i) => `<button class="dye-sort-btn${i === 0 ? " dye-sort-active" : ""}" data-sort="${k}">${l}</button>`).join("\n      ")}
     </div>`;
 	}
+	var dyeConfirmCss = `
+  .dye-modal-backdrop {
+    position: fixed; inset: 0; background: var(--overlay-scrim);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .dye-modal-backdrop.open { display: flex; }
+  .dye-modal {
+    background: var(--box-color); color: var(--text-primary);
+    max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 32px 36px;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
+  .dye-btn {
+    height: 56px; padding: 0 30px; border-radius: 9999px;
+    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
+  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
+  .dye-btn-danger { background: transparent; color: var(--danger-text); }
+`;
 	var dyeConfirmScript = `
 function dyeConfirm(message, opts) {
   const o = opts || {};
@@ -3088,6 +2934,991 @@ function dyeConfirm(message, opts) {
   });
 }
 `;
+	//#endregion
+	//#region src/pages/grinders.ts
+	var styles$13 = `
+  .dye-sort-btn {
+    width: 100%;
+    padding: 12px 0;
+    border: 2px solid var(--mimoja-blue);
+    border-radius: 9999px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    text-align: center;
+    color: var(--mimoja-blue);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dye-sort-btn.dye-sort-active {
+    background: var(--mimoja-blue);
+    color: var(--on-accent);
+    border-color: var(--mimoja-blue);
+  }
+
+  .dye-card {
+    width: 100%;
+    min-height: 80px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 18px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    background: var(--box-color);
+    border: 1px solid var(--profile-button-outline-color);
+    color: var(--text-primary);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    gap: 8px;
+  }
+  .dye-card:hover { opacity: 0.85; }
+  /* Same selected treatment as grinder-picker, so the two grids read alike. */
+  .dye-card.dye-card-selected {
+    background: var(--mimoja-blue);
+    border-color: var(--mimoja-blue);
+    color: var(--on-accent);
+  }
+  .dye-card.dye-card-selected .dye-card-sub,
+  .dye-card.dye-card-selected .dye-card-date { opacity: 0.85; }
+  .dye-card-add {
+    border: 2px solid var(--mimoja-blue);
+    color: var(--mimoja-blue);
+    font-weight: 700;
+    gap: 8px;
+    background: var(--box-color);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+  }
+  .dye-card-add svg { stroke: var(--mimoja-blue); }
+  /* Archived: still listed here, and only here -- the pickers never offer one. Dimmed and
+     dashed so it reads as set aside rather than deleted. */
+  .dye-card.dye-card-archived {
+    opacity: 0.45;
+    border-style: dashed;
+  }
+  .dye-card.dye-card-archived:hover { opacity: 0.65; }
+
+  .dye-card-name  { font-size: 22px; font-weight: 600; line-height: 1.3; }
+  .dye-card-sub   { font-size: 20px; font-weight: 400; opacity: 0.7; }
+  .dye-card-date  { font-size: 19px; font-weight: 400; opacity: 0.6; margin-top: 4px; }
+
+  .dye-search-wrap { position: relative; width: 100%; margin-bottom: 10px; }
+  .dye-search-input {
+    width: 100%; height: 54px; border-radius: 12px; border: none;
+    background: var(--field-bg); padding: 0 46px 0 16px;
+    font-family: 'Inter', sans-serif; font-size: 19px;
+    color: var(--text-primary); outline: none;
+  }
+  .dye-search-input::placeholder { color: var(--text-primary-disabled); }
+  .dye-search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+  #dye-cards-container::-webkit-scrollbar { width: 36px; }
+  #dye-cards-container::-webkit-scrollbar-track { background: transparent; }
+  #dye-cards-container::-webkit-scrollbar-thumb {
+    background: var(--profile-button-outline-color);
+    border-radius: 9999px;
+    border: 12px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* Add/edit modal */
+  .dye-modal-backdrop {
+    position: fixed; inset: 0; background: var(--overlay-scrim);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .dye-modal-backdrop.open { display: flex; }
+  .dye-modal {
+    background: var(--box-color); color: var(--text-primary);
+    width: min(760px, 92vw); max-height: 90vh; overflow-y: auto;
+    border-radius: 18px; padding: 32px 36px;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .dye-field { margin-bottom: 16px; }
+  .dye-field label { display: block; font-size: 17px; font-weight: 600; color: var(--text-primary-disabled); margin-bottom: 6px; }
+  .dye-field input, .dye-field select, .dye-field textarea {
+    width: 100%; height: 50px; border-radius: 10px;
+    border: 1px solid var(--profile-button-outline-color);
+    background: var(--field-bg); padding: 0 14px; font-size: 19px;
+    color: var(--text-primary); font-family: 'Inter', sans-serif; outline: none;
+  }
+  .dye-field textarea { height: auto; padding: 12px 14px; resize: vertical; }
+  .dye-field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dye-field-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
+  .dye-btn {
+    height: 56px; padding: 0 30px; border-radius: 9999px;
+    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
+  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
+  .dye-btn-danger { background: transparent; color: var(--danger-text); margin-right: auto; }
+  .dye-modal-error { color: var(--danger-text); font-size: 18px; margin-top: 12px; }
+  .dye-hidden { display: none !important; }
+`;
+	var content$11 = `
+<div class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col">
+
+  <!-- Top bar -->
+  <div class="flex justify-between items-center px-[38px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[134px] shrink-0">
+    <h1 class="text-[36px] font-bold text-[var(--text-primary)]">Grinders</h1>
+    <button id="dye-done-btn" class="flex items-center justify-center h-[60px] px-[30px] rounded-[9999px] font-bold text-[24px] bg-[var(--mimoja-blue)] text-[var(--on-accent)] cursor-pointer">
+      DONE
+    </button>
+  </div>
+
+  <!-- Body: sort rail + grid -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Sort rail -->
+    <div id="dye-sort-sidebar" class="flex flex-col gap-[18px] items-stretch pt-[28px] px-[20px] shrink-0 w-[180px]">
+      <div class="dye-search-wrap">
+        <input id="dye-search-input" class="dye-search-input" type="text" placeholder="Search" />
+        <svg class="dye-search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary-disabled)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <button class="dye-sort-btn dye-sort-active" data-sort="recent">Recent</button>
+      <button class="dye-sort-btn" data-sort="oldest">Oldest</button>
+      <button class="dye-sort-btn" data-sort="az">A-Z</button>
+      <button class="dye-sort-btn" data-sort="za">Z-A</button>
+      <button class="dye-sort-btn" data-sort="most-used">Most Used</button>
+      <button class="dye-sort-btn" data-sort="least-used">Least Used</button>
+    </div>
+
+    <!-- Card grid -->
+    <div id="dye-cards-container" class="flex-1 overflow-y-auto pt-[28px] px-[38px] pb-[28px]">
+      <div id="dye-cards-grid" class="grid grid-cols-3 gap-[20px]"></div>
+    </div>
+
+  </div>
+
+  <!-- Add/edit modal -->
+  <div id="dye-modal-backdrop" class="dye-modal-backdrop">
+    <div class="dye-modal">
+      <h2 id="dye-modal-title">New Grinder</h2>
+      <form id="dye-grinder-form">
+        <div class="dye-field">
+          <label>Model *</label>
+          <input name="model" required placeholder="Grinder model" />
+        </div>
+        <div class="dye-field dye-field-2">
+          <div>
+            <label>Burrs</label>
+            <input name="burrs" placeholder="Burr set name" />
+          </div>
+          <div>
+            <label>Burr Type</label>
+            <select name="burrType">
+              <option value="">-- Select --</option>
+              <option value="flat">Flat</option>
+              <option value="conical">Conical</option>
+            </select>
+          </div>
+        </div>
+        <div class="dye-field dye-field-2">
+          <div>
+            <label>Burr Size (mm)</label>
+            <input name="burrSize" type="number" step="any" placeholder="e.g. 64" />
+          </div>
+          <div>
+            <label>Setting Type</label>
+            <select name="settingType">
+              <option value="numeric">Numeric</option>
+              <option value="preset">Preset</option>
+            </select>
+          </div>
+        </div>
+        <div id="dye-numeric-settings" class="dye-field dye-field-2">
+          <div>
+            <label>Setting Small Step</label>
+            <input name="settingSmallStep" type="number" step="any" placeholder="e.g. 0.1" />
+          </div>
+          <div>
+            <label>Setting Big Step</label>
+            <input name="settingBigStep" type="number" step="any" placeholder="e.g. 1" />
+          </div>
+        </div>
+        <div id="dye-numeric-range" class="dye-field dye-field-3">
+          <div>
+            <label>Setting Min</label>
+            <input name="settingMin" type="number" step="any" placeholder="e.g. 0" />
+          </div>
+          <div>
+            <label>Setting Max</label>
+            <input name="settingMax" type="number" step="any" placeholder="e.g. 50" />
+          </div>
+          <div>
+            <label>Setting Default</label>
+            <input name="settingDefault" type="number" step="any" placeholder="blank = middle of the range" />
+          </div>
+        </div>
+        <div id="dye-numeric-highest" class="dye-field">
+          <label>Highest Setting (multi-part dial)</label>
+          <input name="settingHighest" type="text" autocomplete="off" placeholder="e.g. 3.39.4 -- where each part carries; blank = last number only" />
+        </div>
+        <div id="dye-preset-settings" class="dye-field dye-hidden">
+          <label>Setting Values (comma-separated)</label>
+          <input name="settingValues" placeholder="e.g. Fine, Medium, Coarse" />
+        </div>
+        <div class="dye-field dye-field-2">
+          <div>
+            <label>RPM Small Step</label>
+            <input name="rpmSmallStep" type="number" step="any" placeholder="e.g. 10" />
+          </div>
+          <div>
+            <label>RPM Big Step</label>
+            <input name="rpmBigStep" type="number" step="any" placeholder="e.g. 100" />
+          </div>
+        </div>
+        <div class="dye-field dye-field-3">
+          <div>
+            <label>RPM Min</label>
+            <input name="rpmMin" type="number" step="any" placeholder="e.g. 300" />
+          </div>
+          <div>
+            <label>RPM Max</label>
+            <input name="rpmMax" type="number" step="any" placeholder="e.g. 1400" />
+          </div>
+          <div>
+            <label>RPM Default</label>
+            <input name="rpmDefault" type="number" step="any" placeholder="blank = middle of the range" />
+          </div>
+        </div>
+        <div class="dye-field">
+          <label>Feed Rate</label>
+          <input name="feedRate" placeholder="e.g. FF/MF/SF or feeder RPM range" />
+        </div>
+        <div class="dye-field">
+          <label>Notes</label>
+          <textarea name="notes" rows="3" placeholder="Notes about this grinder..."></textarea>
+        </div>
+        <div id="dye-modal-error" class="dye-modal-error dye-hidden"></div>
+        <div class="dye-modal-actions">
+          <button type="button" id="dye-modal-delete" class="dye-btn dye-btn-danger dye-hidden">DELETE</button>
+          <button type="button" id="dye-modal-archive" class="dye-btn dye-btn-ghost dye-hidden">ARCHIVE</button>
+          <button type="button" id="dye-modal-cancel" class="dye-btn dye-btn-ghost">CANCEL</button>
+          <button type="submit" id="dye-modal-save" class="dye-btn dye-btn-primary">SAVE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+`;
+	var pageScript$15 = `
+let grindersCache = [];
+let searchQuery = '';
+let editingId = null;
+let editingExtras = {};
+let editingArchived = false;
+let currentSort = 'recent';
+let selectedGrinderId = null;
+
+
+function grinderName(g) { return g.model || g.name || 'Unnamed'; }
+function grinderSub(g) {
+  const parts = [];
+  if (g.burrs) parts.push(g.burrs);
+  if (g.burrType) parts.push(g.burrType);
+  if (g.burrSize) parts.push(g.burrSize + 'mm');
+  return parts.join(' · ');
+}
+function grinderMeta(g) {
+  const parts = [];
+  if (g.settingType) parts.push(g.settingType);
+  if (g.notes) parts.push(g.notes);
+  return parts.join(' · ');
+}
+
+function matchesSearch(g) {
+  if (!searchQuery) return true;
+  return (grinderName(g) + ' ' + grinderSub(g) + ' ' + grinderMeta(g)).toLowerCase().includes(searchQuery);
+}
+
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
+function sortItems(items, sortKey) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
+  const sorted = [...items];
+  const name = (g) => grinderName(g).toLowerCase();
+  switch (sortKey) {
+    case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
+    case 'oldest':  sorted.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)); break;
+    case 'az':      sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
+    case 'za':      sorted.sort((a, b) => name(b).localeCompare(name(a))); break;
+    default:        sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
+  }
+  return sorted;
+}
+
+function setupSortButtons(onSort) {
+  const sidebar = document.getElementById('dye-sort-sidebar');
+  if (!sidebar) return;
+  sidebar.querySelectorAll('.dye-sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sidebar.querySelectorAll('.dye-sort-btn').forEach(b => b.classList.remove('dye-sort-active'));
+      btn.classList.add('dye-sort-active');
+      onSort(btn.dataset.sort);
+    });
+  });
+}
+
+function renderGrinderCards(grid) {
+  grid.innerHTML = '';
+
+  const addCard = document.createElement('div');
+  addCard.className = 'dye-card dye-card-add';
+  addCard.innerHTML = '<span>ADD NEW GRINDER +</span><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  addCard.addEventListener('click', () => openModal(null));
+  grid.appendChild(addCard);
+
+  // Archived grinders sort to the end of whatever order is picked, so the ones in rotation
+  // stay at the top and the set-aside ones are still reachable without a second screen.
+  const inOrder = sortItems(grindersCache.filter(matchesSearch), currentSort);
+  [...inOrder.filter(g => !g.archived), ...inOrder.filter(g => g.archived)].forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'dye-card' + (g.archived ? ' dye-card-archived' : '');
+    const sub = grinderSub(g);
+    const meta = [g.archived ? 'Archived' : '', grinderMeta(g)].filter(Boolean).join(' · ');
+    card.innerHTML =
+      '<div class="dye-card-name">' + esc(grinderName(g)) + '</div>' +
+      (sub ? '<div class="dye-card-sub">' + esc(sub) + '</div>' : '') +
+      (meta ? '<div class="dye-card-date">' + esc(meta) + '</div>' : '');
+    if (g.id === selectedGrinderId) card.classList.add('dye-card-selected');
+    // An archived grinder is not offerable: a tap opens its editor (where UNARCHIVE is)
+    // instead of writing it to the workflow as the next shot's grinder.
+    if (g.archived) {
+      card.addEventListener('click', () => openModal(g));
+      grid.appendChild(card);
+      return;
+    }
+    // Tap picks the grinder for the next shot, a 500ms hold edits it -- the same split as
+    // bean-picker and the dashboard's grinder tabs. There is no CONFIRM on this page, so the
+    // tap writes straight through; PUT /workflow deep-merges, so this partial context is safe.
+    // attachCardLongPress swallows the click that ends the hold, so the hold does not also
+    // select. Verified in Chrome: it swallows regardless of which of the two is wired first.
+    attachCardLongPress(card, () => openModal(g));
+    card.addEventListener('click', () => {
+      grid.querySelectorAll('.dye-card').forEach(c => c.classList.remove('dye-card-selected'));
+      card.classList.add('dye-card-selected');
+      selectedGrinderId = g.id;
+      // The grinder's own defaults ride along, clamped to its own range: a dial position
+      // belongs to the grinder it was read off. A grinder declaring neither default nor
+      // range clears the value instead of keeping the previous grinder's number. Same rule
+      // as the dashboard's grinder tabs.
+      const d = grinderDefaultsPatch(g);
+      const ctx = {
+        grinderId: g.id,
+        grinderModel: grinderName(g),
+        grinderSetting: d.grinderSetting != null ? d.grinderSetting : null,
+        extras: { rpm: d.rpm != null ? d.rpm : null },
+      };
+      updateWorkflow({ context: markDye(ctx) })
+        .catch(e => console.warn('workflow update failed:', e));
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ── Modal ── */
+function form() { return document.getElementById('dye-grinder-form'); }
+function setField(name, val) { const el = form().elements[name]; if (el) el.value = val == null ? '' : val; }
+function toggleSettingSections() {
+  const isNumeric = form().elements['settingType'].value === 'numeric';
+  document.getElementById('dye-numeric-settings').classList.toggle('dye-hidden', !isNumeric);
+  // A preset grinder's positions are named, not numbered, so a numeric range and default
+  // mean nothing there -- settingValues is its whole vocabulary. RPM is independent of the
+  // setting type and stays visible either way.
+  document.getElementById('dye-numeric-range').classList.toggle('dye-hidden', !isNumeric);
+  document.getElementById('dye-numeric-highest').classList.toggle('dye-hidden', !isNumeric);
+  document.getElementById('dye-preset-settings').classList.toggle('dye-hidden', isNumeric);
+}
+
+function openModal(g) {
+  editingId = g ? g.id : null;
+  editingExtras = (g && g.extras) || {};
+  editingArchived = !!(g && g.archived);
+  document.getElementById('dye-modal-title').textContent = g ? 'Edit Grinder' : 'New Grinder';
+  document.getElementById('dye-modal-error').classList.add('dye-hidden');
+  form().reset();
+  if (g) {
+    ['model','burrs','burrType','burrSize','settingType','settingSmallStep','settingBigStep','rpmSmallStep','rpmBigStep','notes'].forEach(k => setField(k, g[k]));
+    setField('feedRate', editingExtras.feedRate);
+    setField('settingHighest', editingExtras.settingHighest);
+    ['settingMin','settingMax','settingDefault','rpmMin','rpmMax','rpmDefault']
+      .forEach(k => setField(k, editingExtras[k]));
+    setField('settingValues', Array.isArray(g.settingValues) ? g.settingValues.join(', ') : (g.settingValues || ''));
+    if (!g.settingType) setField('settingType', 'numeric');
+  } else {
+    setField('settingType', 'numeric');
+  }
+  toggleSettingSections();
+  document.getElementById('dye-modal-delete').classList.toggle('dye-hidden', !g);
+  // One button, both directions: this page is the only place an archived grinder is listed,
+  // so if it could not bring one back, archiving would strand it exactly as the Beanconqueror
+  // import used to (nothing else in DYE2 ever wrote the flag, and nothing showed it).
+  const archiveBtn = document.getElementById('dye-modal-archive');
+  archiveBtn.classList.toggle('dye-hidden', !g);
+  archiveBtn.textContent = editingArchived ? 'UNARCHIVE' : 'ARCHIVE';
+  document.getElementById('dye-modal-backdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('dye-modal-backdrop').classList.remove('open');
+  editingId = null;
+}
+
+async function submitForm() {
+  const fd = new FormData(form());
+  const fields = {};
+  ['model','burrs','burrType','burrSize','feedRate','notes','settingType','settingSmallStep','settingBigStep','rpmSmallStep','rpmBigStep','settingValues',
+   'settingMin','settingMax','settingDefault','rpmMin','rpmMax','rpmDefault','settingHighest']
+    .forEach(k => { fields[k] = fd.get(k); });
+  const body = buildGrinderBody(fields, !!editingId, editingExtras);
+  // A highest setting the steppers cannot read would be silently ignored on every +/−.
+  const hsErr = body.extras && body.extras.settingHighest != null && !grindParts(body.extras.settingHighest);
+  if (hsErr) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = 'Highest Setting must be whole numbers separated by dots, e.g. 3.39.4.';
+    errEl.classList.remove('dye-hidden');
+    return;
+  }
+  // A reversed range silently breaks every clamp that reads it, so it is refused at the one
+  // place it can be entered rather than defended at each of the places it is used.
+  const ex = body.extras || {};
+  const reversed = [['Setting', ex.settingMin, ex.settingMax], ['RPM', ex.rpmMin, ex.rpmMax]]
+    .find(([, lo, hi]) => lo != null && hi != null && lo > hi);
+  if (reversed) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = reversed[0] + ' Min must not be greater than ' + reversed[0] + ' Max.';
+    errEl.classList.remove('dye-hidden');
+    return;
+  }
+
+  try {
+    const url = editingId ? '/api/v1/grinders/' + editingId : '/api/v1/grinders';
+    const res = await fetch(url, {
+      method: editingId ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+    closeModal();
+    await reload();
+  } catch (err) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = 'Save failed: ' + err.message;
+    errEl.classList.remove('dye-hidden');
+  }
+}
+
+// Archive is the reversible one, and it is NOT delete: the grinder leaves the pickers but
+// stays in the database, so recipes that name it keep working and shots keep resolving it.
+// PUT deep-merges, so the flag alone is the whole body -- every other field is left as is.
+async function toggleArchive() {
+  if (!editingId) return;
+  const next = !editingArchived;
+  if (next && !await dyeConfirm(
+    'It leaves the pickers but keeps working in the recipes and shots that name it, and you can bring it back from this page.',
+    { title: 'Archive this grinder?', confirmText: 'ARCHIVE' })) return;
+  try {
+    const res = await fetch('/api/v1/grinders/' + editingId, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ archived: next }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+    closeModal();
+    await reload();
+  } catch (err) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = (next ? 'Archive' : 'Unarchive') + ' failed: ' + err.message;
+    errEl.classList.remove('dye-hidden');
+  }
+}
+
+async function deleteGrinder() {
+  if (!editingId) return;
+  if (!await dyeConfirm(
+    'Shots that used it keep their saved name, but the grinder itself is gone.',
+    { title: 'Delete this grinder?', confirmText: 'DELETE', danger: true })) return;
+  try {
+    const res = await fetch('/api/v1/grinders/' + editingId, { method: 'DELETE' });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+    closeModal();
+    await reload();
+  } catch (err) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = 'Delete failed: ' + err.message;
+    errEl.classList.remove('dye-hidden');
+  }
+}
+
+async function reload() {
+  try {
+    // Archived included: this page is the one place they are listed, and without them an
+    // archived grinder is invisible, unpickable and impossible to bring back or delete.
+    // The pickers (grinder-picker, auto-fav-edit, recipe-edit chips) deliberately do NOT
+    // pass the flag -- an archived grinder must not be offered for a new shot.
+    const result = await getGrinders(true);
+    grindersCache = Array.isArray(result) ? result : (result.items || []);
+  } catch (e) {
+    console.error('Failed to load grinders:', e);
+    grindersCache = [];
+  }
+  renderGrinderCards(document.getElementById('dye-cards-grid'));
+}
+
+/* The grid shows which grinder the next shot will use, so the live workflow is the source of
+   truth for the highlight -- not sessionStorage, which a Streamline-side change would not
+   touch. Match by id; older workflow state only ever carried the model string. */
+async function loadSelectedGrinder() {
+  try {
+    const ctx = ((await getWorkflow()) || {}).context || {};
+    selectedGrinderId = (ctx.grinderId && grindersCache.some(g => g.id === ctx.grinderId))
+      ? ctx.grinderId
+      : ((grindersCache.find(g => grinderName(g) === ctx.grinderModel) || {}).id || null);
+  } catch (e) { console.warn('Could not read the live workflow:', e); }
+}
+
+async function initializeDyeGrinders() {
+  const grid = document.getElementById('dye-cards-grid');
+  if (!grid) return;
+
+  await reload();
+  await loadSelectedGrinder();
+  renderGrinderCards(grid);
+  setupSortButtons((sort) => { currentSort = sort; renderGrinderCards(grid); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
+
+  const editId = new URLSearchParams(window.location.search).get('edit');
+  if (editId) {
+    const g = grindersCache.find(x => x.id === editId);
+    if (g) openModal(g);
+  }
+
+  const searchInput = document.getElementById('dye-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); renderGrinderCards(grid); });
+  }
+
+  document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
+  document.getElementById('dye-modal-cancel')?.addEventListener('click', closeModal);
+  document.getElementById('dye-modal-delete')?.addEventListener('click', deleteGrinder);
+  document.getElementById('dye-modal-archive')?.addEventListener('click', toggleArchive);
+  document.getElementById('dye-modal-backdrop')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  form().elements['settingType'].addEventListener('change', toggleSettingSections);
+  form().addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
+}
+
+initializeDyeGrinders().catch(e => console.error('initializeDyeGrinders failed:', e));
+`;
+	function renderGrindersPage(request) {
+		return {
+			requestId: request.requestId,
+			status: 200,
+			headers: { "Content-Type": "text/html; charset=utf-8" },
+			body: devPageShell("Grinders", content$11, styles$13, [
+				devApiScript,
+				useSortScript,
+				buildGrinderBodyScript,
+				grinderLimitsScript,
+				grindStepScript,
+				cardLongPressScript,
+				dyeConfirmScript,
+				pageScript$15
+			])
+		};
+	}
+	//#endregion
+	//#region src/pages/equipment.ts
+	var styles$12 = `
+  .dye-sort-btn {
+    width: 100%;
+    padding: 12px 0;
+    border: 2px solid var(--mimoja-blue);
+    border-radius: 9999px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    text-align: center;
+    color: var(--mimoja-blue);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dye-sort-btn.dye-sort-active {
+    background: var(--mimoja-blue);
+    color: var(--on-accent);
+    border-color: var(--mimoja-blue);
+  }
+
+  .dye-card {
+    width: 100%;
+    min-height: 80px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 18px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    background: var(--box-color);
+    border: 1px solid var(--profile-button-outline-color);
+    color: var(--text-primary);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    gap: 8px;
+  }
+  .dye-card:hover { opacity: 0.85; }
+  .dye-card-add {
+    border: 2px solid var(--mimoja-blue);
+    color: var(--mimoja-blue);
+    font-weight: 700;
+    gap: 8px;
+    background: var(--box-color);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+  }
+  .dye-card-add svg { stroke: var(--mimoja-blue); }
+
+  .dye-card-name  { font-size: 22px; font-weight: 600; line-height: 1.3; }
+  .dye-card-sub   { font-size: 18px; font-weight: 400; opacity: 0.7; line-height: 1.4; }
+
+  .dye-search-wrap { position: relative; width: 100%; margin-bottom: 10px; }
+  .dye-search-input {
+    width: 100%; height: 54px; border-radius: 12px; border: none;
+    background: var(--field-bg); padding: 0 46px 0 16px;
+    font-family: 'Inter', sans-serif; font-size: 19px;
+    color: var(--text-primary); outline: none;
+  }
+  .dye-search-input::placeholder { color: var(--text-primary-disabled); }
+  .dye-search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+  #dye-cards-container::-webkit-scrollbar { width: 36px; }
+  #dye-cards-container::-webkit-scrollbar-track { background: transparent; }
+  #dye-cards-container::-webkit-scrollbar-thumb {
+    background: var(--profile-button-outline-color);
+    border-radius: 9999px;
+    border: 12px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* Add/edit modal */
+  .dye-modal-backdrop {
+    position: fixed; inset: 0; background: var(--overlay-scrim);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .dye-modal-backdrop.open { display: flex; }
+  .dye-modal {
+    background: var(--box-color); color: var(--text-primary);
+    width: min(760px, 92vw); max-height: 90vh; overflow-y: auto;
+    border-radius: 18px; padding: 32px 36px;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .dye-field { margin-bottom: 16px; }
+  .dye-field label { display: block; font-size: 17px; font-weight: 600; color: var(--text-primary-disabled); margin-bottom: 6px; }
+  .dye-field input {
+    width: 100%; height: 50px; border-radius: 10px;
+    border: 1px solid var(--profile-button-outline-color);
+    background: var(--field-bg); padding: 0 14px; font-size: 19px;
+    color: var(--text-primary); font-family: 'Inter', sans-serif; outline: none;
+  }
+  .dye-field-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+  .dye-field-row input { flex: 1; }
+  .dye-field-remove {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; border: none;
+    background: transparent; color: var(--danger-text); font-size: 24px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dye-add-field-btn {
+    background: transparent; border: 1px dashed var(--mimoja-blue); color: var(--mimoja-blue);
+    border-radius: 10px; height: 44px; padding: 0 16px; font-size: 17px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 4px;
+  }
+  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
+  .dye-btn {
+    height: 56px; padding: 0 30px; border-radius: 9999px;
+    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
+  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
+  .dye-btn-danger { background: transparent; color: var(--danger); border: 2px solid var(--danger); margin-right: auto; }
+  .dye-modal-error { color: var(--danger-text); font-size: 18px; margin-top: 12px; }
+  .dye-hidden { display: none !important; }
+`;
+	var content$10 = `
+<div class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col">
+
+  <!-- Top bar -->
+  <div class="flex justify-between items-center px-[38px] border-b border-[var(--profile-button-outline-color)] bg-[var(--box-color)] h-[134px] shrink-0">
+    <h1 class="text-[36px] font-bold text-[var(--text-primary)]">Equipment</h1>
+    <button id="dye-done-btn" class="flex items-center justify-center h-[60px] px-[30px] rounded-[9999px] font-bold text-[24px] bg-[var(--mimoja-blue)] text-[var(--on-accent)] cursor-pointer">
+      DONE
+    </button>
+  </div>
+
+  <!-- Body: sort rail + grid -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Sort rail -->
+    <div id="dye-sort-sidebar" class="flex flex-col gap-[18px] items-stretch pt-[28px] px-[20px] shrink-0 w-[180px]">
+      <div class="dye-search-wrap">
+        <input id="dye-search-input" class="dye-search-input" type="text" placeholder="Search" />
+        <svg class="dye-search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary-disabled)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <button class="dye-sort-btn dye-sort-active" data-sort="recent">Recent</button>
+      <button class="dye-sort-btn" data-sort="oldest">Oldest</button>
+      <button class="dye-sort-btn" data-sort="az">A-Z</button>
+      <button class="dye-sort-btn" data-sort="za">Z-A</button>
+    </div>
+
+    <!-- Card grid -->
+    <div id="dye-cards-container" class="flex-1 overflow-y-auto pt-[28px] px-[38px] pb-[28px]">
+      <div id="dye-cards-grid" class="grid grid-cols-3 gap-[20px]"></div>
+    </div>
+
+  </div>
+
+  <!-- Add/edit modal -->
+  <div id="dye-modal-backdrop" class="dye-modal-backdrop">
+    <div class="dye-modal">
+      <h2 id="dye-modal-title">New Equipment</h2>
+      <form id="dye-equipment-form">
+        <div class="dye-field">
+          <label>Name *</label>
+          <input name="name" required placeholder="e.g. Acaia Pearl scale" />
+        </div>
+        <div class="dye-field">
+          <label>Your own fields</label>
+          <div id="dye-custom-fields"></div>
+          <button type="button" id="dye-add-field-btn" class="dye-add-field-btn">+ Add field</button>
+        </div>
+        <div id="dye-modal-error" class="dye-modal-error dye-hidden"></div>
+        <div class="dye-modal-actions">
+          <button type="button" id="dye-modal-delete" class="dye-btn dye-btn-danger dye-hidden">DELETE</button>
+          <button type="button" id="dye-modal-cancel" class="dye-btn dye-btn-ghost">CANCEL</button>
+          <button type="submit" id="dye-modal-save" class="dye-btn dye-btn-primary">SAVE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+`;
+	var pageScript$14 = `
+let equipmentCache = [];
+let searchQuery = '';
+let editingId = null;
+let currentSort = 'recent';
+
+// Set by edit-shot's goToPicker() right before navigating here for its "+ New…" equipment
+// flow — same round-trip flag the bean/grinder/basket pickers use. When present, saving
+// (new or edited) selects that row and returns to edit-shot instead of staying on this page.
+const pickerMode = sessionStorage.getItem('dye_editShotReturn') === '1';
+
+
+function itemName(e) { return e.name || 'Unnamed'; }
+function itemFields(e) { return Array.isArray(e.custom) ? e.custom : []; }
+function itemSub(e) {
+  return itemFields(e).filter(f => f && f.key).map(f => f.key + ': ' + f.value).join(' · ');
+}
+
+function matchesSearch(e) {
+  if (!searchQuery) return true;
+  return (itemName(e) + ' ' + itemSub(e)).toLowerCase().includes(searchQuery);
+}
+
+function sortItems(items, sortKey) {
+  const sorted = [...items];
+  const name = (e) => itemName(e).toLowerCase();
+  switch (sortKey) {
+    case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
+    case 'oldest':  sorted.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)); break;
+    case 'az':      sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
+    case 'za':      sorted.sort((a, b) => name(b).localeCompare(name(a))); break;
+    default:        sorted.sort((a, b) => name(a).localeCompare(name(b))); break;
+  }
+  return sorted;
+}
+
+function setupSortButtons(onSort) {
+  const sidebar = document.getElementById('dye-sort-sidebar');
+  if (!sidebar) return;
+  sidebar.querySelectorAll('.dye-sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sidebar.querySelectorAll('.dye-sort-btn').forEach(b => b.classList.remove('dye-sort-active'));
+      btn.classList.add('dye-sort-active');
+      onSort(btn.dataset.sort);
+    });
+  });
+}
+
+function renderEquipmentCards(grid) {
+  grid.innerHTML = '';
+
+  const addCard = document.createElement('div');
+  addCard.className = 'dye-card dye-card-add';
+  addCard.innerHTML = '<span>ADD NEW EQUIPMENT +</span><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  addCard.addEventListener('click', () => openModal(null));
+  grid.appendChild(addCard);
+
+  sortItems(equipmentCache.filter(matchesSearch), currentSort).forEach(e => {
+    const card = document.createElement('div');
+    card.className = 'dye-card';
+    const sub = itemSub(e);
+    card.innerHTML =
+      '<div class="dye-card-name">' + esc(itemName(e)) + '</div>' +
+      (sub ? '<div class="dye-card-sub">' + esc(sub) + '</div>' : '');
+    card.addEventListener('click', () => openModal(e));
+    grid.appendChild(card);
+  });
+}
+
+/* ── Modal ── */
+function form() { return document.getElementById('dye-equipment-form'); }
+
+// Custom fields: free-form key/value rows the user defines per equipment item.
+function fieldsContainer() { return document.getElementById('dye-custom-fields'); }
+
+function addFieldRow(key, value) {
+  const row = document.createElement('div');
+  row.className = 'dye-field-row';
+  row.innerHTML =
+    '<input class="dye-field-key" placeholder="Field (e.g. Weight)" value="' + esc(key || '') + '" />' +
+    '<input class="dye-field-value" placeholder="Value (e.g. 250g)" value="' + esc(value || '') + '" />' +
+    '<button type="button" class="dye-field-remove">×</button>';
+  row.querySelector('.dye-field-remove').addEventListener('click', () => row.remove());
+  fieldsContainer().appendChild(row);
+}
+
+function readFieldRows() {
+  return Array.from(fieldsContainer().querySelectorAll('.dye-field-row')).map(row => ({
+    key: row.querySelector('.dye-field-key').value.trim(),
+    value: row.querySelector('.dye-field-value').value.trim(),
+  })).filter(f => f.key);
+}
+
+function openModal(e) {
+  editingId = e ? e.id : null;
+  document.getElementById('dye-modal-title').textContent = e ? 'Edit Equipment' : 'New Equipment';
+  document.getElementById('dye-modal-error').classList.add('dye-hidden');
+  document.getElementById('dye-modal-delete').classList.toggle('dye-hidden', !e);
+  form().reset();
+  fieldsContainer().innerHTML = '';
+  if (e) {
+    form().elements['name'].value = e.name || '';
+    itemFields(e).forEach(f => addFieldRow(f.key, f.value));
+  }
+  document.getElementById('dye-modal-backdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('dye-modal-backdrop').classList.remove('open');
+  editingId = null;
+}
+
+async function removeEditing() {
+  if (!editingId) return;
+  if (!await dyeConfirm(
+    'Shots that reference it keep their saved name, but the row itself is gone.',
+    { title: 'Delete this equipment item?', confirmText: 'DELETE', danger: true })) return;
+  try {
+    await deleteEquipment(editingId);
+    closeModal();
+    await reload();
+  } catch (err) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = 'Delete failed: ' + err.message;
+    errEl.classList.remove('dye-hidden');
+  }
+}
+
+async function submitForm() {
+  const fd = new FormData(form());
+  const body = { name: fd.get('name') || '', custom: readFieldRows() };
+
+  try {
+    const saved = editingId ? await updateEquipment(editingId, body) : await createEquipment(body);
+    closeModal();
+    if (pickerMode) {
+      // Came from edit-shot's equipment "+ New…" — hand the saved row back and return,
+      // same as picking an existing row does, instead of staying on the manage page.
+      sessionStorage.setItem('dye_selectedEquipmentId', saved.id);
+      sessionStorage.setItem('dye_selectedEquipmentName', saved.name || '');
+      window.history.back();
+      return;
+    }
+    await reload();
+  } catch (err) {
+    const errEl = document.getElementById('dye-modal-error');
+    errEl.textContent = 'Save failed: ' + err.message;
+    errEl.classList.remove('dye-hidden');
+  }
+}
+
+async function reload() {
+  try {
+    equipmentCache = await getEquipment();
+  } catch (e) {
+    console.error('Failed to load equipment:', e);
+    equipmentCache = [];
+  }
+  renderEquipmentCards(document.getElementById('dye-cards-grid'));
+}
+
+async function initializeDyeEquipment() {
+  const grid = document.getElementById('dye-cards-grid');
+  if (!grid) return;
+
+  await reload();
+  setupSortButtons((sort) => { currentSort = sort; renderEquipmentCards(grid); });
+  if (pickerMode) openModal(null);   // came here specifically to add one — skip the extra tap
+
+  const searchInput = document.getElementById('dye-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); renderEquipmentCards(grid); });
+  }
+
+  document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
+  document.getElementById('dye-modal-cancel')?.addEventListener('click', closeModal);
+  document.getElementById('dye-modal-delete')?.addEventListener('click', removeEditing);
+  document.getElementById('dye-add-field-btn')?.addEventListener('click', () => addFieldRow('', ''));
+  document.getElementById('dye-modal-backdrop')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  form().addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
+}
+
+initializeDyeEquipment().catch(e => console.error('initializeDyeEquipment failed:', e));
+`;
+	function renderEquipmentPage(request) {
+		return {
+			requestId: request.requestId,
+			status: 200,
+			headers: { "Content-Type": "text/html; charset=utf-8" },
+			body: devPageShell("Equipment", content$10, styles$12, [
+				devApiScript,
+				dyeConfirmScript,
+				pageScript$14
+			])
+		};
+	}
 	//#endregion
 	//#region src/pages/bean-picker.ts
 	var content$9 = `
@@ -3165,7 +3996,12 @@ function matchesSearch(bean) {
   return hay.toLowerCase().includes(searchQuery);
 }
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az'), useTail, beanUseKeys, tailBeanKey, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -3306,9 +4142,13 @@ async function initializeDyeBeans() {
   const returnTo = applyHere ? null : pickerReturn();
   let currentSort = 'recent';
 
+  // ?roaster=: the roaster-first flow (dashboard roaster name -> roasters -> here) lists only
+  // that roaster's coffees. Matched as roasters.ts lists them, by the bean's roaster string.
+  const onlyRoaster = (new URLSearchParams(location.search).get('roaster') || '').trim().toLowerCase();
   try {
     const result = await getBeans(true);
     beansCache = Array.isArray(result) ? result : (result.items || []);
+    if (onlyRoaster) beansCache = beansCache.filter(b => (b.roaster || '').trim().toLowerCase() === onlyRoaster);
   } catch (e) {
     console.error('Failed to load beans:', e);
     beansCache = [];
@@ -3321,6 +4161,7 @@ async function initializeDyeBeans() {
   render();
   updateConfirmButton(confirmBtn);
   setupSortButtons((sort) => { currentSort = sort; render(); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
 
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
@@ -3381,7 +4222,11 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Select Beans", content$9, dyePickerCss + archivedCss, [devApiScript, pageScript$13])
+			body: devPageShell("Select Beans", content$9, dyePickerCss + archivedCss, [
+				devApiScript,
+				useSortScript,
+				pageScript$13
+			])
 		};
 	}
 	//#endregion
@@ -3663,7 +4508,12 @@ function matchesSearch(g) {
   return hay.toLowerCase().includes(searchQuery);
 }
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   const name = (g) => grinderName(g).toLowerCase();
   switch (sortKey) {
@@ -3836,6 +4686,7 @@ async function initializeDyeGrinders() {
   rerender();
   updateConfirmButton(confirmBtn);
   setupSortButtons((sort) => { currentSort = sort; rerender(); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) rerender(); });
 
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
@@ -3889,6 +4740,7 @@ initializeDyeGrinders().catch(e => console.error('initializeDyeGrinders failed:'
 			headers: { "Content-Type": "text/html; charset=utf-8" },
 			body: devPageShell("Select Grinder", content$8, styles$11, [
 				devApiScript,
+				useSortScript,
 				grinderLimitsScript,
 				pageScript$12
 			])
@@ -4783,7 +5635,12 @@ initializeDyeProfiles().catch(e => console.error('initializeDyeProfiles failed:'
 let beansCache = null;
 let selectedRoaster = null;
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey, nameField) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -4850,9 +5707,16 @@ async function initializeDyeRoasters() {
   const confirmBtn = document.getElementById('dye-confirm-btn');
   if (!grid) return;
 
+  // ?next=beans: opened from the dashboard's roaster name. SELECT ROASTER then goes on to that
+  // roaster's coffees (bean-picker ?roaster=) instead of writing a roaster onto a coffee picked
+  // earlier -- there is none in this flow. ?roaster= is the one to pre-select.
+  const qs = new URLSearchParams(location.search);
+  const nextBeans = qs.get('next') === 'beans';
   // Pre-select roaster from the bean chosen in step 1
   const beanRoaster = sessionStorage.getItem('dye_selectedBeanRoaster') || '';
-  selectedRoaster = sessionStorage.getItem('dye_selectedRoaster') || beanRoaster || null;
+  selectedRoaster = nextBeans
+    ? (qs.get('roaster') || null)
+    : (sessionStorage.getItem('dye_selectedRoaster') || beanRoaster || null);
   if (selectedRoaster) sessionStorage.setItem('dye_selectedRoaster', selectedRoaster);
   let currentSort = 'recent';
   let searchQuery = '';
@@ -4900,7 +5764,7 @@ async function initializeDyeRoasters() {
         sessionStorage.setItem('dye_selectedRoaster', roaster.name);
         updateConfirmButton();
       },
-      'ADD NEW ROASTER +',
+      'ADD NEW ROASTER',
       () => { window.location.href = 'add-bean'; }
     );
   }
@@ -4908,6 +5772,7 @@ async function initializeDyeRoasters() {
   render();
   updateConfirmButton();
   setupSortButtons((sort) => { currentSort = sort; render(); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
     searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); render(); });
@@ -4924,6 +5789,11 @@ async function initializeDyeRoasters() {
   if (confirmBtn) {
     confirmBtn.addEventListener('click', async () => {
       if (!selectedRoaster) return;
+      if (nextBeans) {
+        sessionStorage.removeItem('dye_selectedRoaster');
+        window.location.href = 'bean-picker?roaster=' + encodeURIComponent(selectedRoaster);
+        return;
+      }
       const coffeeName    = sessionStorage.getItem('dye_selectedBeanName') || '';
       const coffeeRoaster = selectedRoaster;
       const beanBatchId   = sessionStorage.getItem('dye_selectedBatchId') || undefined;
@@ -4949,7 +5819,11 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Select Roaster", content$5, styles$8, [devApiScript, pageScript$9])
+			body: devPageShell("Select Roaster", content$5, styles$8, [
+				devApiScript,
+				useSortScript,
+				pageScript$9
+			])
 		};
 	}
 	//#endregion
@@ -5620,7 +6494,9 @@ async function initializeDyeAddBean() {
     archiveBtn.textContent = beanArchived ? 'UNARCHIVE' : 'ARCHIVE';
     archiveBtn.addEventListener('click', async () => {
       const next = !beanArchived;
-      if (next && !confirm('Archive this bean? It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.')) return;
+      if (next && !await dyeConfirm(
+        'It leaves the pickers but keeps working in the shots and recipes that name it, and you can bring it back from the bean picker.',
+        { title: 'Archive this bean?', confirmText: 'ARCHIVE' })) return;
       const errEl = document.getElementById('dye-delete-error');
       try {
         await updateBean(editBeanId, { archived: next });
@@ -5642,7 +6518,9 @@ async function initializeDyeAddBean() {
   if (deleteBtn && editBeanId) {
     deleteBtn.style.display = '';
     deleteBtn.addEventListener('click', async () => {
-      if (!confirm('Delete this bean and all its batches? Shots that used it keep their saved name, but the bean is gone.')) return;
+      if (!await dyeConfirm(
+        'Shots that used it keep their saved name, but the bean and all its bags are gone.',
+        { title: 'Delete this bean?', confirmText: 'DELETE', danger: true })) return;
       const errEl = document.getElementById('dye-delete-error');
       try {
         const batchIds = await deleteBeanWithBatches(editBeanId, { getBeanBatches, deleteBeanBatch, deleteBean });
@@ -5698,10 +6576,11 @@ initializeDyeAddBean().catch(e => console.error('initializeDyeAddBean failed:', 
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Add New Beans", content$4, styles$7, [
+			body: devPageShell("Add New Beans", content$4, styles$7 + dyeConfirmCss, [
 				devApiScript,
 				datePickerScript(),
 				toggleRowScript,
+				dyeConfirmScript,
 				pageScript$8
 			])
 		};
@@ -6107,6 +6986,430 @@ async function stepToOlderShot() {
   if (shots.length < 2) return false;
   currentShotIndex = (currentShotIndex + 1) % shots.length;
   return true;
+}
+`;
+	//#endregion
+	//#region src/utils/shot-search.ts
+	/**
+	* The shot search popup shared by the dashboard and Edit Shot: free text plus Bean / Roaster /
+	* Grinder / Profile / Rating, all ANDed into one GET /api/v1/shots filter.
+	*
+	* Browser side. The page includes shotSearchPopupHtml() inside a `relative` parent, a
+	* search button (default id dye-search-btn), shotSearchCss,
+	* shared-components' starsToEnjoyment, and dev-api. It defines one hook:
+	*   async function onShotFilter(filter)   // reload its shot list for filter (null = none)
+	* and calls setupShotSearch(btnId) and setupShotFilterFields() once.
+	* test/dashboard-shot-filter.test.mjs runs dsfBuildFilter from this file.
+	*/
+	function shotFilterFieldHtml(field, label) {
+		return `<div>
+    <div class="text-[var(--low-contrast-white)] text-[18px] mb-[6px]">${label}</div>
+    <div class="dye-name-combo">
+      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" autocomplete="off" placeholder="Any ${label.toLowerCase()}">
+      <!-- Clears just this field -- shown only once it holds a pick, see setupFilterCombo. -->
+      <button id="dye-filter-${field}-x" class="hidden" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:22px;line-height:1;cursor:pointer">×</button>
+      <div id="dye-filter-${field}-drop" class="dye-name-drop"></div>
+    </div>
+  </div>`;
+	}
+	function shotSearchPopupHtml(position) {
+		return `
+        <!-- Search popup: free text plus Bean / Roaster / Grinder / Profile, all composing
+             together (the bridge ANDs every GET /api/v1/shots param, search included -- see
+             reaprime shot_dao.dart getShotsPaginated). Absolute so it overlays the shot review
+             below rather than pushing it down; its parent just needs 'relative' for the anchor. -->
+        <div id="dye-search-popup" class="hidden absolute ${position} z-[45] bg-[var(--card-bg)] border border-[var(--profile-button-outline-color)] rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] px-[24px] py-[20px] flex flex-col gap-[18px]">
+          <div class="flex items-center gap-[16px]">
+            <div class="relative flex-1 min-w-0">
+              <input id="dye-search-input" type="text" autocomplete="off" spellcheck="false"
+                placeholder="Coffee, roaster, profile, grinder, notes…"
+                class="w-full h-[54px] pl-[24px] pr-[44px] rounded-[23px] border-2 border-[var(--mimoja-blue)] bg-transparent text-[var(--text-primary)] text-[24px] outline-none">
+              <!-- Clears just the free-text search -- shown only once something is typed. -->
+              <button id="dye-search-input-x" class="hidden" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:24px;line-height:1;cursor:pointer">×</button>
+            </div>
+            <span id="dye-search-count" class="text-[var(--low-contrast-white)] text-[21px] whitespace-nowrap shrink-0"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-[24px] gap-y-[18px]">
+            ${shotFilterFieldHtml("bean", "Bean")}
+            ${shotFilterFieldHtml("roaster", "Roaster")}
+            ${shotFilterFieldHtml("grinder", "Grinder")}
+            ${shotFilterFieldHtml("profile", "Profile")}
+          </div>
+          <div class="flex items-center gap-[16px]">
+            <span class="text-[var(--low-contrast-white)] text-[18px]">Rating</span>
+            <!-- "N stars & up". A distinct id/class from the Last Shot rating widget's
+                 #dye-star-rating .dye-star -- sharing either would also wire this up to save
+                 a rating onto the displayed shot, which is not what picking a filter means. -->
+            <div id="dye-filter-rating" class="flex items-center gap-[4px]">
+              ${[
+			1,
+			2,
+			3,
+			4,
+			5
+		].map((i) => `<svg class="dye-filter-star cursor-pointer" data-index="${i}" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join("")}
+            </div>
+            <span id="dye-filter-rating-label" class="text-[var(--low-contrast-white)] text-[16px]"></span>
+          </div>
+          <div class="flex justify-end">
+            <button id="dye-shot-filter-clear" class="hidden text-[var(--mimoja-blue)] text-[20px] font-semibold cursor-pointer">Clear filters</button>
+          </div>
+        </div>`;
+	}
+	var shotSearchCss = `
+  .dye-name-combo { position: relative; }
+  .dye-name-input {
+    font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
+    color: var(--text-primary); background: var(--box-color);
+    border: 2px solid var(--mimoja-blue); border-radius: 8px;
+    padding: 0 12px; height: 44px; width: 240px; outline: none;
+  }
+  .dye-name-drop {
+    display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
+    min-width: 260px; max-height: 320px; overflow-y: auto;
+    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
+    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .dye-name-drop.open { display: block; }
+  .dye-name-opt {
+    padding: 14px 18px; font-size: 22px; color: var(--text-primary); cursor: pointer;
+    border-bottom: 1px solid var(--profile-button-outline-color);
+  }
+  .dye-name-opt:last-child { border-bottom: none; }
+  .dye-name-opt:hover { background: var(--bgmain-color); }
+  .dye-name-empty { padding: 14px 18px; font-size: 20px; color: var(--text-primary-disabled); }
+`;
+	var shotSearchScript = `
+// Search popup: free text plus Bean / Roaster / Grinder / Profile. field -> the picked
+// {id, label, param} option, or absent/null when that field is clear. Prefixed dsf*, not
+// shotFilter*: shot-paging.ts's own top-level shotFilter already owns that name in this
+// shared scope.
+let dsfSearchText = '';
+let dsfSelection = {};
+let dsfBeansCache = null;   // getBeans(), shared by the bean and roaster fields
+let dsfFieldHandles = {};   // field -> {clear()} from setupFilterCombo
+let dsfGrindersCache = null;
+let dsfProfilesCache = null;
+async function dsfGrinderRecords() {
+  if (!dsfGrindersCache) dsfGrindersCache = await getGrinders().catch(() => []);
+  return Array.isArray(dsfGrindersCache) ? dsfGrindersCache : (dsfGrindersCache.items || []);
+}
+
+// Free text and the picker fields below all compose into one bridge query (the handler ANDs
+// every GET /api/v1/shots param, search included), so typing a name and picking a grinder
+// together narrows further rather than one replacing the other. Same Beans stays a separate
+// one-tap shortcut outside the popup -- see setupShotNavigation -- and still resets this.
+function closeShotSearchPopup() {
+  const popup = document.getElementById('dye-search-popup');
+  if (popup) popup.classList.add('hidden');
+}
+
+function setupShotSearch(btnId) {
+  const btn = document.getElementById(btnId || 'dye-search-btn');
+  const popup = document.getElementById('dye-search-popup');
+  const input = document.getElementById('dye-search-input');
+  const xBtn = document.getElementById('dye-search-input-x');
+  if (!btn || !popup || !input) return;
+  let timer = null;
+
+  btn.addEventListener('click', () => {
+    popup.classList.toggle('hidden');
+    if (!popup.classList.contains('hidden')) input.focus();
+  });
+
+  input.addEventListener('input', () => {
+    if (xBtn) xBtn.classList.toggle('hidden', !input.value);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      dsfSearchText = input.value.trim();
+      applyShotFilters().catch(e => console.warn(e));
+    }, 350);
+  });
+
+  // Clears just the free text, independent of the popup's own "Clear filters" (everything).
+  if (xBtn) xBtn.addEventListener('click', () => {
+    clearTimeout(timer);
+    input.value = '';
+    xBtn.classList.add('hidden');
+    dsfSearchText = '';
+    applyShotFilters().catch(e => console.warn(e));
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      clearTimeout(timer);
+      dsfSearchText = input.value.trim();
+      applyShotFilters().catch(e => console.warn(e));
+    }
+    if (e.key === 'Escape') { clearTimeout(timer); closeShotSearchPopup(); }
+  });
+}
+
+// Type-to-filter combobox for the shot filter drawer: tap to browse the full list, or type
+// to narrow it. Mousedown-select so the pick lands before blur closes the drop (see
+// AI_UI_NOTES.md's combo pattern). Returns a handle to reset the field from outside.
+function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
+  const input = document.getElementById(inputId);
+  const drop = document.getElementById(dropId);
+  const xBtn = document.getElementById(inputId.replace(/-input$/, '-x'));
+  if (!input || !drop) return { clear() {} };
+  let cache = null;
+  // The label of the pick that landed. The box doubles as the query field, so typing and
+  // then tapping away has to put the pick's own text back -- the filter state never changed.
+  let picked = '';
+
+  function setValue(value) {
+    picked = value;
+    input.value = value;
+    if (xBtn) xBtn.classList.toggle('hidden', !value);
+  }
+
+  // Substring, case-insensitive, on the same label the row shows -- the bean labels are
+  // "<roaster> <name>", so typing either half narrows to it.
+  function paintDrop(query) {
+    const q = (query || '').trim().toLowerCase();
+    const matches = q ? cache.filter(o => o.label.toLowerCase().includes(q)) : cache;
+    drop.innerHTML = '';
+    if (!matches.length) {
+      drop.insertAdjacentHTML('beforeend', '<div class="dye-name-empty">No matches</div>');
+    } else {
+      matches.slice(0, 50).forEach(opt => {
+        const row = document.createElement('div');
+        row.className = 'dye-name-opt';
+        row.textContent = opt.label;
+        row.addEventListener('mousedown', (ev) => {
+          ev.preventDefault();
+          setValue(opt.label);
+          drop.classList.remove('open');
+          onPick(opt);
+        });
+        drop.appendChild(row);
+      });
+    }
+    drop.classList.add('open');
+  }
+
+  async function openDrop(query) {
+    if (!cache) { try { cache = await loadOptions(); } catch (e) { console.warn('filter options failed for', inputId, e); cache = []; } }
+    paintDrop(query);
+  }
+
+  // click as well as focus: once a pick lands, mousedown's preventDefault (needed so the
+  // pick registers before blur tears the drop down) keeps the input focused, so a second tap
+  // on an already-focused field fires no new focus event and would otherwise never reopen
+  // the drop -- the same reason dashboard.ts's own Barista/Drinker field and auto-fav-edit's
+  // combo both wire their open trigger to click rather than relying on focus alone.
+  // select() on open so the first keystroke replaces a landed pick instead of appending to
+  // it (which would filter on "<pick><char>" and match nothing).
+  input.addEventListener('focus', () => { input.select(); openDrop(''); });
+  input.addEventListener('click', () => { input.select(); openDrop(''); });
+  // Each keystroke re-filters the already-loaded list -- no refetch, cache is in hand.
+  input.addEventListener('input', () => openDrop(input.value));
+  input.addEventListener('blur', () => setTimeout(() => {
+    drop.classList.remove('open');
+    if (input.value !== picked) input.value = picked;   // typed-but-never-picked: undo it
+  }, 150));
+  // Clears just this field, independent of the popup's own "Clear filters" (everything).
+  if (xBtn) xBtn.addEventListener('click', () => {
+    setValue('');
+    drop.classList.remove('open');
+    if (onClear) onClear();
+  });
+
+  return {
+    clear() { setValue(''); drop.classList.remove('open'); },
+    invalidate() { cache = null; },
+  };
+}
+
+async function dsfBeanRecords() {
+  if (!dsfBeansCache) dsfBeansCache = await getBeans().catch(() => []);
+  return Array.isArray(dsfBeansCache) ? dsfBeansCache : (dsfBeansCache.items || []);
+}
+
+// Same shape as dsfBuildFilter, minus one field -- so that field's own dropdown (and the
+// facet lookup below) sees what the *other* active picks allow, not its own current value.
+function dsfBuildFilterExcluding(excludeField) {
+  const f = {};
+  if (dsfSearchText) f.search = dsfSearchText;
+  DSF_FIELDS.forEach(([field]) => {
+    if (field === excludeField || !dsfSelection[field]) return;
+    Object.assign(f, dsfSelection[field].param);
+  });
+  return f;
+}
+
+// null while no other filter is active -- the four option lists below then stay the full
+// library, same as before this existed. Once something else is picked, this is what makes
+// them shrink to combinations shots actually have. Capped at the bridge's own limit clamp
+// (shots_handler.dart: limit.clamp(1, 100)) rather than paged to the real total -- a dropdown
+// doesn't need to be exact past a hundred matches.
+async function dsfMatchingFacets(excludeField) {
+  const filter = dsfBuildFilterExcluding(excludeField);
+  if (!Object.keys(filter).length) return null;
+  const opts = Object.assign({ limit: 100, order: 'desc' }, filter);
+  const res = await getShots(opts).catch(() => null);
+  const items = (res && res.items) ? res.items : (Array.isArray(res) ? res : []);
+  return items.map(s => {
+    const ctx = (s && s.workflow && s.workflow.context) || {};
+    const profile = (s && s.workflow && s.workflow.profile) || {};
+    return { coffeeName: ctx.coffeeName, coffeeRoaster: ctx.coffeeRoaster, grinderId: ctx.grinderId, profileTitle: profile.title };
+  });
+}
+
+// Filtering by beanId (not coffeeName) matches every batch ever linked to the bean, archived
+// included, so a later bean rename doesn't quietly break the filter -- same reasoning the
+// bridge docs give for beanId over coffeeName (rea_restapi.yml /api/v1/shots).
+async function dsfBeanOptions() {
+  const beans = await dsfBeanRecords();
+  const facets = await dsfMatchingFacets('bean');
+  const seen = facets && new Set(facets.map(f => (f.coffeeRoaster || '') + '\u0000' + (f.coffeeName || '')));
+  return beans.filter(b => b && (b.name || b.roaster))
+    .filter(b => !seen || seen.has((b.roaster || '') + '\u0000' + (b.name || '')))
+    .map(b => ({
+      label: [b.roaster, b.name].filter(Boolean).join(' ') || b.name || b.roaster,
+      param: { beanId: b.id },
+    }));
+}
+
+// No roaster entity exists (it's a plain string on Bean -- see pages/roasters.ts, which
+// derives its own list the same way), so this can only filter by the coffeeRoaster string.
+async function dsfRoasterOptions() {
+  const beans = await dsfBeanRecords();
+  const facets = await dsfMatchingFacets('roaster');
+  const seen = facets && new Set(facets.map(f => f.coffeeRoaster).filter(Boolean));
+  const roasters = new Set();
+  beans.forEach(b => { if (b && b.roaster && (!seen || seen.has(b.roaster))) roasters.add(b.roaster); });
+  return [...roasters].map(r => ({ label: r, param: { coffeeRoaster: r } }));
+}
+
+async function dsfGrinderOptions() {
+  const facets = await dsfMatchingFacets('grinder');
+  const seen = facets && new Set(facets.map(f => f.grinderId).filter(Boolean));
+  return (await dsfGrinderRecords()).filter(g => g && (g.model || g.name))
+    .filter(g => !seen || seen.has(g.id))
+    .map(g => ({ label: g.model || g.name, param: { grinderId: g.id } }));
+}
+
+// GET /api/v1/shots only filters profiles by title (no id), so that's what ships.
+async function dsfProfileOptions() {
+  if (!dsfProfilesCache) {
+    try {
+      const fresh = await getProfiles({ includeHidden: true });
+      dsfProfilesCache = Array.isArray(fresh) ? fresh : (fresh && fresh.items ? fresh.items : []);
+    } catch (e) { console.warn('Failed to load profiles for the shot filter:', e); dsfProfilesCache = []; }
+  }
+  const facets = await dsfMatchingFacets('profile');
+  const seen = facets && new Set(facets.map(f => f.profileTitle).filter(Boolean));
+  return dsfProfilesCache.map(p => {
+    const title = p && ((p.profile && p.profile.title) || p.title || p.name);
+    return title && (!seen || seen.has(title)) ? { label: title, param: { profileTitle: title } } : null;
+  }).filter(Boolean);
+}
+
+// 'rating' has no loadOptions -- it's wired by setupShotRatingFilter below, not
+// setupFilterCombo, but still rides the same dsfSelection/dsfFieldHandles slots so
+// dsfBuildFilter/updateShotFilterBadge/clearShotFilters pick it up for free.
+const DSF_FIELDS = [
+  ['bean', dsfBeanOptions],
+  ['roaster', dsfRoasterOptions],
+  ['grinder', dsfGrinderOptions],
+  ['profile', dsfProfileOptions],
+  ['rating', null],
+];
+
+// Pure on purpose (searchText passed in, not read off dsfSearchText) -- see
+// test/dashboard-shot-filter.test.mjs, which extracts and runs this function on its own.
+function dsfBuildFilter(searchText) {
+  const f = {};
+  if (searchText) f.search = searchText;
+  DSF_FIELDS.forEach(([field]) => { if (dsfSelection[field]) Object.assign(f, dsfSelection[field].param); });
+  return Object.keys(f).length ? f : null;
+}
+
+function updateShotFilterBadge() {
+  const active = !!dsfSearchText || DSF_FIELDS.some(([field]) => dsfSelection[field]);
+  const dot = document.getElementById('dye-search-badge-dot');
+  const clearBtn = document.getElementById('dye-shot-filter-clear');
+  if (dot) dot.classList.toggle('hidden', !active);
+  if (clearBtn) clearBtn.classList.toggle('hidden', !active);
+}
+
+
+// reapply=false: just reset the UI/state because another filter mechanism (Same Beans) is
+// about to replace the whole picture and will call loadShots itself.
+function clearShotFilters(reapply) {
+  dsfSearchText = '';
+  const input = document.getElementById('dye-search-input');
+  if (input) input.value = '';
+  const xBtn = document.getElementById('dye-search-input-x');
+  if (xBtn) xBtn.classList.add('hidden');
+  const countEl = document.getElementById('dye-search-count');
+  if (countEl) countEl.textContent = '';
+  DSF_FIELDS.forEach(([field]) => {
+    dsfSelection[field] = null;
+    const h = dsfFieldHandles[field];
+    if (h) { h.clear(); if (h.invalidate) h.invalidate(); }
+  });
+  updateShotFilterBadge();
+  if (reapply) applyShotFilters().catch(e => console.warn(e));
+}
+
+// "N stars & up": clicking the already-active star count clears back to "any rating",
+// same toggle-off feel as Same Beans. minEnjoyment is inclusive on the bridge
+// (enjoyment >= value), so starsToEnjoyment(n) is exactly the threshold "n stars & up" means.
+function setupShotRatingFilter() {
+  const container = document.getElementById('dye-filter-rating');
+  const label = document.getElementById('dye-filter-rating-label');
+  if (!container) return { clear() {} };
+  let active = 0;
+
+  function paint() {
+    container.querySelectorAll('.dye-filter-star').forEach(star => {
+      const idx = parseInt(star.getAttribute('data-index'));
+      if (idx <= active) { star.setAttribute('fill', 'var(--mimoja-blue)'); star.setAttribute('stroke', 'var(--mimoja-blue)'); }
+      else { star.setAttribute('fill', 'none'); star.setAttribute('stroke', 'var(--profile-button-outline-color)'); }
+    });
+    if (label) label.textContent = active ? (active + '★ & up') : '';
+  }
+
+  container.querySelectorAll('.dye-filter-star').forEach(star => {
+    star.addEventListener('click', () => {
+      const idx = parseInt(star.getAttribute('data-index'));
+      active = active === idx ? 0 : idx;
+      paint();
+      dsfSelection.rating = active ? { label: active + '★ & up', param: { minEnjoyment: starsToEnjoyment(active) } } : null;
+      applyShotFilters().catch(e => console.warn(e));
+    });
+  });
+
+  return { clear() { active = 0; paint(); } };
+}
+
+function setupShotFilterFields() {
+  const clearBtn = document.getElementById('dye-shot-filter-clear');
+  dsfFieldHandles.rating = setupShotRatingFilter();
+
+  DSF_FIELDS.forEach(([field, loadOptions]) => {
+    if (!loadOptions) return;
+    dsfFieldHandles[field] = setupFilterCombo(
+      'dye-filter-' + field + '-input', 'dye-filter-' + field + '-drop', loadOptions,
+      (opt) => { dsfSelection[field] = opt; applyShotFilters().catch(e => console.warn(e)); },
+      () => { dsfSelection[field] = null; applyShotFilters().catch(e => console.warn(e)); },
+    );
+  });
+
+  if (clearBtn) clearBtn.addEventListener('click', () => clearShotFilters(true));
+}
+
+// The page defines onShotFilter(filter): reload its shot list for filter (null = no filter)
+// and redraw. Everything else about the popup lives here.
+async function applyShotFilters() {
+  // The pick that just landed changes what every OTHER dropdown's facet query returns, so
+  // their cached option lists (set in setupFilterCombo) are stale the moment this runs.
+  DSF_FIELDS.forEach(([field]) => { const h = dsfFieldHandles[field]; if (h && h.invalidate) h.invalidate(); });
+  await onShotFilter(dsfBuildFilter(dsfSearchText));
+  updateShotFilterBadge();
 }
 `;
 	//#endregion
@@ -6666,28 +7969,6 @@ function shotWeights(shot) {
   .dye-dash-dropdown-item-danger:hover { background: rgba(229,57,53,0.85); }
   /* No page designed for this yet — show it as unavailable rather than silently inert. */
   .dye-dash-dropdown-item-disabled { opacity: 0.4; cursor: default; pointer-events: none; }
-  /* Inline Barista / Drinker editors. Dropdown matches the auto-fav-edit combo style. */
-  .dye-name-combo { position: relative; }
-  .dye-name-input {
-    font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
-    color: var(--text-primary); background: var(--box-color);
-    border: 2px solid var(--mimoja-blue); border-radius: 8px;
-    padding: 0 12px; height: 44px; width: 240px; outline: none;
-  }
-  .dye-name-drop {
-    display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
-    min-width: 260px; max-height: 320px; overflow-y: auto;
-    background: var(--box-color); border: 1px solid var(--profile-button-outline-color);
-    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  }
-  .dye-name-drop.open { display: block; }
-  .dye-name-opt {
-    padding: 14px 18px; font-size: 22px; color: var(--text-primary); cursor: pointer;
-    border-bottom: 1px solid var(--profile-button-outline-color);
-  }
-  .dye-name-opt:last-child { border-bottom: none; }
-  .dye-name-opt:hover { background: var(--bgmain-color); }
-  .dye-name-empty { padding: 14px 18px; font-size: 20px; color: var(--text-primary-disabled); }
 
   .dye-grinder-tab {
     font-family: 'Inter', sans-serif;
@@ -6801,17 +8082,6 @@ function shotWeights(shot) {
   }
   .viz-logged-in-user { font-weight: 700; color: var(--mimoja-blue); }
 `;
-	function shotFilterFieldHtml(field, label) {
-		return `<div>
-    <div class="text-[var(--low-contrast-white)] text-[18px] mb-[6px]">${label}</div>
-    <div class="dye-name-combo">
-      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" autocomplete="off" placeholder="Any ${label.toLowerCase()}">
-      <!-- Clears just this field -- shown only once it holds a pick, see setupFilterCombo. -->
-      <button id="dye-filter-${field}-x" class="hidden" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:22px;line-height:1;cursor:pointer">×</button>
-      <div id="dye-filter-${field}-drop" class="dye-name-drop"></div>
-    </div>
-  </div>`;
-	}
 	function buildContent$3() {
 		return `
 <div id="dye-dash-root" class="bg-[var(--bgmain-color)] overflow-hidden flex-grow flex flex-col relative font-['Inter',sans-serif]">
@@ -6852,47 +8122,7 @@ function shotWeights(shot) {
           </div>
         </div>
 
-        <!-- Search popup: free text plus Bean / Roaster / Grinder / Profile, all composing
-             together (the bridge ANDs every GET /api/v1/shots param, search included -- see
-             reaprime shot_dao.dart getShotsPaginated). Absolute so it overlays the shot review
-             below rather than pushing it down; its parent just needs 'relative' for the anchor. -->
-        <div id="dye-search-popup" class="hidden absolute top-[122px] left-[38px] right-[38px] z-[45] bg-[var(--card-bg)] border border-[var(--profile-button-outline-color)] rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] px-[24px] py-[20px] flex flex-col gap-[18px]">
-          <div class="flex items-center gap-[16px]">
-            <div class="relative flex-1 min-w-0">
-              <input id="dye-search-input" type="text" autocomplete="off" spellcheck="false"
-                placeholder="Coffee, roaster, profile, grinder, notes…"
-                class="w-full h-[54px] pl-[24px] pr-[44px] rounded-[23px] border-2 border-[var(--mimoja-blue)] bg-transparent text-[var(--text-primary)] text-[24px] outline-none">
-              <!-- Clears just the free-text search -- shown only once something is typed. -->
-              <button id="dye-search-input-x" class="hidden" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:24px;line-height:1;cursor:pointer">×</button>
-            </div>
-            <span id="dye-search-count" class="text-[var(--low-contrast-white)] text-[21px] whitespace-nowrap shrink-0"></span>
-          </div>
-          <div class="grid grid-cols-2 gap-x-[24px] gap-y-[18px]">
-            ${shotFilterFieldHtml("bean", "Bean")}
-            ${shotFilterFieldHtml("roaster", "Roaster")}
-            ${shotFilterFieldHtml("grinder", "Grinder")}
-            ${shotFilterFieldHtml("profile", "Profile")}
-          </div>
-          <div class="flex items-center gap-[16px]">
-            <span class="text-[var(--low-contrast-white)] text-[18px]">Rating</span>
-            <!-- "N stars & up". A distinct id/class from the Last Shot rating widget's
-                 #dye-star-rating .dye-star -- sharing either would also wire this up to save
-                 a rating onto the displayed shot, which is not what picking a filter means. -->
-            <div id="dye-filter-rating" class="flex items-center gap-[4px]">
-              ${[
-			1,
-			2,
-			3,
-			4,
-			5
-		].map((i) => `<svg class="dye-filter-star cursor-pointer" data-index="${i}" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join("")}
-            </div>
-            <span id="dye-filter-rating-label" class="text-[var(--low-contrast-white)] text-[16px]"></span>
-          </div>
-          <div class="flex justify-end">
-            <button id="dye-shot-filter-clear" class="hidden text-[var(--mimoja-blue)] text-[20px] font-semibold cursor-pointer">Clear filters</button>
-          </div>
-        </div>
+        ${shotSearchPopupHtml("top-[122px] left-[38px] right-[38px]")}
 
         <div class="h-[2px] bg-[var(--profile-button-outline-color)] shrink-0"></div>
         <!-- Grows into the column's spare height instead of leaving a void at the bottom;
@@ -7628,14 +8858,6 @@ let shotRenderToken = 0;
 // prefetch the shot they are heading towards, so the next tap has its chart already.
 let shotStepDir = 0;
 
-// Search popup: free text plus Bean / Roaster / Grinder / Profile. field -> the picked
-// {id, label, param} option, or absent/null when that field is clear. Prefixed dsf*, not
-// shotFilter*: shot-paging.ts's own top-level shotFilter already owns that name in this
-// shared scope.
-let dsfSearchText = '';
-let dsfSelection = {};
-let dsfBeansCache = null;   // getBeans(), shared by the bean and roaster fields
-let dsfFieldHandles = {};   // field -> {clear()} from setupFilterCombo
 
 // Warm the next shot in the direction of travel. Fire and forget: it only fills in
 // measurements, never touches the DOM, and merges by id so a shifting window is harmless.
@@ -7797,55 +9019,6 @@ function setupStarRating() {
   });
 }
 
-// Free text and the picker fields below all compose into one bridge query (the handler ANDs
-// every GET /api/v1/shots param, search included), so typing a name and picking a grinder
-// together narrows further rather than one replacing the other. Same Beans stays a separate
-// one-tap shortcut outside the popup -- see setupShotNavigation -- and still resets this.
-function closeShotSearchPopup() {
-  const popup = document.getElementById('dye-search-popup');
-  if (popup) popup.classList.add('hidden');
-}
-
-function setupShotSearch() {
-  const btn = document.getElementById('dye-search-btn');
-  const popup = document.getElementById('dye-search-popup');
-  const input = document.getElementById('dye-search-input');
-  const xBtn = document.getElementById('dye-search-input-x');
-  if (!btn || !popup || !input) return;
-  let timer = null;
-
-  btn.addEventListener('click', () => {
-    popup.classList.toggle('hidden');
-    if (!popup.classList.contains('hidden')) input.focus();
-  });
-
-  input.addEventListener('input', () => {
-    if (xBtn) xBtn.classList.toggle('hidden', !input.value);
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      dsfSearchText = input.value.trim();
-      applyShotFilters().catch(e => console.warn(e));
-    }, 350);
-  });
-
-  // Clears just the free text, independent of the popup's own "Clear filters" (everything).
-  if (xBtn) xBtn.addEventListener('click', () => {
-    clearTimeout(timer);
-    input.value = '';
-    xBtn.classList.add('hidden');
-    dsfSearchText = '';
-    applyShotFilters().catch(e => console.warn(e));
-  });
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      clearTimeout(timer);
-      dsfSearchText = input.value.trim();
-      applyShotFilters().catch(e => console.warn(e));
-    }
-    if (e.key === 'Escape') { clearTimeout(timer); closeShotSearchPopup(); }
-  });
-}
 
 function setupShotNavigation() {
   const prevBtn = document.getElementById('dye-prev-shot-btn');
@@ -7891,271 +9064,10 @@ function setupShotNavigation() {
   });
 }
 
-// Type-to-filter combobox for the shot filter drawer: tap to browse the full list, or type
-// to narrow it. Mousedown-select so the pick lands before blur closes the drop (see
-// AI_UI_NOTES.md's combo pattern). Returns a handle to reset the field from outside.
-function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
-  const input = document.getElementById(inputId);
-  const drop = document.getElementById(dropId);
-  const xBtn = document.getElementById(inputId.replace(/-input$/, '-x'));
-  if (!input || !drop) return { clear() {} };
-  let cache = null;
-  // The label of the pick that landed. The box doubles as the query field, so typing and
-  // then tapping away has to put the pick's own text back -- the filter state never changed.
-  let picked = '';
-
-  function setValue(value) {
-    picked = value;
-    input.value = value;
-    if (xBtn) xBtn.classList.toggle('hidden', !value);
-  }
-
-  // Substring, case-insensitive, on the same label the row shows -- the bean labels are
-  // "<roaster> <name>", so typing either half narrows to it.
-  function paintDrop(query) {
-    const q = (query || '').trim().toLowerCase();
-    const matches = q ? cache.filter(o => o.label.toLowerCase().includes(q)) : cache;
-    drop.innerHTML = '';
-    if (!matches.length) {
-      drop.insertAdjacentHTML('beforeend', '<div class="dye-name-empty">No matches</div>');
-    } else {
-      matches.slice(0, 50).forEach(opt => {
-        const row = document.createElement('div');
-        row.className = 'dye-name-opt';
-        row.textContent = opt.label;
-        row.addEventListener('mousedown', (ev) => {
-          ev.preventDefault();
-          setValue(opt.label);
-          drop.classList.remove('open');
-          onPick(opt);
-        });
-        drop.appendChild(row);
-      });
-    }
-    drop.classList.add('open');
-  }
-
-  async function openDrop(query) {
-    if (!cache) { try { cache = await loadOptions(); } catch (e) { console.warn('filter options failed for', inputId, e); cache = []; } }
-    paintDrop(query);
-  }
-
-  // click as well as focus: once a pick lands, mousedown's preventDefault (needed so the
-  // pick registers before blur tears the drop down) keeps the input focused, so a second tap
-  // on an already-focused field fires no new focus event and would otherwise never reopen
-  // the drop -- the same reason dashboard.ts's own Barista/Drinker field and auto-fav-edit's
-  // combo both wire their open trigger to click rather than relying on focus alone.
-  // select() on open so the first keystroke replaces a landed pick instead of appending to
-  // it (which would filter on "<pick><char>" and match nothing).
-  input.addEventListener('focus', () => { input.select(); openDrop(''); });
-  input.addEventListener('click', () => { input.select(); openDrop(''); });
-  // Each keystroke re-filters the already-loaded list -- no refetch, cache is in hand.
-  input.addEventListener('input', () => openDrop(input.value));
-  input.addEventListener('blur', () => setTimeout(() => {
-    drop.classList.remove('open');
-    if (input.value !== picked) input.value = picked;   // typed-but-never-picked: undo it
-  }, 150));
-  // Clears just this field, independent of the popup's own "Clear filters" (everything).
-  if (xBtn) xBtn.addEventListener('click', () => {
-    setValue('');
-    drop.classList.remove('open');
-    if (onClear) onClear();
-  });
-
-  return {
-    clear() { setValue(''); drop.classList.remove('open'); },
-    invalidate() { cache = null; },
-  };
-}
-
-async function dsfBeanRecords() {
-  if (!dsfBeansCache) dsfBeansCache = await getBeans().catch(() => []);
-  return Array.isArray(dsfBeansCache) ? dsfBeansCache : (dsfBeansCache.items || []);
-}
-
-// Same shape as dsfBuildFilter, minus one field -- so that field's own dropdown (and the
-// facet lookup below) sees what the *other* active picks allow, not its own current value.
-function dsfBuildFilterExcluding(excludeField) {
-  const f = {};
-  if (dsfSearchText) f.search = dsfSearchText;
-  DSF_FIELDS.forEach(([field]) => {
-    if (field === excludeField || !dsfSelection[field]) return;
-    Object.assign(f, dsfSelection[field].param);
-  });
-  return f;
-}
-
-// null while no other filter is active -- the four option lists below then stay the full
-// library, same as before this existed. Once something else is picked, this is what makes
-// them shrink to combinations shots actually have. Capped at the bridge's own limit clamp
-// (shots_handler.dart: limit.clamp(1, 100)) rather than paged to the real total -- a dropdown
-// doesn't need to be exact past a hundred matches.
-async function dsfMatchingFacets(excludeField) {
-  const filter = dsfBuildFilterExcluding(excludeField);
-  if (!Object.keys(filter).length) return null;
-  const opts = Object.assign({ limit: 100, order: 'desc' }, filter);
-  const res = await getShots(opts).catch(() => null);
-  const items = (res && res.items) ? res.items : (Array.isArray(res) ? res : []);
-  return items.map(s => {
-    const ctx = (s && s.workflow && s.workflow.context) || {};
-    const profile = (s && s.workflow && s.workflow.profile) || {};
-    return { coffeeName: ctx.coffeeName, coffeeRoaster: ctx.coffeeRoaster, grinderId: ctx.grinderId, profileTitle: profile.title };
-  });
-}
-
-// Filtering by beanId (not coffeeName) matches every batch ever linked to the bean, archived
-// included, so a later bean rename doesn't quietly break the filter -- same reasoning the
-// bridge docs give for beanId over coffeeName (rea_restapi.yml /api/v1/shots).
-async function dsfBeanOptions() {
-  const beans = await dsfBeanRecords();
-  const facets = await dsfMatchingFacets('bean');
-  const seen = facets && new Set(facets.map(f => (f.coffeeRoaster || '') + '\u0000' + (f.coffeeName || '')));
-  return beans.filter(b => b && (b.name || b.roaster))
-    .filter(b => !seen || seen.has((b.roaster || '') + '\u0000' + (b.name || '')))
-    .map(b => ({
-      label: [b.roaster, b.name].filter(Boolean).join(' ') || b.name || b.roaster,
-      param: { beanId: b.id },
-    }));
-}
-
-// No roaster entity exists (it's a plain string on Bean -- see pages/roasters.ts, which
-// derives its own list the same way), so this can only filter by the coffeeRoaster string.
-async function dsfRoasterOptions() {
-  const beans = await dsfBeanRecords();
-  const facets = await dsfMatchingFacets('roaster');
-  const seen = facets && new Set(facets.map(f => f.coffeeRoaster).filter(Boolean));
-  const roasters = new Set();
-  beans.forEach(b => { if (b && b.roaster && (!seen || seen.has(b.roaster))) roasters.add(b.roaster); });
-  return [...roasters].map(r => ({ label: r, param: { coffeeRoaster: r } }));
-}
-
-async function dsfGrinderOptions() {
-  const facets = await dsfMatchingFacets('grinder');
-  const seen = facets && new Set(facets.map(f => f.grinderId).filter(Boolean));
-  return (grinders || []).filter(g => g && (g.model || g.name))
-    .filter(g => !seen || seen.has(g.id))
-    .map(g => ({ label: g.model || g.name, param: { grinderId: g.id } }));
-}
-
-// profiles is resolveFullProfile's own lazy cache (pages/dashboard.ts) -- reused here rather
-// than a second one, since both just want the library list and either caller can fill it
-// first. GET /api/v1/shots only filters profiles by title (no id), so that's what ships.
-async function dsfProfileOptions() {
-  if (!profiles.length) {
-    try {
-      const fresh = await getProfiles({ includeHidden: true });
-      profiles = Array.isArray(fresh) ? fresh : (fresh && fresh.items ? fresh.items : []);
-    } catch (e) { console.warn('Failed to load profiles for the shot filter:', e); }
-  }
-  const facets = await dsfMatchingFacets('profile');
-  const seen = facets && new Set(facets.map(f => f.profileTitle).filter(Boolean));
-  return profiles.map(p => {
-    const title = p && ((p.profile && p.profile.title) || p.title || p.name);
-    return title && (!seen || seen.has(title)) ? { label: title, param: { profileTitle: title } } : null;
-  }).filter(Boolean);
-}
-
-// 'rating' has no loadOptions -- it's wired by setupShotRatingFilter below, not
-// setupFilterCombo, but still rides the same dsfSelection/dsfFieldHandles slots so
-// dsfBuildFilter/updateShotFilterBadge/clearShotFilters pick it up for free.
-const DSF_FIELDS = [
-  ['bean', dsfBeanOptions],
-  ['roaster', dsfRoasterOptions],
-  ['grinder', dsfGrinderOptions],
-  ['profile', dsfProfileOptions],
-  ['rating', null],
-];
-
-// Pure on purpose (searchText passed in, not read off dsfSearchText) -- see
-// test/dashboard-shot-filter.test.mjs, which extracts and runs this function on its own.
-function dsfBuildFilter(searchText) {
-  const f = {};
-  if (searchText) f.search = searchText;
-  DSF_FIELDS.forEach(([field]) => { if (dsfSelection[field]) Object.assign(f, dsfSelection[field].param); });
-  return Object.keys(f).length ? f : null;
-}
-
-function updateShotFilterBadge() {
-  const active = !!dsfSearchText || DSF_FIELDS.some(([field]) => dsfSelection[field]);
-  const dot = document.getElementById('dye-search-badge-dot');
-  const clearBtn = document.getElementById('dye-shot-filter-clear');
-  if (dot) dot.classList.toggle('hidden', !active);
-  if (clearBtn) clearBtn.classList.toggle('hidden', !active);
-}
-
-async function applyShotFilters() {
-  // The pick that just landed changes what every OTHER dropdown's facet query returns, so
-  // their cached option lists (set in setupFilterCombo) are stale the moment this runs.
-  DSF_FIELDS.forEach(([field]) => { const h = dsfFieldHandles[field]; if (h && h.invalidate) h.invalidate(); });
-  await loadShots(dsfBuildFilter(dsfSearchText));
+// shot-search.ts's hook: the popup's filter (null = none) becomes the shot window on the left.
+async function onShotFilter(filter) {
+  await loadShots(filter);
   renderLastShot().catch(e => console.warn(e));
-  updateShotFilterBadge();
-}
-
-// reapply=false: just reset the UI/state because another filter mechanism (Same Beans) is
-// about to replace the whole picture and will call loadShots itself.
-function clearShotFilters(reapply) {
-  dsfSearchText = '';
-  const input = document.getElementById('dye-search-input');
-  if (input) input.value = '';
-  const xBtn = document.getElementById('dye-search-input-x');
-  if (xBtn) xBtn.classList.add('hidden');
-  const countEl = document.getElementById('dye-search-count');
-  if (countEl) countEl.textContent = '';
-  DSF_FIELDS.forEach(([field]) => {
-    dsfSelection[field] = null;
-    const h = dsfFieldHandles[field];
-    if (h) { h.clear(); if (h.invalidate) h.invalidate(); }
-  });
-  updateShotFilterBadge();
-  if (reapply) applyShotFilters().catch(e => console.warn(e));
-}
-
-// "N stars & up": clicking the already-active star count clears back to "any rating",
-// same toggle-off feel as Same Beans. minEnjoyment is inclusive on the bridge
-// (enjoyment >= value), so starsToEnjoyment(n) is exactly the threshold "n stars & up" means.
-function setupShotRatingFilter() {
-  const container = document.getElementById('dye-filter-rating');
-  const label = document.getElementById('dye-filter-rating-label');
-  if (!container) return { clear() {} };
-  let active = 0;
-
-  function paint() {
-    container.querySelectorAll('.dye-filter-star').forEach(star => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      if (idx <= active) { star.setAttribute('fill', 'var(--mimoja-blue)'); star.setAttribute('stroke', 'var(--mimoja-blue)'); }
-      else { star.setAttribute('fill', 'none'); star.setAttribute('stroke', 'var(--profile-button-outline-color)'); }
-    });
-    if (label) label.textContent = active ? (active + '★ & up') : '';
-  }
-
-  container.querySelectorAll('.dye-filter-star').forEach(star => {
-    star.addEventListener('click', () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      active = active === idx ? 0 : idx;
-      paint();
-      dsfSelection.rating = active ? { label: active + '★ & up', param: { minEnjoyment: starsToEnjoyment(active) } } : null;
-      applyShotFilters().catch(e => console.warn(e));
-    });
-  });
-
-  return { clear() { active = 0; paint(); } };
-}
-
-function setupShotFilterFields() {
-  const clearBtn = document.getElementById('dye-shot-filter-clear');
-  dsfFieldHandles.rating = setupShotRatingFilter();
-
-  DSF_FIELDS.forEach(([field, loadOptions]) => {
-    if (!loadOptions) return;
-    dsfFieldHandles[field] = setupFilterCombo(
-      'dye-filter-' + field + '-input', 'dye-filter-' + field + '-drop', loadOptions,
-      (opt) => { dsfSelection[field] = opt; applyShotFilters().catch(e => console.warn(e)); },
-      () => { dsfSelection[field] = null; applyShotFilters().catch(e => console.warn(e)); },
-    );
-  });
-
-  if (clearBtn) clearBtn.addEventListener('click', () => clearShotFilters(true));
 }
 
 function setupDropdownToggle(btnId, dropdownId) {
@@ -8218,7 +9130,7 @@ function renderNextShot() {
   if (beanNameEl) beanNameEl.textContent = coffeeName || '— Select Beans';
   if (roastInfoEl) {
     if (coffeeRoaster || roastDate) {
-      let info = coffeeRoaster ? 'Roasted by ' + coffeeRoaster : '';
+      let info = '';
       if (roastDate) {
         const rd = new Date(roastDate);
         // roastDate is always a date-only input round-tripped through toISOString(), a
@@ -8228,9 +9140,19 @@ function renderNextShot() {
         const diffDays = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
           Date.UTC(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate())) / 86400000);
         const dateStr = rd.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
-        info += info ? ' on ' + dateStr + ' (' + diffDays + ' days off-roast)' : dateStr + ' (' + diffDays + ' days off-roast)';
+        info = (coffeeRoaster ? ' on ' : '') + dateStr + ' (' + diffDays + ' days off-roast)';
       }
-      roastInfoEl.textContent = info;
+      // The roaster's name is its own link (setupBeanCard): blue, and built as a node so the
+      // name is text, never markup.
+      roastInfoEl.textContent = '';
+      if (coffeeRoaster) {
+        const link = document.createElement('span');
+        link.id = 'dye-bean-roaster-link';
+        link.className = 'text-[var(--mimoja-blue)] font-semibold cursor-pointer';
+        link.textContent = coffeeRoaster;
+        roastInfoEl.append('Roasted by ', link);
+      }
+      if (info) roastInfoEl.append(info);
     } else { roastInfoEl.textContent = ''; }
   }
 
@@ -8823,6 +9745,26 @@ function refreshRecentsFromHistory() {
     .catch(e => console.warn('Could not refresh recent auto-favourites:', e));
 }
 
+// Export Shot opens Streamline's own share page (share.html: shot JSON, graph PNG, profile JSON),
+// the page its shot history's "Download this shot" opens. Decaid's web view cannot download, so
+// inside it the page is opened at 127.0.0.1, which Decaid hands to the system browser
+// (skin_view.dart classifySkinNavigation); port 3000 redirects to wherever the skin is served,
+// path and query kept. In a plain browser it opens in a new tab.
+// ponytail: no QR code for a phone, as Streamline's dialog has; add it if barista asks.
+function setupExportShot() {
+  const btn = document.getElementById('dye-export-shot');
+  const dropdown = document.getElementById('dye-edit-shot-dropdown');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (dropdown) dropdown.classList.remove('open');
+    const shot = shots[currentShotIndex];
+    if (!shot) return;
+    const path = '/share.html?shot=' + encodeURIComponent(shot.id);
+    if (window.__DECENT_HOST__) window.location.assign('http://127.0.0.1:3000' + path);
+    else window.open('http://' + location.hostname + ':3000' + path, '_blank');
+  });
+}
+
 function setupDeleteShot() {
   const deleteBtn = document.getElementById('dye-delete-shot');
   const dropdown = document.getElementById('dye-edit-shot-dropdown');
@@ -8831,7 +9773,7 @@ function setupDeleteShot() {
     if (dropdown) dropdown.classList.remove('open');
     const shot = shots[currentShotIndex];
     if (!shot) return;
-    if (!confirm('Delete this shot? This cannot be undone.')) return;
+    if (!await dyeConfirm('This cannot be undone.', { title: 'Delete this shot?', confirmText: 'DELETE', danger: true })) return;
     try {
       // Against the seed alone, removing the shot would empty shots while shotsTotal still
       // counted the rest, and the panel would read "No shots recorded" with history intact.
@@ -8850,7 +9792,17 @@ function setupDeleteShot() {
 function setupBeanCard() {
   const card = document.getElementById('dye-bean-card');
   if (!card) return;
-  card.addEventListener('click', () => { window.location.href = 'bean-picker'; });
+  // The roaster name inside the card goes roaster-first instead: pick a roaster, then one of
+  // its coffees (roasters ?next=beans -> bean-picker ?roaster=), which sets coffee, roaster and
+  // bag together. Delegated: renderNextShot rebuilds the span on every render.
+  card.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest && e.target.closest('#dye-bean-roaster-link');
+    if (link) {
+      window.location.href = 'roasters?next=beans&roaster=' + encodeURIComponent(link.textContent || '');
+      return;
+    }
+    window.location.href = 'bean-picker';
+  });
 }
 
 // The Last Shot column's Beans and Grinder readouts open the same two pages the Next Shot
@@ -9109,6 +10061,7 @@ function wireDashboardControls() {
   setupVisualizerModal();
   checkVisualizerLoggedIn().catch(e => console.warn(e));
   setupDeleteShot();
+  setupExportShot();
   setupDoseControls();
   setupBeanCard();
   setupLastShotLinks();
@@ -9272,9 +10225,11 @@ window.addEventListener('pageshow', async function(e) {
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Dashboard", buildContent$3(), styles$6, [
+			body: devPageShell("Dashboard", buildContent$3(), styles$6 + dyeConfirmCss + shotSearchCss, [
 				devApiScript,
+				dyeConfirmScript,
 				shotPagingScript,
+				shotSearchScript,
 				chartScript,
 				cardLongPressScript,
 				grinderLimitsScript,
@@ -9959,7 +10914,9 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 		const pencilSvg = lucideIcon("pencil", 26, "var(--text-primary-disabled)", 2);
 		const chevUpSvg = lucideIcon("chevron-up", 24, "var(--mimoja-blue)", 2.5);
 		return `
-<div class="bg-[var(--bgmain-color)] overflow-hidden flex flex-col font-['Inter',sans-serif]">
+<div class="relative bg-[var(--bgmain-color)] overflow-hidden flex flex-col font-['Inter',sans-serif]">
+  <!-- The dashboard's shot search (shot-search.ts), dropped under the header's search icon. -->
+  ${shotSearchPopupHtml("top-[118px] right-[38px] w-[900px]")}
 
   <!-- Header bar -->
   <div class="flex items-center justify-between px-[38px] h-[110px] shrink-0 bg-[var(--box-color)] border-b border-[var(--profile-button-outline-color)]">
@@ -9970,7 +10927,10 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
       <div id="es-shot-subtitle" class="text-[22px] font-normal text-[var(--text-primary)] mt-[4px]">—</div>
     </div>
     <div class="flex items-center gap-[27px]">
-      <button id="es-search-btn">${searchSvg}</button>
+      <button id="es-search-btn" class="relative">${searchSvg}
+        <!-- Dot shows while a search or filter is on, as on the dashboard. -->
+        <span id="dye-search-badge-dot" class="hidden absolute top-0 right-0 w-[12px] h-[12px] rounded-full bg-[var(--mimoja-blue)] border-2 border-[var(--box-color)]"></span>
+      </button>
       <!-- Figma 2345:2057: bare icons, 26px apart at canvas scale (x0.75), no outlined pill. -->
       <div class="flex items-center gap-[20px]">
         <button id="es-prev-btn" class="flex items-center justify-center w-[54px] h-[54px]">${prevSvg}</button>
@@ -10139,6 +11099,44 @@ let esGrinders = [];   // only for the grind stepper's highest setting
 let currentStarRating = 0;
 let allShots = [];
 let shotIndex = 0;
+// The unfiltered list while a search is on (allShots then holds the matches); null otherwise.
+let esBaseShots = null;
+
+// While searching, the popup's count is the only place the position among the matches shows.
+function updateSearchCount() {
+  const countEl = document.getElementById('dye-search-count');
+  if (!countEl) return;
+  if (!esBaseShots) { countEl.textContent = ''; return; }
+  countEl.textContent = allShots.length
+    ? (shotIndex + 1) + ' of ' + allShots.length + (allShots.length === 1 ? ' match' : ' matches')
+    : 'No matches';
+}
+
+// shot-search.ts's hook. A filter swaps allShots for the matches, newest first (the arrows then
+// step through them); null puts the unfiltered list back on the shot being edited. The shot on
+// screen keeps its unsaved edits either way.
+// ponytail: matches are capped at 100, the bridge's own page limit; page further if it matters.
+async function onShotFilter(filter) {
+  flushNameCombos();
+  const keep = s => (currentShot && s && s.id === currentShot.id ? currentShot : s);
+  if (!filter) {
+    if (!esBaseShots) return;
+    allShots = esBaseShots.map(keep);
+    esBaseShots = null;
+    const at = currentShot ? allShots.findIndex(s => s.id === currentShot.id) : -1;
+    if (at >= 0) shotIndex = at;
+    else if (currentShot) { allShots.push(currentShot); shotIndex = allShots.length - 1; }
+    updateSearchCount();
+    return;
+  }
+  const res = await getShots(Object.assign({ limit: 100, order: 'desc' }, filter)).catch(() => null);
+  const items = (res && res.items) ? res.items : (Array.isArray(res) ? res : []);
+  if (!esBaseShots) esBaseShots = allShots;
+  allShots = items.map(keep);
+  shotIndex = 0;
+  if (allShots.length) { renderShot(allShots[0]); loadFullShotAt(0); }
+  updateSearchCount();
+}
 
 function formatShotDate(ts) {
   const d = new Date(ts);
@@ -10422,6 +11420,8 @@ function openEquipmentDropdown() {
 // (+ index + a return flag) first; initEditShot rehydrates it and applies the picker's pick.
 function goToPicker(url) {
   try { sessionStorage.setItem('dye_editShotDraft', JSON.stringify(currentShot)); } catch (e) {}
+  // By id as well as index: during a search the index counts matches, not the list we reload.
+  if (currentShot && currentShot.id) sessionStorage.setItem('dye_editShotId', currentShot.id);
   sessionStorage.setItem('dye_editShotIdx', String(shotIndex));
   sessionStorage.setItem('dye_editShotReturn', '1');
   window.location.href = url;
@@ -10692,11 +11692,11 @@ function setupControls() {
   // the arrow is tapped would otherwise land on the shot paged TO, not the one it was typed on.
   document.getElementById('es-prev-btn')?.addEventListener('click', () => {
     flushNameCombos();
-    if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
+    if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); updateSearchCount(); }
   });
   document.getElementById('es-next-btn')?.addEventListener('click', () => {
     flushNameCombos();
-    if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
+    if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); updateSearchCount(); }
   });
 
   // Steppers
@@ -10846,7 +11846,11 @@ function setupControls() {
     rfDrop?.classList.remove('open');
   });
   document.getElementById('es-read-from-prev')?.addEventListener('click', () => {
-    const prev = allShots[shotIndex + 1]; // higher index = older shot
+    // The shot before this one in history, not the previous search match: read off the
+    // unfiltered list (higher index = older shot).
+    const base = esBaseShots || allShots;
+    const at = currentShot ? base.findIndex(s => s.id === currentShot.id) : -1;
+    const prev = at >= 0 ? base[at + 1] : null;
     if (prev) applyDialing(shotDialing(prev));
     rfDrop?.classList.remove('open');
   });
@@ -10866,7 +11870,7 @@ function setupControls() {
 
   document.getElementById('es-delete-btn')?.addEventListener('click', async () => {
     if (!currentShot) return;
-    if (!confirm('Delete this shot? This cannot be undone.')) return;
+    if (!await dyeConfirm('This cannot be undone.', { title: 'Delete this shot?', confirmText: 'DELETE', danger: true })) return;
     try {
       await deleteShot(currentShot.id);
       leaveEditShot();
@@ -10883,6 +11887,8 @@ function setupControls() {
 
 async function initEditShot() {
   setupControls();
+  setupShotSearch('es-search-btn');
+  setupShotFilterFields();
   getEquipment().then(list => { equipmentCache = list; }).catch(e => console.warn('Could not load equipment:', e));
   // ?shotId= comes from Streamline's shot-history panel, which is normally on another
   // origin and so cannot set our sessionStorage. The URL wins over the stored id (the DYE2
@@ -10930,7 +11936,8 @@ async function initEditShot() {
       // deleted meanwhile, or the deep-linked shot's fetch having failed), and an index past
       // the end would throw on the draft check below rather than just miss.
       const savedIdx = parseInt(sessionStorage.getItem('dye_editShotIdx') || '');
-      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < allShots.length) shotIndex = savedIdx;
+      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < allShots.length &&
+          (!storedId || allShots[savedIdx].id === storedId)) shotIndex = savedIdx;
     }
     if (allShots.length === 0) {
       set('es-shot-label', 'No shots');
@@ -10976,8 +11983,10 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Edit Shot", buildContent$2(), styles$4, [
+			body: devPageShell("Edit Shot", buildContent$2(), styles$4 + dyeConfirmCss + shotSearchCss, [
 				devApiScript,
+				dyeConfirmScript,
+				shotSearchScript,
 				grindStepScript,
 				pageScript$5
 			])
@@ -11048,727 +12057,6 @@ function resolveRoastDate(id, batches) {
   if (hit) return hit.roastDate || '';
   const latest = latestBatchPerBean(list)[id];
   return (latest && latest.roastDate) || '';
-}
-`;
-	//#endregion
-	//#region src/utils/recent-favs.ts
-	var SHOT_PAGE_LIMIT = 100;
-	var ABORTED_STOP_REASONS = new Set([
-		"error",
-		"disconnected",
-		"aborted",
-		"cancelled",
-		"canceled"
-	]);
-	var PRIOR = .6;
-	var PRIOR_WEIGHT = 2;
-	var HALF_LIFE_DAYS = 15;
-	var TAIL_DAYS = 120;
-	var DAY_MS = 864e5;
-	var STALE_DAYS = 60;
-	var INDEX_KEY = "shotIndex";
-	var INDEX_VERSION = 3;
-	function norm(v) {
-		return String(v == null ? "" : v).trim().toLowerCase();
-	}
-	function isExecutableRecordedProfile(profile) {
-		if (!profile) return false;
-		return (typeof profile.title === "string" ? profile.title.trim() : "").length > 0 && Array.isArray(profile.steps) && profile.steps.length > 0 && profile.tank_temperature != null && profile.target_volume_count_start != null;
-	}
-	/**
-	* The grouping key for a shot: bean (roaster+name, never the batch id) + profile title +
-	* grinder (id, else model). Returns null for a shot that should never form its own
-	* recent group — a cleaning/calibrate run, or one with no bean identity at all.
-	*
-	* Deliberately NOT keyed by beanBatchId (dye2#44): a fresh bag of the same coffee gets a
-	* new batch id every time, so keying on it gave every bag its own "recent" — dozens of
-	* near-identical rows differing only by date. Grouping by name instead means reopening a
-	* bag of a coffee already in the strip updates that one row (newest shot wins the
-	* representative, see runRefresh) rather than adding another.
-	*/
-	function recentGroupKey(shot) {
-		const skipped = ["cleaning", "calibrate"];
-		const norm = (v) => String(v == null ? "" : v).trim().toLowerCase();
-		const wf = shot && shot.workflow || {};
-		const ctx = wf.context || {};
-		const profile = wf.profile || {};
-		if (skipped.indexOf(profile.beverage_type) >= 0) return null;
-		if (!ctx.beanBatchId && !ctx.coffeeName) return null;
-		return [
-			"name:" + norm(ctx.coffeeRoaster) + "::" + norm(ctx.coffeeName),
-			"profile:" + norm(profile.title),
-			ctx.grinderId ? "gid:" + norm(ctx.grinderId) : "gmodel:" + norm(ctx.grinderModel)
-		].join("|");
-	}
-	/**
-	* Can this shotUpdated patch change a recent? The workflow (recentGroupKey, the recorded
-	* profile), the rpm annotation (resolveRpm) and the rating (the ranking) feed them; a note
-	* edit does not. A patch that is missing or unreadable answers true (fail safe).
-	*/
-	function shotPatchAffectsRecents(patch) {
-		let p = patch;
-		if (typeof p === "string") try {
-			p = JSON.parse(p);
-		} catch {
-			return true;
-		}
-		if (!p || typeof p !== "object") return true;
-		if ("workflow" in p) return true;
-		if (p.annotations && "enjoyment" in p.annotations) return true;
-		const extras = p.annotations && p.annotations.extras;
-		return !!extras && typeof extras === "object" && ("rpm" in extras || "feedRate" in extras);
-	}
-	/** The index row for a shot, or null if it never counts (no group, aborted, no usable time). */
-	function tailEntry(shot) {
-		const key = recentGroupKey(shot);
-		const ts = Date.parse(shot && shot.timestamp);
-		if (!key || isNaN(ts) || ABORTED_STOP_REASONS.has(norm(shot.stopReason))) return null;
-		const e = shot.annotations && shot.annotations.enjoyment;
-		return {
-			id: shot.id,
-			ts,
-			key,
-			rid: shotRecipeId(shot),
-			rating: typeof e === "number" ? Math.min(10, Math.max(0, e)) / 10 : null
-		};
-	}
-	function shotRecipeId(shot) {
-		const id = shot && shot.workflow && shot.workflow.context && shot.workflow.context.extras && shot.workflow.context.extras.dye && shot.workflow.context.extras.dye.recipeId;
-		return id == null || id === "" ? null : String(id);
-	}
-	/** Shots per recipe id over the tail; rows without a recipe id (or an old v1 row) are ignored. */
-	function countUses(tail) {
-		const uses = {};
-		for (const t of tail) if (t.rid) uses[t.rid] = (uses[t.rid] || 0) + 1;
-		return uses;
-	}
-	/** Folds one full shot into the index (insert, or replace the same id). Pure apart from `idx`/`known`. */
-	function foldShot(idx, shot, known) {
-		idx.tail = idx.tail.filter((t) => t.id !== shot.id);
-		const e = tailEntry(shot);
-		if (e) idx.tail.push(e);
-		if (known) known.set(shot.id, shot);
-	}
-	/** Drops tail rows outside TAIL_DAYS, and rows whose id is not in `liveIds` when given. */
-	function pruneTail(idx, now, liveIds) {
-		idx.tail = idx.tail.filter((t) => now - t.ts <= TAIL_DAYS * DAY_MS && (!liveIds || liveIds.has(t.id)));
-	}
-	/**
-	* Every group in the tail, scored and ordered. now is a parameter, never Date.now(), so this is
-	* deterministic.
-	*   quality = (Σ rating + m·prior) / (n + m)          rating 0..1, n = rated shots
-	*   w(shot) = 0.5 ^ (ageDays / HALF_LIFE_DAYS);  volume = Σ w
-	*   score   = quality × volume / (volume + 1)
-	* Groups whose newest shot is older than STALE_DAYS are dropped. Ties: newest shot desc, key asc.
-	*/
-	function rankGroups(tail, now) {
-		const groups = /* @__PURE__ */ new Map();
-		for (const t of tail) {
-			const g = groups.get(t.key) || {
-				vol: 0,
-				sum: 0,
-				n: 0,
-				newestTs: 0,
-				shots: 0
-			};
-			g.vol += Math.pow(.5, Math.max(0, now - t.ts) / DAY_MS / HALF_LIFE_DAYS);
-			if (t.rating != null) {
-				g.sum += t.rating;
-				g.n++;
-			}
-			g.shots++;
-			g.newestTs = Math.max(g.newestTs, t.ts);
-			groups.set(t.key, g);
-		}
-		const ranked = [];
-		groups.forEach((g, key) => {
-			if (now - g.newestTs > STALE_DAYS * DAY_MS) return;
-			const quality = (g.n, (g.sum + PRIOR_WEIGHT * PRIOR) / (g.n + PRIOR_WEIGHT));
-			ranked.push({
-				key,
-				score: quality * g.vol / (g.vol + 1),
-				newestTs: g.newestTs,
-				shots: g.shots,
-				quality
-			});
-		});
-		return ranked.sort((a, b) => b.score - a.score || b.newestTs - a.newestTs || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-	}
-	/**
-	* The strip positions 1..5 are `recipes[].stripSlot`, not the row id (ids are opaque and stable).
-	* A recipe is NEVER placed automatically: only an explicit request names a slot. Returns that slot
-	* (1..5, a numeric string is accepted), or null for anything missing/invalid = save to the library.
-	*/
-	function explicitRecipeSlot(requested) {
-		if (requested == null || requested === "") return null;
-		const want = Number(requested);
-		return [
-			1,
-			2,
-			3,
-			4,
-			5
-		].includes(want) ? want : null;
-	}
-	/**
-	* One-shot, idempotent: a legacy row whose id is '1'..'5' and that has no `stripSlot` gets
-	* `stripSlot = Number(id)`. The id stays put: extras.dye.recipeId in the live workflow and in shot
-	* history points at it (dye2#36). Returns the same array when nothing needed migrating.
-	*/
-	function migrateRecipeSlots(recipes) {
-		if (!(recipes || []).some((r) => r && r.stripSlot === void 0 && /^[1-5]$/.test(String(r.id)))) return recipes;
-		return recipes.map((r) => r && r.stripSlot === void 0 && /^[1-5]$/.test(String(r.id)) ? {
-			...r,
-			stripSlot: Number(r.id)
-		} : r);
-	}
-	/**
-	* The R strip applies a recipe by PUTting its STORED `workflow` body (streamline_project
-	* dyeStrip.js applyRecipe -> applyStoredWorkflow), and that body is only rebuilt when DYE2
-	* next writes the row. Rows saved before the bean-clearing rule carry no bean keys at all, so
-	* applying one still inherits the previous recipe's coffee. One-shot, idempotent: a row naming
-	* no bean gets explicit nulls in its stored context. Returns the same array when nothing needs it.
-	*/
-	function clearBeanlessRecipeWorkflows(recipes) {
-		if (!Array.isArray(recipes)) return recipes;
-		const needs = (r) => r && !r.beanId && !r.beanName && r.workflow && r.workflow.context && (r.workflow.context.coffeeName !== null || r.workflow.context.coffeeRoaster !== null || r.workflow.context.beanBatchId !== null);
-		if (!recipes.some(needs)) return recipes;
-		return recipes.map((r) => needs(r) ? {
-			...r,
-			workflow: {
-				...r.workflow,
-				context: {
-					...r.workflow.context,
-					coffeeName: null,
-					coffeeRoaster: null,
-					beanBatchId: null
-				}
-			}
-		} : r);
-	}
-	/**
-	* Before dye2#47 a recipe saved at grind 0 stored a null in the workflow body the R strip PUTs.
-	* Only the number 0 was lost: the text "0" was always kept. Returns the same array when no row
-	* needs it.
-	*/
-	function restoreZeroGrindRecipeWorkflows(recipes) {
-		if (!Array.isArray(recipes)) return recipes;
-		const needs = (r) => r && r.dashboardVariables && r.dashboardVariables.grind === 0 && r.workflow && r.workflow.context && r.workflow.context.grinderSetting == null;
-		if (!recipes.some(needs)) return recipes;
-		return recipes.map((r) => needs(r) ? {
-			...r,
-			workflow: {
-				...r.workflow,
-				context: {
-					...r.workflow.context,
-					grinderSetting: "0"
-				}
-			}
-		} : r);
-	}
-	/**
-	* The favourites' sibling of clearBeanlessRecipeWorkflows, for the same reason: the F strip
-	* PUTs a favourite's STORED body, rebuilt only when DYE2 next writes the row. Recents
-	* (`auto: true`) already carry explicit bean nulls from toRecentFavourite, and a favourite
-	* whose `copyMask.beans` is false must keep the live bean, so both are skipped. One-shot,
-	* idempotent; returns the same array when nothing needs it.
-	*/
-	function clearBeanlessFavouriteWorkflows(favs) {
-		if (!Array.isArray(favs)) return favs;
-		const needs = (f) => {
-			if (!f || f.auto || f.copyMask && f.copyMask.beans === false) return false;
-			const snp = f.snapshot || {};
-			if (snp.beanBatchId || snp.coffeeName || snp.coffeeRoaster) return false;
-			const c = f.workflow && f.workflow.context;
-			return !!c && (c.coffeeName !== null || c.coffeeRoaster !== null || c.beanBatchId !== null);
-		};
-		if (!favs.some(needs)) return favs;
-		return favs.map((f) => needs(f) ? {
-			...f,
-			workflow: {
-				...f.workflow,
-				context: {
-					...f.workflow.context,
-					coffeeName: null,
-					coffeeRoaster: null,
-					beanBatchId: null
-				}
-			}
-		} : f);
-	}
-	/**
-	* Self-heal: two rows must never share a `stripSlot` (updateRecipe clears the previous holder, but
-	* two writers on the `recipes` key could still interleave and leave both). For each slot held by
-	* more than one row the row with the newest `capturedAt` keeps it (ties, and rows with no valid
-	* `capturedAt`, go to the larger id by string compare); the others become `stripSlot: null` and
-	* keep everything else. Idempotent; returns the same array when no slot is shared.
-	*/
-	function dedupeRecipeSlots(recipes) {
-		if (!Array.isArray(recipes)) return recipes;
-		const ts = (r) => {
-			const t = Date.parse(String(r.capturedAt));
-			return Number.isFinite(t) ? t : -Infinity;
-		};
-		const beats = (a, b) => ts(a) !== ts(b) ? ts(a) > ts(b) : String(a.id) > String(b.id);
-		const winner = /* @__PURE__ */ new Map();
-		for (const r of recipes) {
-			if (!r || r.stripSlot == null) continue;
-			const w = winner.get(r.stripSlot);
-			if (!w || beats(r, w)) winner.set(r.stripSlot, r);
-		}
-		const loses = (r) => r && r.stripSlot != null && winner.get(r.stripSlot) !== r;
-		if (!recipes.some(loses)) return recipes;
-		return recipes.map((r) => loses(r) ? {
-			...r,
-			stripSlot: null
-		} : r);
-	}
-	var wholeProfile = (p) => !!(p && Array.isArray(p.steps) && p.steps.length);
-	function favouriteProfileIsThin(fav) {
-		const snp = fav && fav.snapshot;
-		if (!snp) return false;
-		const wf = fav.workflow || {};
-		if (wholeProfile(snp.profileSnapshot) && wholeProfile(wf.profile)) return false;
-		return !!(snp.profileId || snp.profileTitle || wf.profile && (wf.profile.id || wf.profile.title));
-	}
-	/** Is the library worth fetching? True when any row names a profile it does not hold. */
-	function favouritesNeedProfileRepair(favs) {
-		return Array.isArray(favs) && favs.some(favouriteProfileIsThin);
-	}
-	function fattenFavouriteProfiles(favs, profileRecords) {
-		if (!Array.isArray(favs)) return favs;
-		const whole = wholeProfile;
-		const byId = /* @__PURE__ */ new Map();
-		const byTitle = /* @__PURE__ */ new Map();
-		for (const rec of Array.isArray(profileRecords) ? profileRecords : []) {
-			const prof = rec && rec.profile;
-			if (!whole(prof)) continue;
-			byId.set(String(rec.id), prof);
-			if (prof.title && !byTitle.has(String(prof.title))) byTitle.set(String(prof.title), {
-				id: rec.id,
-				profile: prof
-			});
-		}
-		let changed = false;
-		const out = favs.map((fav) => {
-			if (!favouriteProfileIsThin(fav)) return fav;
-			const snp = fav.snapshot;
-			const wf = fav.workflow || {};
-			const title = snp.profileTitle || wf.profile && wf.profile.title || null;
-			const id = snp.profileId || wf.profile && wf.profile.id || null;
-			const hit = (id != null ? byId.get(String(id)) : null) || null;
-			const byName = !hit && title ? byTitle.get(String(title)) : null;
-			const full = hit || (byName ? byName.profile : null);
-			if (!whole(full)) return fav;
-			changed = true;
-			return {
-				...fav,
-				snapshot: {
-					...snp,
-					profileId: id != null ? id : byName ? byName.id : null,
-					profileTitle: title || full.title || null,
-					profileSnapshot: full
-				},
-				workflow: {
-					...wf,
-					profile: full
-				}
-			};
-		});
-		return changed ? out : favs;
-	}
-	/**
-	* Self-heal for favourites: two SAVED rows must never share a `favSlot` (the pages clear the
-	* previous holder on write, this repairs data written before that). Of rows sharing a slot, one
-	* that is shown (`alwaysOnDashboard !== false`) beats a hidden one, then the newest `capturedAt`,
-	* then the larger id by string compare; losers become `favSlot: null` and keep every other field.
-	* `auto: true` recents are ignored (assignSlots re-places them on every refresh). Idempotent;
-	* returns the same array when no slot is shared.
-	*/
-	function dedupeFavSlots(favs) {
-		if (!Array.isArray(favs)) return favs;
-		const ts = (r) => {
-			const t = Date.parse(String(r.capturedAt));
-			return Number.isFinite(t) ? t : -Infinity;
-		};
-		const shown = (r) => r.alwaysOnDashboard !== false;
-		const beats = (a, b) => shown(a) !== shown(b) ? shown(a) : ts(a) !== ts(b) ? ts(a) > ts(b) : String(a.id) > String(b.id);
-		const saved = (r) => r && !r.auto && r.favSlot != null;
-		const winner = /* @__PURE__ */ new Map();
-		for (const r of favs) {
-			if (!saved(r)) continue;
-			const w = winner.get(r.favSlot);
-			if (!w || beats(r, w)) winner.set(r.favSlot, r);
-		}
-		const loses = (r) => saved(r) && winner.get(r.favSlot) !== r;
-		if (!favs.some(loses)) return favs;
-		return favs.map((r) => loses(r) ? {
-			...r,
-			favSlot: null
-		} : r);
-	}
-	/**
-	* One-off cleanup: an earlier release wrote `suggested: true` rows into `recipes`. Drops them and
-	* leaves every other row untouched. Returns the same array when there is nothing to drop.
-	*/
-	function dropSuggestedRecipes(recipes) {
-		if (!Array.isArray(recipes) || !recipes.some((r) => r && r.suggested === true)) return recipes;
-		return recipes.filter((r) => !(r && r.suggested === true));
-	}
-	/**
-	* RPM as corrected in Edit Shot wins over the pre-shot value, same precedence as
-	* shotBasketRpm() in src/utils/recorded-shot.ts (annotations.extras, then
-	* workflow.context.extras, then legacy grinderData). Restated here rather than
-	* shared because this file runs in the plugin runtime and can't import that
-	* browser-side script string (AI_RUNTIME_NOTES.md).
-	*/
-	function resolveRpm(shot) {
-		const wf = shot.workflow || {};
-		const extras = wf.context && wf.context.extras || {};
-		const gd = wf.grinderData || {};
-		const ax = shot.annotations && shot.annotations.extras || {};
-		const rpm = ax.rpm != null ? ax.rpm : extras.rpm != null ? extras.rpm : gd.rpm;
-		return rpm != null ? rpm : null;
-	}
-	/** Same rule as resolveRpm, but feed rate has no legacy grinderData fallback (a new field). */
-	function resolveFeedRate(shot) {
-		const wf = shot.workflow || {};
-		const extras = wf.context && wf.context.extras || {};
-		const ax = shot.annotations && shot.annotations.extras || {};
-		const feedRate = ax.feedRate != null ? ax.feedRate : extras.feedRate;
-		return feedRate != null ? feedRate : null;
-	}
-	/** Builds one auto-favourite from a representative shot. No title de-duplication yet
-	*  — that depends on the other recents in the batch, see applyTitleDisambiguation. */
-	function toRecentFavourite(shot, rank) {
-		const wf = shot.workflow || {};
-		const ctx = wf.context || {};
-		const profile = wf.profile || {};
-		const grinderModel = ctx.grinderModel != null ? ctx.grinderModel : null;
-		const rpm = resolveRpm(shot);
-		const feedRate = resolveFeedRate(shot);
-		const context = {
-			beanBatchId: ctx.beanBatchId != null ? ctx.beanBatchId : null,
-			coffeeName: ctx.coffeeName != null ? ctx.coffeeName : null,
-			coffeeRoaster: ctx.coffeeRoaster != null ? ctx.coffeeRoaster : null,
-			grinderId: ctx.grinderId != null ? ctx.grinderId : null,
-			grinderModel
-		};
-		if (ctx.grinderSetting != null) context.grinderSetting = ctx.grinderSetting;
-		if (ctx.targetDoseWeight != null) context.targetDoseWeight = ctx.targetDoseWeight;
-		if (ctx.targetYield != null) context.targetYield = ctx.targetYield;
-		if (rpm != null || feedRate != null) context.extras = {
-			...rpm != null ? { rpm } : {},
-			...feedRate != null ? { feedRate } : {}
-		};
-		return {
-			id: "recent:" + shot.id,
-			auto: true,
-			recentRank: rank,
-			sourceShotId: shot.id,
-			title: ctx.coffeeName || "Recent shot",
-			subtitle: [
-				ctx.coffeeRoaster,
-				profile.title,
-				grinderModel
-			].filter(Boolean).join(" · "),
-			beverage: "",
-			alwaysOnDashboard: false,
-			favSlot: null,
-			copyMask: {
-				profile: true,
-				beans: true,
-				grinder: true,
-				grindSetting: true,
-				dose: true,
-				drink: true,
-				roastDate: false,
-				basket: false,
-				equipment: false,
-				barista: false,
-				drinker: false,
-				note: false
-			},
-			snapshot: {
-				profileTitle: profile.title || null,
-				profileSnapshot: isExecutableRecordedProfile(profile) ? profile : null,
-				beanBatchId: ctx.beanBatchId || null,
-				coffeeName: ctx.coffeeName || null,
-				coffeeRoaster: ctx.coffeeRoaster || null,
-				grinderId: ctx.grinderId || null,
-				grinderModel,
-				grindSetting: ctx.grinderSetting != null ? ctx.grinderSetting : null,
-				rpm,
-				feedRate,
-				dose: ctx.targetDoseWeight != null ? ctx.targetDoseWeight : null,
-				drink: ctx.targetYield != null ? ctx.targetYield : null
-			},
-			capturedAt: shot.timestamp,
-			workflow: isExecutableRecordedProfile(profile) ? {
-				context,
-				profile
-			} : { context }
-		};
-	}
-	/** Two same-titled recents get the profile title appended; if that still collides
-	*  (same bean, same profile, different grinder) the grinder model is appended too.
-	*  Mutates and returns the given array. */
-	function applyTitleDisambiguation(recents) {
-		const appendWhereDuplicate = (suffixOf) => {
-			const counts = /* @__PURE__ */ new Map();
-			recents.forEach((r) => counts.set(r.title, (counts.get(r.title) || 0) + 1));
-			recents.forEach((r) => {
-				if ((counts.get(r.title) || 0) <= 1) return;
-				const suffix = suffixOf(r);
-				if (suffix) r.title = r.title + " · " + suffix;
-			});
-		};
-		appendWhereDuplicate((r) => r.snapshot && r.snapshot.profileTitle);
-		appendWhereDuplicate((r) => r.snapshot && r.snapshot.grinderModel);
-		return recents;
-	}
-	/**
-	* A saved favourite claims a dashboard slot 1..FAV_SLOT_MAX when it opts in (alwaysOnDashboard
-	* !== false) and has a favSlot in range. Recents fill whatever slots are left, in
-	* recentRank order; any that don't fit get favSlot: null, alwaysOnDashboard: false —
-	* still readable from the KV array, just not shown on the Streamline dashboard strip.
-	*/
-	function assignSlots(recents, saved) {
-		const claimed = /* @__PURE__ */ new Set();
-		(saved || []).forEach((f) => {
-			if (f && f.alwaysOnDashboard !== false && f.favSlot >= 1 && f.favSlot <= 4) claimed.add(f.favSlot);
-		});
-		let slot = 1;
-		return recents.map((r) => {
-			while (slot <= 4 && claimed.has(slot)) slot++;
-			if (slot > 4) return {
-				...r,
-				favSlot: null,
-				alwaysOnDashboard: false
-			};
-			const placed = {
-				...r,
-				favSlot: slot,
-				alwaysOnDashboard: true
-			};
-			claimed.add(slot);
-			slot++;
-			return placed;
-		});
-	}
-	var refreshInFlight = null;
-	var rerunRequested = false;
-	var pendingUpdates = [];
-	/** Queue an edited shot (shotUpdated's `shot`) for the next refresh to fold in. */
-	function noteShotUpdated(shot) {
-		if (shot && typeof shot === "object" && shot.id) pendingUpdates.push(shot);
-	}
-	var slim = (shot) => {
-		const ax = shot.annotations && shot.annotations.extras;
-		const rpm = ax && ax.rpm;
-		const feedRate = ax && ax.feedRate;
-		return {
-			id: shot.id,
-			timestamp: shot.timestamp,
-			workflow: shot.workflow,
-			...rpm != null || feedRate != null ? { annotations: { extras: {
-				...rpm != null ? { rpm } : {},
-				...feedRate != null ? { feedRate } : {}
-			} } } : {}
-		};
-	};
-	async function runRefresh(fetchFn, base) {
-		const kvUrl = (k) => base + "/store/dye2.reaplugin/" + k;
-		async function kvRead(k) {
-			const res = await fetchFn(kvUrl(k));
-			if (!res.ok) throw new Error("HTTP " + res.status + " reading " + k);
-			return res.json();
-		}
-		async function kvWrite(k, v) {
-			const res = await fetchFn(kvUrl(k), {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(v)
-			});
-			if (!res.ok) throw new Error("HTTP " + res.status + " writing " + k);
-		}
-		async function getPage(offset, limit = SHOT_PAGE_LIMIT, init) {
-			const res = await fetchFn(base + "/shots?limit=" + limit + "&offset=" + offset + "&order=desc", init);
-			if (res.status === 304) return {
-				notModified: true,
-				items: [],
-				total: 0,
-				etag: null
-			};
-			if (!res.ok) throw new Error("HTTP " + res.status + " fetching shots");
-			const data = await res.json();
-			const items = Array.isArray(data) ? data : data && data.items ? data.items : [];
-			const etag = res.headers && res.headers.get ? res.headers.get("ETag") : null;
-			return {
-				notModified: false,
-				items,
-				total: data && typeof data.total === "number" ? data.total : items.length,
-				etag
-			};
-		}
-		const now = Date.now();
-		const stored = await kvRead(INDEX_KEY);
-		const fresh = !stored || stored.v !== INDEX_VERSION || !Array.isArray(stored.tail);
-		const idx = fresh ? {
-			v: INDEX_VERSION,
-			builtAt: now,
-			newestShotId: null,
-			newestTs: null,
-			total: 0,
-			etag: null,
-			reps: {},
-			tail: [],
-			uses: {}
-		} : stored;
-		const before = JSON.stringify(idx);
-		const known = /* @__PURE__ */ new Map();
-		const probe = await getPage(0, 1, !fresh && idx.etag ? { headers: { "If-None-Match": idx.etag } } : void 0);
-		const head = probe.items[0];
-		if (!(!fresh && (probe.notModified || probe.total === idx.total && (head ? head.id : null) === idx.newestShotId))) {
-			let offset = 0, added = 0, hitKnown = false;
-			while (!hitKnown) {
-				const page = await getPage(offset);
-				for (const shot of page.items) {
-					if (!fresh && shot.id === idx.newestShotId) {
-						hitKnown = true;
-						break;
-					}
-					if (now - Date.parse(shot.timestamp) > TAIL_DAYS * DAY_MS) {
-						hitKnown = true;
-						break;
-					}
-					foldShot(idx, shot, known);
-					added++;
-				}
-				offset += page.items.length;
-				if (page.items.length === 0 || offset >= page.total) break;
-			}
-			if (!fresh && probe.total !== idx.total + added) {
-				const res = await fetchFn(base + "/shots/ids");
-				if (!res.ok) throw new Error("HTTP " + res.status + " fetching shot ids");
-				pruneTail(idx, now, new Set(await res.json()));
-			}
-			idx.newestShotId = head ? head.id : null;
-			idx.newestTs = head ? Date.parse(head.timestamp) : null;
-			idx.total = probe.total;
-			idx.etag = probe.etag;
-		}
-		for (const shot of pendingUpdates.splice(0)) foldShot(idx, shot, known);
-		pruneTail(idx, now);
-		const newest = /* @__PURE__ */ new Map();
-		idx.uses = countUses(idx.tail);
-		idx.tail.forEach((t) => {
-			const n = newest.get(t.key);
-			if (!n || t.ts > n.ts || t.ts === n.ts && t.id < n.id) newest.set(t.key, t);
-		});
-		const reps = {};
-		for (const [key, e] of newest) {
-			const have = known.get(e.id);
-			if (have) reps[key] = slim(have);
-			else if (idx.reps[key] && idx.reps[key].id === e.id) reps[key] = idx.reps[key];
-			else {
-				const res = await fetchFn(base + "/shots/" + encodeURIComponent(e.id));
-				if (!res.ok) throw new Error("HTTP " + res.status + " fetching shot " + e.id);
-				reps[key] = slim(await res.json());
-			}
-		}
-		idx.reps = reps;
-		if (JSON.stringify(idx) !== before) {
-			idx.builtAt = now;
-			await kvWrite(INDEX_KEY, idx);
-		}
-		const recents = applyTitleDisambiguation(rankGroups(idx.tail, now).map((r, i) => toRecentFavourite(idx.reps[r.key], i + 1)));
-		const storeVal = await kvRead("autoFavourites");
-		const saved = dedupeFavSlots((Array.isArray(storeVal) ? storeVal : []).filter((x) => x && !x.auto));
-		const placedRecents = assignSlots(recents, saved);
-		await kvWrite("autoFavourites", [...placedRecents, ...saved]);
-		return placedRecents;
-	}
-	/**
-	* Recomputes the recent auto-favourites and rewrites the whole autoFavourites KV
-	* array (recents first, then untouched saved favourites). Single-flight: a call made
-	* while one is already running does not start a second run — it sets a rerun flag and
-	* returns the SAME in-flight promise, then a fresh run starts right after the first
-	* finishes, so a shot stored mid-refresh is never missed. Concurrent overlapping
-	* callers therefore never see more than one run each, and never more than two runs
-	* happen back to back.
-	*/
-	function refreshRecentFavourites(fetchFn, base = "http://localhost:8080/api/v1") {
-		if (refreshInFlight) {
-			rerunRequested = true;
-			return refreshInFlight;
-		}
-		refreshInFlight = runRefresh(fetchFn, base).finally(() => {
-			refreshInFlight = null;
-			if (rerunRequested) {
-				rerunRequested = false;
-				refreshRecentFavourites(fetchFn, base).catch(() => {});
-			}
-		});
-		return refreshInFlight;
-	}
-	//#endregion
-	//#region src/utils/recipe-sort.ts
-	/**
-	* Select Recipe's use sorts, as a browser-side script string that
-	* test/select-recipe.test.mjs evals directly. `uses` is shotIndex.uses: shots per recipe id in the
-	* last TAIL_DAYS. A recipe with no shots counts 0; ties go newest capturedAt first.
-	*/
-	var recipeUseSortScript = `
-function sortRecipesByUse(list, uses, dir) {
-  const u = uses || {};
-  const n = r => u[r.id] || 0;
-  const t = r => new Date(r.capturedAt || 0).getTime() || 0;
-  return [...list].sort((a, b) => (dir === 'asc' ? n(a) - n(b) : n(b) - n(a)) || t(b) - t(a));
-}
-`;
-	/**
-	* Rating sort for Select Recipe and Auto Favs. `tail` is shotIndex.tail: rows { id, ts, rating, key,
-	* rid }, rating null when unrated. An item's rating is the plain mean of its non-null ratings;
-	* rated items go best first, unrated last, ties and unrated newest capturedAt first.
-	* `idOf(item)` and `fieldOf(row)` pick what to match: recipe id vs rid, or favourite group key vs
-	* key. recentGroupKey is embedded from recent-favs.ts itself (it is self-contained for exactly
-	* that reason), so a favourite is keyed by the one formula the index used; no usable workflow ->
-	* null -> unrated. The embedded source is assigned to a `const` of a name we choose rather than
-	* relied on to declare one: what the bundler calls the function is its business, and a rename
-	* would otherwise leave the pages calling a name that no longer exists -- in string code, with
-	* nothing to catch it before the tablet.
-	*/
-	var ratingSortScript = `
-const recentGroupKey = (${recentGroupKey.toString()});
-// A recent favourite's own shot is a tail row, so take that row's key instead of recomputing it:
-// a shot whose recorded profile is not executable is stored with no workflow.profile at all
-// (recent-favs.ts toRecentFavourite), and a recomputed key would then miss its own group.
-function favouriteGroupKey(fav, tail) {
-  if (fav && fav.sourceShotId) {
-    const own = tail.find(t => t && t.id === fav.sourceShotId);
-    if (own && own.key) return own.key;
-  }
-  return recentGroupKey(fav);
-}
-function sortByMeanRating(list, tail, idOf, fieldOf) {
-  const sum = {}, n = {};
-  for (const row of tail) {
-    if (!row || typeof row.rating !== 'number' || isNaN(row.rating)) continue;
-    const k = fieldOf(row);
-    if (k == null) continue;
-    sum[k] = (sum[k] || 0) + row.rating; n[k] = (n[k] || 0) + 1;
-  }
-  const mean = item => { const k = idOf(item); return k != null && n[k] ? sum[k] / n[k] : null; };
-  const captured = r => new Date(r.capturedAt || 0).getTime() || 0;
-  const m = new Map(list.map(i => [i, mean(i)]));
-  return [...list].sort((a, b) => {
-    const x = m.get(a), y = m.get(b);
-    if (x == null && y == null) return captured(b) - captured(a);
-    if (x == null) return 1;
-    if (y == null) return -1;
-    return (y - x) || captured(b) - captured(a);
-  });
 }
 `;
 	//#endregion
@@ -11910,8 +12198,10 @@ function sortFavs(favs, sortKey) {
     case 'oldest':    s.sort((a, b) => new Date(a.capturedAt || 0) - new Date(b.capturedAt || 0)); break;
     case 'az':        s.sort((a, b) => (a.title || '').localeCompare(b.title || '')); break;
     case 'za':        s.sort((a, b) => (b.title || '').localeCompare(a.title || '')); break;
-    case 'most-used': s.sort((a, b) => (b.useCount || 0) - (a.useCount || 0)); break;
-    case 'least-used':s.sort((a, b) => (a.useCount || 0) - (b.useCount || 0)); break;
+    // Shots in the favourite's own coffee + profile + grinder group (the key Rating matches by).
+    case 'most-used':
+    case 'least-used':
+      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey === 'least-used' ? 'asc' : 'desc');
     case 'rating':    return shotTail ? sortByMeanRating(s, shotTail, f => favouriteGroupKey(f, shotTail), t => t.key) : s;
   }
   return s;
@@ -12141,7 +12431,11 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Auto Favourites", content$2, styles$3, [devApiScript, pageScript$4])
+			body: devPageShell("Auto Favourites", content$2, styles$3, [
+				devApiScript,
+				useSortScript,
+				pageScript$4
+			])
 		};
 	}
 	//#endregion
@@ -13001,8 +13295,8 @@ function setupControls() {
   // SAVE TO RECIPE: the edited favourite becomes a NEW library recipe (recipes[]), never a
   // row in autoFavourites[]. updateRecipe on an unseen id defaults stripSlot to null, so the
   // recipe lands in the library only and the barista places it later (Select Recipe / the R
-  // strip's blank cell). The "Assign Fav Number" picker above is left as it is but no longer
-  // feeds a save -- F-strip placement is recent-favs' business now.
+  // strip's blank cell). "Always display on Dashboard" / "Assign Fav Number" also pin (or, on a
+  // saved favourite, unpin) it on the F strip -- see below.
   el('afe-save-btn')?.addEventListener('click', async () => {
     const data = collectFavData();
     const s = data.snapshot || {};
@@ -13029,8 +13323,12 @@ function setupControls() {
       // favourite, just unpinned). A recent lost its id in initAutoFavEdit, so it is promoted to
       // a real saved row here -- which is what stops the next recompute re-placing it.
       const favSlot = getAlwaysDisplay() ? (getAssignedSlot() || await nextFreeFavSlot()) : null;
-      if (favSlot != null) {
-        const favData = { ...data, favSlot, alwaysOnDashboard: true };
+      // "No" on a saved favourite that holds a cell takes it off the strip; without this write it
+      // stayed pinned, since only a Yes was ever saved. A recent has no row of its own to unpin.
+      const unpin = favSlot == null && currentFav && currentFav.id &&
+        (currentFav.favSlot != null || currentFav.alwaysOnDashboard !== false);
+      if (favSlot != null || unpin) {
+        const favData = { ...data, favSlot, alwaysOnDashboard: favSlot != null };
         if (currentFav && currentFav.id) await updateAutoFavourite(currentFav.id, favData);
         else await createAutoFavourite(favData);
         // assignSlots places the recents around the saved pins, so the strip needs a recompute.
@@ -13277,6 +13575,11 @@ function assignQuery(slot, returnTo) {
   .re-grinder-chip.active { color: var(--mimoja-blue); font-weight: 700; }
   /* Figma right column: presets spread across the stepper block width */
   #re-right .re-var-block [id$="-presets"] { justify-content: space-between; }
+  .footer-btn-danger {
+    border: 2px solid var(--danger); color: var(--danger); border-radius: 23px; background: var(--box-color);
+    padding: 0 28px; height: 60px; font-size: 21px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; white-space: nowrap;
+  }
   .footer-btn-ghost {
     border: 2px solid var(--mimoja-blue); color: var(--mimoja-blue); border-radius: 23px;
     padding: 0 28px; height: 60px; font-size: 21px; font-weight: 600; cursor: pointer;
@@ -13632,6 +13935,8 @@ function assignQuery(slot, returnTo) {
       <span>Show on Streamline Dashboard</span>
     </button>
     <div class="flex-1"></div>
+    <!-- Only for a recipe already in the library; initRecipeEdit unhides it. -->
+    <button id="re-delete-btn" class="footer-btn-danger hidden">DELETE</button>
     <button id="re-cancel-btn" class="text-[24px] font-bold text-[var(--text-primary)] w-[240px] h-[76px]">CANCEL</button>
     <button id="re-save-btn" class="bg-[var(--mimoja-blue)] text-[var(--on-accent)] rounded-[68px] h-[76px] w-[300px] text-[24px] font-bold cursor-pointer">SAVE RECIPE</button>
   </div>
@@ -14723,6 +15028,18 @@ function setupFooter() {
 
   document.getElementById('re-cancel-btn')?.addEventListener('click', () => leaveRecipeEdit());
 
+  document.getElementById('re-delete-btn')?.addEventListener('click', async () => {
+    const name = (recipe && (recipe.name || recipe.title)) || 'this recipe';
+    if (!await dyeConfirm(
+      'It leaves your library and the Streamline strip. Shots made with it keep their record.',
+      { title: 'Delete ' + name + '?', confirmText: 'DELETE', danger: true })) return;
+    try {
+      await deleteRecipe(recipe.id);
+      ['dye_editRecipeId', 'dye_recipeDraft'].forEach(k => sessionStorage.removeItem(k));
+      leaveRecipeEdit();
+    } catch (e) { console.error('Failed to delete recipe:', e); }
+  });
+
   document.getElementById('re-save-btn')?.addEventListener('click', async () => {
     const data = getCurrentRecipeData();
     const saveBtn = document.getElementById('re-save-btn');
@@ -14818,6 +15135,7 @@ async function initRecipeEdit() {
   const stored = editId ? loadedRecipes.find(r => r && r.id === editId) : null;
   recipeBaseline = JSON.parse(JSON.stringify(stored || {}));
   recipe = stored ? { ...stored } : { id: editId || newId('recipe') };
+  if (stored) document.getElementById('re-delete-btn')?.classList.remove('hidden');
   if (!editId) sessionStorage.setItem('dye_editRecipeId', recipe.id);   // so a picker round trip keeps the same new id
   stripSlot = stripTargetOf(recipe);
   if (Number.isInteger(askedSlot) && askedSlot >= 1 && askedSlot <= 5) {
@@ -14940,8 +15258,9 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 			requestId: request.requestId,
 			status: 200,
 			headers: { "Content-Type": "text/html; charset=utf-8" },
-			body: devPageShell("Edit Recipes", buildContent(), styles$1, [
+			body: devPageShell("Edit Recipes", buildContent(), styles$1 + dyeConfirmCss, [
 				devApiScript,
+				dyeConfirmScript,
 				grindStepScript,
 				pageScript$2
 			])

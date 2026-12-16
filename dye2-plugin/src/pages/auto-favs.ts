@@ -6,7 +6,7 @@ import {
   sortSidebarCss, sortSidebarHtml, sortSidebarScript,
   pickerCardCss, pickerHeaderHtml,
 } from "../utils/shared-components";
-import { ratingSortScript } from "../utils/recipe-sort";
+import { ratingSortScript, useSortScript } from "../utils/recipe-sort";
 
 const TAB_KEYS = ['beans', 'recipe', 'profile', 'grinder'];
 const TAB_LABELS = ['Beans', 'Recipe', 'Profile', 'Grinder'];
@@ -141,8 +141,10 @@ function sortFavs(favs, sortKey) {
     case 'oldest':    s.sort((a, b) => new Date(a.capturedAt || 0) - new Date(b.capturedAt || 0)); break;
     case 'az':        s.sort((a, b) => (a.title || '').localeCompare(b.title || '')); break;
     case 'za':        s.sort((a, b) => (b.title || '').localeCompare(a.title || '')); break;
-    case 'most-used': s.sort((a, b) => (b.useCount || 0) - (a.useCount || 0)); break;
-    case 'least-used':s.sort((a, b) => (a.useCount || 0) - (b.useCount || 0)); break;
+    // Shots in the favourite's own coffee + profile + grinder group (the key Rating matches by).
+    case 'most-used':
+    case 'least-used':
+      return sortByUse(s, shotTail, f => [favouriteGroupKey(f, shotTail || [])], k => k, sortKey === 'least-used' ? 'asc' : 'desc');
     case 'rating':    return shotTail ? sortByMeanRating(s, shotTail, f => favouriteGroupKey(f, shotTail), t => t.key) : s;
   }
   return s;
@@ -373,6 +375,6 @@ export function renderAutoFavsPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Auto Favourites", content, styles, [devApiScript, pageScript]),
+    body: devPageShell("Auto Favourites", content, styles, [devApiScript, useSortScript, pageScript]),
   };
 }

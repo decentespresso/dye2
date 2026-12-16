@@ -136,7 +136,7 @@ The dashboard is split down the middle:
 | The five stars | Tap one to rate the shot. **It saves straight away.** |
 | `Read Note` | Shows the note saved with that shot. Greyed out if there's no note. |
 | `Edit Shot` | Opens the full shot editor. |
-| The `⌃` beside `Edit Shot` | A small menu with `Delete Shot` (asks first, **cannot be undone**). `Export Shot` and `View Text Profile` are listed there too but don't work yet. |
+| The `⌃` beside `Edit Shot` | `Export Shot` opens the shot's share page, where you can save it (see below). `Delete Shot` asks first and **cannot be undone**. `View Text Profile` is greyed out; it doesn't work yet. |
 | `DYE Settings ⌃` | Opens **Favourites**, **Recipes**, **Equipment** or **Main Page Display**. |
 | `Visualizer ⌃` | `Upload to Visualizer` and `Visualizer Settings`. A green tick means you're logged in. |
 
@@ -153,7 +153,7 @@ next shot.
 | Row of grinder names | Tap a grinder to use it for the next shot. If that grinder has a default setting or RPM saved, those are filled in too. |
 | The word `Grind` | Tap the **label** to open your grinder library. |
 | `Grind` / `RPM` | Your grind setting and the grinder's speed. `−`/`+` move grind by 0.1 and RPM by 1. If your grinder has a minimum and maximum saved, the buttons stay inside that range. |
-| `Beans` | The coffee and its roaster. Tap to pick another coffee. |
+| `Beans` | The coffee and its roaster. Tap to pick another coffee. Tap the **blue roaster name** to pick that roaster first, then one of its coffees. |
 | `Basket` | The filter basket. Tap to pick another basket. |
 | `Barista` / `Drinker` | Tap the field for the names you've used before and pick one, or tap the **pencil** to type a new one. The list filters as you type, and closes if you tap anywhere else. |
 | `Add Note` | A note for the **next** shot. After you pull it, `Read Note` on the left shows it. |
@@ -197,6 +197,10 @@ Tap **Beans** on the right. Tap a coffee (it turns blue), then the button in the
 
 The coffee, roaster, roast date and bag all go into your next shot.
 
+**Start from the roaster instead.** Tap the **blue roaster name** under Beans. The roaster
+screen opens with that roaster picked; tap another one if you like, then **SELECT
+ROASTER**. You get that roaster's coffees only. Tap one, then **CONFIRM**.
+
 ### …change the basket
 Tap **Basket** on the right, pick one, **CONFIRM**. **ADD NEW BASKET +** creates a new one.
 
@@ -221,6 +225,14 @@ The search asks the machine directly, so it finds shots from months ago instantl
 ### …see only shots with this coffee
 Tap **All Shots** so it changes to **Same Beans**. Tap again to go back.
 
+### …save a shot as a file
+Show the shot on the left, then `⌃` beside `Edit Shot` → **Export Shot**. The tablet's web
+browser opens Streamline's share page for that shot (the same page as Streamline's
+**Download this shot**). It shows the graph, dose, drink, ratio and time, with three buttons:
+**Download shot JSON** (Decaid's full record of the shot), **Save graph as PNG** and
+**Download profile JSON**. The files go to your Downloads. Go back to Decaid afterwards. In
+a desktop browser the page opens in a new tab.
+
 ### …save what I'm drinking as a recipe
 See [Recipes](#recipes). The quickest way: open the shot in `Edit Shot` and tap **Save as
 Recipe**.
@@ -234,8 +246,10 @@ Recipe**.
 Tap **Beans** on the dashboard to see all your coffees. Each card shows the coffee, the
 roaster, and the roast date with how many days ago that was.
 
-- **Search box** and **sort buttons** (`Recent`, `Oldest`, `A-Z`, `Z-A`) on the left.
-- **Pencil** on a card: edit that coffee instead of selecting it.
+- **Search box** and **sort buttons** (`Recent`, `Oldest`, `A-Z`, `Z-A`, `Most Used`,
+  `Least Used`) on the left. *Used* counts your shots with that coffee over the last four
+  months.
+- **Press and hold** a card to edit that coffee instead of selecting it.
 - **Dimmed cards marked Archived** sit at the end of the list. Tapping one opens it for
   editing rather than selecting it.
 - **ADD NEW BEANS**: add a coffee.
@@ -271,7 +285,7 @@ DYE2's settings and switch off **Subtract dose from batch weight**.
 
 ### Roasters
 The roaster screen has the same search box and sort buttons as the coffee list. To add a new
-roaster, add a coffee with that roaster's name on it (**ADD NEW ROASTER +** opens the
+roaster, add a coffee with that roaster's name on it (**ADD NEW ROASTER** opens the
 add-a-coffee form).
 
 ---
@@ -392,6 +406,8 @@ tap on an empty button opens a blank recipe editor for it.
   or **From Favourite** (pick one of your favourites).
 - **Show on Streamline Dashboard** — turn off to hide this recipe from the Streamline strip.
   It still shows on the DYE2 dashboard.
+- **DELETE** (only for a recipe already in your library) — removes it after asking. It also
+  leaves the Streamline strip. Shots made with it keep their record. **Cannot be undone.**
 - **CANCEL** / **SAVE RECIPE**.
 
 ---
@@ -409,7 +425,8 @@ off.
 
 - The tabs at the top group them by **Beans**, **Recipe**, **Profile** or **Grinder**.
 - Sort buttons on the left: `Recent`, `Oldest`, `A-Z`, `Z-A`, `Most Used`, `Least Used`,
-  `Rating` (`Most Used` / `Least Used` don't work yet).
+  `Rating`. *Used* counts your shots with that coffee, profile and grinder over the last four
+  months.
 - **Tap** a card, then **CONFIRM** — the favourite's coffee, profile, grinder, grind, dose and
   drink are loaded into your next shot, and you return to the dashboard.
 - **Tap the selected card again**, or **press and hold** a card for half a second, to open it
@@ -429,8 +446,11 @@ date, grinder, basket, equipment, grind setting, dose, drink, barista, drinker a
 
 - Each row has a **switch**. Only switched-on rows are copied.
 - The **pencil** at the end of a row lets you type that value yourself.
+- **Always display on Dashboard** and **Assign Fav Number** choose whether the favourite is
+  pinned to Streamline's favourite strip, and on which of its four buttons. Picking a number
+  switches *Always display* on; tapping the lit number again, or choosing *No*, unpins it.
 - Give it a **title** and a **beverage**, then tap **SAVE TO RECIPE**. A **new recipe** is
-  created in your recipe library; the favourite itself isn't changed.
+  created in your recipe library, and the pin choice above is saved with the favourite.
 
 ---
 
@@ -446,6 +466,8 @@ Tap `Edit Shot` on the dashboard.
 - **Barista** and **Drinker** work as they do on the dashboard: tap for the names you've used
   before, or the pencil to type a new one.
 - `‹ ›` in the top right move to another shot. Unlike the dashboard, they stop at the ends.
+- The **magnifying glass** opens the same search as the dashboard's. While a search is on,
+  `‹ ›` step through the matches (up to 100). Unsaved changes to the shot on screen are kept.
 
 Along the bottom:
 
@@ -520,15 +542,7 @@ and the minimum shot length and tap **Save Settings**, or tap **Log Out**.
 
 These are shown on screen but don't do anything yet — you're not doing it wrong:
 
-- The **magnifying glass in the shot editor** (the dashboard one works).
-- **Export Shot** and **View Text Profile** in the dashboard's `⌃` menu beside `Edit Shot`.
-- **Most Used** / **Least Used** sorting for coffees, roasters, grinders and favourites (they
-  work for recipes). Coffees, roasters and grinders fall back to A-Z; favourites keep their
-  order.
-- **Deleting a recipe.** There's no delete button yet. To get one out of the way, take it off
-  the strip (it stays in the library).
-- In the favourite editor, **Always display on Dashboard** and **Assign Fav Number** aren't
-  saved. Favourites place themselves on the strip automatically.
+- **View Text Profile** in the dashboard's `⌃` menu beside `Edit Shot` (it is greyed out).
 
 ---
 

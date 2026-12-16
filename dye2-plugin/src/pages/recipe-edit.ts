@@ -7,6 +7,7 @@ import {
   presetStripCss, presetStripHtml, presetStripScript,
   segmentControlScript,
   expandFieldHtml,
+  dyeConfirmCss, dyeConfirmScript,
 } from "../utils/shared-components";
 import { recipeStripScript } from "../utils/recipe-strip";
 import { equipmentFieldCss, equipmentValuesModalHtml, equipmentFieldScript } from "../utils/equipment-field";
@@ -96,6 +97,11 @@ const styles = `
   .re-grinder-chip.active { color: var(--mimoja-blue); font-weight: 700; }
   /* Figma right column: presets spread across the stepper block width */
   #re-right .re-var-block [id$="-presets"] { justify-content: space-between; }
+  .footer-btn-danger {
+    border: 2px solid var(--danger); color: var(--danger); border-radius: 23px; background: var(--box-color);
+    padding: 0 28px; height: 60px; font-size: 21px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; white-space: nowrap;
+  }
   .footer-btn-ghost {
     border: 2px solid var(--mimoja-blue); color: var(--mimoja-blue); border-radius: 23px;
     padding: 0 28px; height: 60px; font-size: 21px; font-weight: 600; cursor: pointer;
@@ -382,6 +388,8 @@ function buildContent(): string {
       <span>Show on Streamline Dashboard</span>
     </button>
     <div class="flex-1"></div>
+    <!-- Only for a recipe already in the library; initRecipeEdit unhides it. -->
+    <button id="re-delete-btn" class="footer-btn-danger hidden">DELETE</button>
     <button id="re-cancel-btn" class="text-[24px] font-bold text-[var(--text-primary)] w-[240px] h-[76px]">CANCEL</button>
     <button id="re-save-btn" class="bg-[var(--mimoja-blue)] text-[var(--on-accent)] rounded-[68px] h-[76px] w-[300px] text-[24px] font-bold cursor-pointer">SAVE RECIPE</button>
   </div>
@@ -1474,6 +1482,18 @@ function setupFooter() {
 
   document.getElementById('re-cancel-btn')?.addEventListener('click', () => leaveRecipeEdit());
 
+  document.getElementById('re-delete-btn')?.addEventListener('click', async () => {
+    const name = (recipe && (recipe.name || recipe.title)) || 'this recipe';
+    if (!await dyeConfirm(
+      'It leaves your library and the Streamline strip. Shots made with it keep their record.',
+      { title: 'Delete ' + name + '?', confirmText: 'DELETE', danger: true })) return;
+    try {
+      await deleteRecipe(recipe.id);
+      ['dye_editRecipeId', 'dye_recipeDraft'].forEach(k => sessionStorage.removeItem(k));
+      leaveRecipeEdit();
+    } catch (e) { console.error('Failed to delete recipe:', e); }
+  });
+
   document.getElementById('re-save-btn')?.addEventListener('click', async () => {
     const data = getCurrentRecipeData();
     const saveBtn = document.getElementById('re-save-btn');
@@ -1569,6 +1589,7 @@ async function initRecipeEdit() {
   const stored = editId ? loadedRecipes.find(r => r && r.id === editId) : null;
   recipeBaseline = JSON.parse(JSON.stringify(stored || {}));
   recipe = stored ? { ...stored } : { id: editId || newId('recipe') };
+  if (stored) document.getElementById('re-delete-btn')?.classList.remove('hidden');
   if (!editId) sessionStorage.setItem('dye_editRecipeId', recipe.id);   // so a picker round trip keeps the same new id
   stripSlot = stripTargetOf(recipe);
   if (Number.isInteger(askedSlot) && askedSlot >= 1 && askedSlot <= 5) {
@@ -1692,6 +1713,6 @@ export function renderRecipeEditPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Edit Recipes", buildContent(), styles, [devApiScript, grindStepScript, pageScript]),
+    body: devPageShell("Edit Recipes", buildContent(), styles + dyeConfirmCss, [devApiScript, dyeConfirmScript, grindStepScript, pageScript]),
   };
 }

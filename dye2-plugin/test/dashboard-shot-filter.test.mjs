@@ -12,7 +12,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const dash = readFileSync(new URL('../src/pages/dashboard.ts', import.meta.url), 'utf8');
+const dash = readFileSync(new URL('../src/utils/shot-search.ts', import.meta.url), 'utf8');
 
 const start = dash.indexOf('function dsfBuildFilter(');
 const end = dash.indexOf('\nfunction updateShotFilterBadge', start);

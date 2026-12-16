@@ -1,7 +1,9 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { useSortScript } from "../utils/recipe-sort";
 import { buildGrinderBodyScript, grinderLimitsScript, grindStepScript } from "../utils/grinder-form";
 import { cardLongPressScript } from "../utils/fav-card-tap";
+import { dyeConfirmScript } from "../utils/shared-components";
 
 const styles = `
   .dye-sort-btn {
@@ -310,7 +312,12 @@ function matchesSearch(g) {
   return (grinderName(g) + ' ' + grinderSub(g) + ' ' + grinderMeta(g)).toLowerCase().includes(searchQuery);
 }
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az'), useTail, grinderUseKeys, tailGrinderKey, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   const name = (g) => grinderName(g).toLowerCase();
   switch (sortKey) {
@@ -490,7 +497,9 @@ async function submitForm() {
 async function toggleArchive() {
   if (!editingId) return;
   const next = !editingArchived;
-  if (next && !confirm('Archive this grinder? It leaves the pickers but keeps working in the recipes and shots that name it, and you can bring it back from this page.')) return;
+  if (next && !await dyeConfirm(
+    'It leaves the pickers but keeps working in the recipes and shots that name it, and you can bring it back from this page.',
+    { title: 'Archive this grinder?', confirmText: 'ARCHIVE' })) return;
   try {
     const res = await fetch('/api/v1/grinders/' + editingId, {
       method: 'PUT',
@@ -509,7 +518,9 @@ async function toggleArchive() {
 
 async function deleteGrinder() {
   if (!editingId) return;
-  if (!confirm('Delete this grinder? Shots that used it keep their saved name, but the grinder itself is gone.')) return;
+  if (!await dyeConfirm(
+    'Shots that used it keep their saved name, but the grinder itself is gone.',
+    { title: 'Delete this grinder?', confirmText: 'DELETE', danger: true })) return;
   try {
     const res = await fetch('/api/v1/grinders/' + editingId, { method: 'DELETE' });
     if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
@@ -557,6 +568,7 @@ async function initializeDyeGrinders() {
   await loadSelectedGrinder();
   renderGrinderCards(grid);
   setupSortButtons((sort) => { currentSort = sort; renderGrinderCards(grid); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) renderGrinderCards(grid); });
 
   const editId = new URLSearchParams(window.location.search).get('edit');
   if (editId) {
@@ -588,6 +600,6 @@ export function renderGrindersPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Grinders", content, styles, [devApiScript, buildGrinderBodyScript, grinderLimitsScript, grindStepScript, cardLongPressScript, pageScript]),
+    body: devPageShell("Grinders", content, styles, [devApiScript, useSortScript, buildGrinderBodyScript, grinderLimitsScript, grindStepScript, cardLongPressScript, dyeConfirmScript, pageScript]),
   };
 }

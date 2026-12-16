@@ -736,6 +736,20 @@ async function updateRecipe(id, patch) {
   return item;
 }
 
+// Removes the recipe row. If the live workflow still names it (the recipe was loaded last), the
+// id is cleared there too: a selection left on a missing row stands in for it from shot history
+// (workflow-record resolveRecipeFromHistory), and the strip's "Save changes" would write it back.
+// Shots keep their recipeId; they are history.
+async function deleteRecipe(id) {
+  const arr = await kvGetArray('recipes');
+  await kvSetArray('recipes', arr.filter(x => !(x && x.id === id)));
+  const wf = await getWorkflow().catch(() => null);
+  const dye = wf && wf.context && wf.context.extras && wf.context.extras.dye;
+  if (dye && String(dye.recipeId) === String(id)) {
+    await updateWorkflow({ context: { extras: { dye: { ...dye, recipeId: null } } } });
+  }
+}
+
 // One slot, one holder: taking a slot frees it on whoever else held it, in the same array the
 // caller is about to write. The single rule behind stripSlot (recipes) and favSlot (favourites).
 function takeSlot(arr, field, item) {

@@ -1,5 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { dyeConfirmScript } from "../utils/shared-components";
 
 const styles = `
   .dye-sort-btn {
@@ -296,7 +297,9 @@ function closeModal() {
 
 async function removeEditing() {
   if (!editingId) return;
-  if (!confirm('Delete this equipment item? Shots that reference it keep their saved name, but the row itself is gone.')) return;
+  if (!await dyeConfirm(
+    'Shots that reference it keep their saved name, but the row itself is gone.',
+    { title: 'Delete this equipment item?', confirmText: 'DELETE', danger: true })) return;
   try {
     await deleteEquipment(editingId);
     closeModal();
@@ -372,6 +375,6 @@ export function renderEquipmentPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Equipment", content, styles, [devApiScript, pageScript]),
+    body: devPageShell("Equipment", content, styles, [devApiScript, dyeConfirmScript, pageScript]),
   };
 }

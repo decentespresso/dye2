@@ -669,8 +669,8 @@ function setupControls() {
   // SAVE TO RECIPE: the edited favourite becomes a NEW library recipe (recipes[]), never a
   // row in autoFavourites[]. updateRecipe on an unseen id defaults stripSlot to null, so the
   // recipe lands in the library only and the barista places it later (Select Recipe / the R
-  // strip's blank cell). The "Assign Fav Number" picker above is left as it is but no longer
-  // feeds a save -- F-strip placement is recent-favs' business now.
+  // strip's blank cell). "Always display on Dashboard" / "Assign Fav Number" also pin (or, on a
+  // saved favourite, unpin) it on the F strip -- see below.
   el('afe-save-btn')?.addEventListener('click', async () => {
     const data = collectFavData();
     const s = data.snapshot || {};
@@ -697,8 +697,12 @@ function setupControls() {
       // favourite, just unpinned). A recent lost its id in initAutoFavEdit, so it is promoted to
       // a real saved row here -- which is what stops the next recompute re-placing it.
       const favSlot = getAlwaysDisplay() ? (getAssignedSlot() || await nextFreeFavSlot()) : null;
-      if (favSlot != null) {
-        const favData = { ...data, favSlot, alwaysOnDashboard: true };
+      // "No" on a saved favourite that holds a cell takes it off the strip; without this write it
+      // stayed pinned, since only a Yes was ever saved. A recent has no row of its own to unpin.
+      const unpin = favSlot == null && currentFav && currentFav.id &&
+        (currentFav.favSlot != null || currentFav.alwaysOnDashboard !== false);
+      if (favSlot != null || unpin) {
+        const favData = { ...data, favSlot, alwaysOnDashboard: favSlot != null };
         if (currentFav && currentFav.id) await updateAutoFavourite(currentFav.id, favData);
         else await createAutoFavourite(favData);
         // assignSlots places the recents around the saved pins, so the strip needs a recompute.

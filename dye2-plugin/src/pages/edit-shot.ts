@@ -8,9 +8,11 @@ import {
   starRatingHtml, starRatingScript,
   enjoymentScaleScript,
   expandFieldHtml,
+  dyeConfirmCss, dyeConfirmScript,
 } from "../utils/shared-components";
 import { recordedShotScript } from "../utils/recorded-shot";
 import { shotWeightsScript } from "../utils/shot-weights";
+import { shotSearchCss, shotSearchPopupHtml, shotSearchScript } from "../utils/shot-search";
 
 const styles = `
   ${nameComboCss}
@@ -107,7 +109,9 @@ function buildContent(): string {
   const chevUpSvg   = lucideIcon('chevron-up',    24, 'var(--mimoja-blue)', 2.5);
 
   return `
-<div class="bg-[var(--bgmain-color)] overflow-hidden flex flex-col font-['Inter',sans-serif]">
+<div class="relative bg-[var(--bgmain-color)] overflow-hidden flex flex-col font-['Inter',sans-serif]">
+  <!-- The dashboard's shot search (shot-search.ts), dropped under the header's search icon. -->
+  ${shotSearchPopupHtml("top-[118px] right-[38px] w-[900px]")}
 
   <!-- Header bar -->
   <div class="flex items-center justify-between px-[38px] h-[110px] shrink-0 bg-[var(--box-color)] border-b border-[var(--profile-button-outline-color)]">
@@ -118,7 +122,10 @@ function buildContent(): string {
       <div id="es-shot-subtitle" class="text-[22px] font-normal text-[var(--text-primary)] mt-[4px]">—</div>
     </div>
     <div class="flex items-center gap-[27px]">
-      <button id="es-search-btn">${searchSvg}</button>
+      <button id="es-search-btn" class="relative">${searchSvg}
+        <!-- Dot shows while a search or filter is on, as on the dashboard. -->
+        <span id="dye-search-badge-dot" class="hidden absolute top-0 right-0 w-[12px] h-[12px] rounded-full bg-[var(--mimoja-blue)] border-2 border-[var(--box-color)]"></span>
+      </button>
       <!-- Figma 2345:2057: bare icons, 26px apart at canvas scale (x0.75), no outlined pill. -->
       <div class="flex items-center gap-[20px]">
         <button id="es-prev-btn" class="flex items-center justify-center w-[54px] h-[54px]">${prevSvg}</button>
@@ -286,6 +293,44 @@ let esGrinders = [];   // only for the grind stepper's highest setting
 let currentStarRating = 0;
 let allShots = [];
 let shotIndex = 0;
+// The unfiltered list while a search is on (allShots then holds the matches); null otherwise.
+let esBaseShots = null;
+
+// While searching, the popup's count is the only place the position among the matches shows.
+function updateSearchCount() {
+  const countEl = document.getElementById('dye-search-count');
+  if (!countEl) return;
+  if (!esBaseShots) { countEl.textContent = ''; return; }
+  countEl.textContent = allShots.length
+    ? (shotIndex + 1) + ' of ' + allShots.length + (allShots.length === 1 ? ' match' : ' matches')
+    : 'No matches';
+}
+
+// shot-search.ts's hook. A filter swaps allShots for the matches, newest first (the arrows then
+// step through them); null puts the unfiltered list back on the shot being edited. The shot on
+// screen keeps its unsaved edits either way.
+// ponytail: matches are capped at 100, the bridge's own page limit; page further if it matters.
+async function onShotFilter(filter) {
+  flushNameCombos();
+  const keep = s => (currentShot && s && s.id === currentShot.id ? currentShot : s);
+  if (!filter) {
+    if (!esBaseShots) return;
+    allShots = esBaseShots.map(keep);
+    esBaseShots = null;
+    const at = currentShot ? allShots.findIndex(s => s.id === currentShot.id) : -1;
+    if (at >= 0) shotIndex = at;
+    else if (currentShot) { allShots.push(currentShot); shotIndex = allShots.length - 1; }
+    updateSearchCount();
+    return;
+  }
+  const res = await getShots(Object.assign({ limit: 100, order: 'desc' }, filter)).catch(() => null);
+  const items = (res && res.items) ? res.items : (Array.isArray(res) ? res : []);
+  if (!esBaseShots) esBaseShots = allShots;
+  allShots = items.map(keep);
+  shotIndex = 0;
+  if (allShots.length) { renderShot(allShots[0]); loadFullShotAt(0); }
+  updateSearchCount();
+}
 
 function formatShotDate(ts) {
   const d = new Date(ts);
@@ -569,6 +614,8 @@ function openEquipmentDropdown() {
 // (+ index + a return flag) first; initEditShot rehydrates it and applies the picker's pick.
 function goToPicker(url) {
   try { sessionStorage.setItem('dye_editShotDraft', JSON.stringify(currentShot)); } catch (e) {}
+  // By id as well as index: during a search the index counts matches, not the list we reload.
+  if (currentShot && currentShot.id) sessionStorage.setItem('dye_editShotId', currentShot.id);
   sessionStorage.setItem('dye_editShotIdx', String(shotIndex));
   sessionStorage.setItem('dye_editShotReturn', '1');
   window.location.href = url;
@@ -839,11 +886,11 @@ function setupControls() {
   // the arrow is tapped would otherwise land on the shot paged TO, not the one it was typed on.
   document.getElementById('es-prev-btn')?.addEventListener('click', () => {
     flushNameCombos();
-    if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
+    if (shotIndex < allShots.length - 1) { shotIndex++; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); updateSearchCount(); }
   });
   document.getElementById('es-next-btn')?.addEventListener('click', () => {
     flushNameCombos();
-    if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); }
+    if (shotIndex > 0) { shotIndex--; renderShot(allShots[shotIndex]); loadFullShotAt(shotIndex); updateSearchCount(); }
   });
 
   // Steppers
@@ -993,7 +1040,11 @@ function setupControls() {
     rfDrop?.classList.remove('open');
   });
   document.getElementById('es-read-from-prev')?.addEventListener('click', () => {
-    const prev = allShots[shotIndex + 1]; // higher index = older shot
+    // The shot before this one in history, not the previous search match: read off the
+    // unfiltered list (higher index = older shot).
+    const base = esBaseShots || allShots;
+    const at = currentShot ? base.findIndex(s => s.id === currentShot.id) : -1;
+    const prev = at >= 0 ? base[at + 1] : null;
     if (prev) applyDialing(shotDialing(prev));
     rfDrop?.classList.remove('open');
   });
@@ -1013,7 +1064,7 @@ function setupControls() {
 
   document.getElementById('es-delete-btn')?.addEventListener('click', async () => {
     if (!currentShot) return;
-    if (!confirm('Delete this shot? This cannot be undone.')) return;
+    if (!await dyeConfirm('This cannot be undone.', { title: 'Delete this shot?', confirmText: 'DELETE', danger: true })) return;
     try {
       await deleteShot(currentShot.id);
       leaveEditShot();
@@ -1030,6 +1081,8 @@ function setupControls() {
 
 async function initEditShot() {
   setupControls();
+  setupShotSearch('es-search-btn');
+  setupShotFilterFields();
   getEquipment().then(list => { equipmentCache = list; }).catch(e => console.warn('Could not load equipment:', e));
   // ?shotId= comes from Streamline's shot-history panel, which is normally on another
   // origin and so cannot set our sessionStorage. The URL wins over the stored id (the DYE2
@@ -1077,7 +1130,8 @@ async function initEditShot() {
       // deleted meanwhile, or the deep-linked shot's fetch having failed), and an index past
       // the end would throw on the draft check below rather than just miss.
       const savedIdx = parseInt(sessionStorage.getItem('dye_editShotIdx') || '');
-      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < allShots.length) shotIndex = savedIdx;
+      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < allShots.length &&
+          (!storedId || allShots[savedIdx].id === storedId)) shotIndex = savedIdx;
     }
     if (allShots.length === 0) {
       set('es-shot-label', 'No shots');
@@ -1124,6 +1178,6 @@ export function renderEditShotPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Edit Shot", buildContent(), styles, [devApiScript, grindStepScript, pageScript]),
+    body: devPageShell("Edit Shot", buildContent(), styles + dyeConfirmCss + shotSearchCss, [devApiScript, dyeConfirmScript, shotSearchScript, grindStepScript, pageScript]),
   };
 }

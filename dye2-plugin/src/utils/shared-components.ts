@@ -571,6 +571,31 @@ export function dyePickerRailHtml(sorts: [string, string][]): string {
    (.dye-modal-backdrop, .dye-modal, .dye-btn*), so it ships no CSS of its own -- include it
    only on a page that styles those. Returns a Promise<boolean>; a cancel resolves false,
    never rejects, so call sites stay `if (!await dyeConfirm(...)) return;`. */
+/* The classes dyeConfirm builds from, for a page that has no modal of its own (grinders,
+   equipment and baskets already style them for their edit modal). Same look as theirs. */
+export const dyeConfirmCss = `
+  .dye-modal-backdrop {
+    position: fixed; inset: 0; background: var(--overlay-scrim);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .dye-modal-backdrop.open { display: flex; }
+  .dye-modal {
+    background: var(--box-color); color: var(--text-primary);
+    max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 32px 36px;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-modal h2 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .dye-modal-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; }
+  .dye-btn {
+    height: 56px; padding: 0 30px; border-radius: 9999px;
+    font-weight: 700; font-size: 22px; cursor: pointer; border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .dye-btn-primary { background: var(--mimoja-blue); color: var(--on-accent); }
+  .dye-btn-ghost { background: transparent; color: var(--text-primary); }
+  .dye-btn-danger { background: transparent; color: var(--danger-text); }
+`;
+
 export const dyeConfirmScript = `
 function dyeConfirm(message, opts) {
   const o = opts || {};

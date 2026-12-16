@@ -60,3 +60,44 @@ function sortByMeanRating(list, tail, idOf, fieldOf) {
   });
 }
 `;
+
+/**
+ * Most / Least Used for the coffee, roaster and grinder lists and Auto Favs, as a browser-side
+ * script string that test/use-sort.test.mjs evals. Counts shotIndex.tail rows (the last TAIL_DAYS,
+ * the window the recipe use sort counts too). A row's key is recentGroupKey's
+ * "name:<roaster>::<coffee>|profile:<title>|gid:<id>" (or "|gmodel:<model>"), lower-cased.
+ * ponytail: shots with no coffee are not in the tail, so a grinder's count misses them.
+ * `keysOf(item)` lists the keys an item answers to; `fieldOf(rowKey)` picks that part of a row.
+ * No tail -> the list comes back as given (the pages pass it A-Z). Ties keep the given order.
+ */
+export const useSortScript = `
+const useNorm = v => String(v == null ? '' : v).trim().toLowerCase();
+function tailBeanKey(key) { const i = key.indexOf('|profile:'); return i < 0 ? null : key.slice(0, i); }
+function tailRoaster(key) {
+  const b = tailBeanKey(key);
+  return b && b.indexOf('name:') === 0 && b.indexOf('::') > 0 ? b.slice(5, b.indexOf('::')) : null;
+}
+function tailGrinderKey(key) {
+  const i = Math.max(key.lastIndexOf('|gid:'), key.lastIndexOf('|gmodel:'));
+  return i < 0 ? null : key.slice(i + 1);
+}
+function sortByUse(list, tail, keysOf, fieldOf, dir) {
+  if (!Array.isArray(tail)) return list;
+  const c = {};
+  for (const r of tail) {
+    const k = r && typeof r.key === 'string' ? fieldOf(r.key) : null;
+    if (k) c[k] = (c[k] || 0) + 1;
+  }
+  const n = new Map(list.map(i => [i, keysOf(i).reduce((s, k) => s + (c[k] || 0), 0)]));
+  return [...list].sort((a, b) => dir === 'asc' ? n.get(a) - n.get(b) : n.get(b) - n.get(a));
+}
+async function loadShotTail() {
+  try {
+    const res = await fetch(API_BASE_URL + '/store/' + DYE_KV_NS + '/shotIndex');
+    if (res.ok) { const idx = await res.json(); if (idx && Array.isArray(idx.tail)) return idx.tail; }
+  } catch (e) {}
+  return null;
+}
+const beanUseKeys = b => ['name:' + useNorm(b.roaster) + '::' + useNorm(b.name)];
+const grinderUseKeys = g => ['gid:' + useNorm(g.id), 'gmodel:' + useNorm(g.model)];
+`;

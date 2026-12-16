@@ -542,6 +542,23 @@ export function assignSlots(recents: AnyRecord[], saved: AnyRecord[]): AnyRecord
   });
 }
 
+/**
+ * Recents that a pinned saved favourite already stands for. Pinning a recent (auto-fav-edit's
+ * "Always display on Dashboard") saves a copy of it in a cell; without this the recent itself
+ * would be placed in the next free cell too, and the strip would show the same favourite twice.
+ * Pinned = shown and holding a slot, the rows assignSlots lets claim one. Keyed by
+ * recentGroupKey on the saved row's workflow; a row with no key drops nothing.
+ */
+export function dropPinnedRecents(recents: AnyRecord[], saved: AnyRecord[]): AnyRecord[] {
+  const pinned = new Set<string>();
+  (saved || []).forEach((f) => {
+    if (!f || f.alwaysOnDashboard === false || !(f.favSlot >= 1 && f.favSlot <= FAV_SLOT_MAX)) return;
+    const key = recentGroupKey(f);
+    if (key) pinned.add(key);
+  });
+  return recents.filter((r) => !pinned.has(recentGroupKey(r) as string));
+}
+
 let refreshInFlight: Promise<AnyRecord[]> | null = null;
 let rerunRequested = false;
 // ponytail: shotUpdated patches queue here until the next run drains them; lost on a plugin restart,
@@ -669,7 +686,7 @@ async function runRefresh(fetchFn: FetchLike, base: string): Promise<AnyRecord[]
   // dedupeFavSlots here as well: this write rewrites the saved rows from a read of its own, so
   // without it a refresh in flight could write back a shared slot the one-time migration just fixed.
   const saved = dedupeFavSlots((Array.isArray(storeVal) ? storeVal : []).filter((x: AnyRecord) => x && !x.auto));
-  const placedRecents = assignSlots(recents, saved);
+  const placedRecents = assignSlots(dropPinnedRecents(recents, saved), saved);
   await kvWrite("autoFavourites", [...placedRecents, ...saved]);
 
   return placedRecents;

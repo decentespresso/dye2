@@ -1,5 +1,6 @@
 import { devPageShell } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
+import { useSortScript } from "../utils/recipe-sort";
 import { dyePickerCss, dyePickerHeaderHtml, dyePickerRailHtml } from "../utils/shared-components";
 
 // Shared picker CSS comes from dyePickerCss. A roaster card is a single line of text, so it keeps
@@ -47,7 +48,12 @@ const pageScript = `
 let beansCache = null;
 let selectedRoaster = null;
 
+// shotIndex.tail for Most / Least Used; null until it loads (or if it cannot), and those sorts stay A-Z.
+let useTail = null;
+
 function sortItems(items, sortKey, nameField) {
+  if (sortKey === 'most-used' || sortKey === 'least-used')
+    return sortByUse(sortItems(items, 'az', nameField), useTail, r => [useNorm(r[nameField])], tailRoaster, sortKey === 'least-used' ? 'asc' : 'desc');
   const sorted = [...items];
   switch (sortKey) {
     case 'recent':  sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
@@ -114,9 +120,16 @@ async function initializeDyeRoasters() {
   const confirmBtn = document.getElementById('dye-confirm-btn');
   if (!grid) return;
 
+  // ?next=beans: opened from the dashboard's roaster name. SELECT ROASTER then goes on to that
+  // roaster's coffees (bean-picker ?roaster=) instead of writing a roaster onto a coffee picked
+  // earlier -- there is none in this flow. ?roaster= is the one to pre-select.
+  const qs = new URLSearchParams(location.search);
+  const nextBeans = qs.get('next') === 'beans';
   // Pre-select roaster from the bean chosen in step 1
   const beanRoaster = sessionStorage.getItem('dye_selectedBeanRoaster') || '';
-  selectedRoaster = sessionStorage.getItem('dye_selectedRoaster') || beanRoaster || null;
+  selectedRoaster = nextBeans
+    ? (qs.get('roaster') || null)
+    : (sessionStorage.getItem('dye_selectedRoaster') || beanRoaster || null);
   if (selectedRoaster) sessionStorage.setItem('dye_selectedRoaster', selectedRoaster);
   let currentSort = 'recent';
   let searchQuery = '';
@@ -164,7 +177,7 @@ async function initializeDyeRoasters() {
         sessionStorage.setItem('dye_selectedRoaster', roaster.name);
         updateConfirmButton();
       },
-      'ADD NEW ROASTER +',
+      'ADD NEW ROASTER',
       () => { window.location.href = 'add-bean'; }
     );
   }
@@ -172,6 +185,7 @@ async function initializeDyeRoasters() {
   render();
   updateConfirmButton();
   setupSortButtons((sort) => { currentSort = sort; render(); });
+  loadShotTail().then(t => { useTail = t; if (currentSort.endsWith('-used')) render(); });
   const searchInput = document.getElementById('dye-search-input');
   if (searchInput) {
     searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); render(); });
@@ -188,6 +202,11 @@ async function initializeDyeRoasters() {
   if (confirmBtn) {
     confirmBtn.addEventListener('click', async () => {
       if (!selectedRoaster) return;
+      if (nextBeans) {
+        sessionStorage.removeItem('dye_selectedRoaster');
+        window.location.href = 'bean-picker?roaster=' + encodeURIComponent(selectedRoaster);
+        return;
+      }
       const coffeeName    = sessionStorage.getItem('dye_selectedBeanName') || '';
       const coffeeRoaster = selectedRoaster;
       const beanBatchId   = sessionStorage.getItem('dye_selectedBatchId') || undefined;
@@ -214,6 +233,6 @@ export function renderRoastersPage(request: HttpRequest): HttpResponse {
     requestId: request.requestId,
     status: 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },
-    body: devPageShell("Select Roaster", content, styles, [devApiScript, pageScript]),
+    body: devPageShell("Select Roaster", content, styles, [devApiScript, useSortScript, pageScript]),
   };
 }
