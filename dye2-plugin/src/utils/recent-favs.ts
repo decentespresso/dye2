@@ -18,6 +18,10 @@ type FetchLike = (
 ) => Promise<{ ok: boolean; status: number; json: () => Promise<any>; headers?: { get(k: string): string | null } }>;
 
 const SHOT_PAGE_LIMIT = 100;
+// ponytail: Decaid #1388 measured a 2,000-shot import rescan at 1.7 s of summed UI stalls with
+// 100-row pages and 33 ms with 10-row pages (JSON parse on the shared isolate). More requests,
+// no long freeze. Revisit if a rescan's request count ever matters more than smoothness.
+const RESCAN_PAGE_LIMIT = 10;
 // stopReason is an open set. Decaid writes ShotDecisionReason.name (reaprime
 // lib/src/models/data/shot_state_event.dart:8): noScale, targetWeight, targetVolume, apiStop,
 // appStop, machineEnded, profileAdvance, profileSkip, error, disconnected, stoppingBackstop.
@@ -571,6 +575,16 @@ export function noteShotUpdated(shot: unknown): void {
   if (shot && typeof shot === "object" && (shot as AnyRecord).id) pendingUpdates.push(shot as AnyRecord);
 }
 
+let rescanRequested = false;
+/**
+ * A de1app history import landed (Decaid #1388 shotsImported, or an older host's de1app-* shotStored).
+ * Imported shots sort behind the newest shot, where the delta scan stops, so the next refresh
+ * re-reads the whole TAIL_DAYS window instead. Set across an in-flight run: its rerun picks it up.
+ */
+export function noteShotsImported(): void {
+  rescanRequested = true;
+}
+
 const slim = (shot: AnyRecord): AnyRecord => {
   const ax = shot.annotations && shot.annotations.extras;
   const rpm = ax && ax.rpm;
@@ -616,15 +630,20 @@ async function runRefresh(fetchFn: FetchLike, base: string): Promise<AnyRecord[]
   // ponytail: if the runtime's fetch exposes no headers, no etag is stored and the id+total
   // comparison does the same job; a shot deleted and another stored between runs keeps the same
   // total and is only noticed by the next full build (bump INDEX_VERSION).
-  const probe = await getPage(0, 1, !fresh && idx.etag ? { headers: { "If-None-Match": idx.etag } } : undefined);
+  // A rescan (noteShotsImported) rebuilds the tail from the window but keeps reps, so unchanged
+  // representatives are not refetched. Cleared before any await so an import mid-run reruns.
+  const rescan = rescanRequested && !fresh;
+  rescanRequested = false;
+  const probe = await getPage(0, 1, !fresh && !rescan && idx.etag ? { headers: { "If-None-Match": idx.etag } } : undefined);
   const head = probe.items[0];
-  const unchanged = !fresh && (probe.notModified || (probe.total === idx.total && (head ? head.id : null) === idx.newestShotId));
+  const unchanged = !fresh && !rescan && (probe.notModified || (probe.total === idx.total && (head ? head.id : null) === idx.newestShotId));
   if (!unchanged) {
+    if (rescan) idx.tail = [];
     let offset = 0, added = 0, hitKnown = false;
     while (!hitKnown) {
-      const page = await getPage(offset);
+      const page = await getPage(offset, rescan ? RESCAN_PAGE_LIMIT : SHOT_PAGE_LIMIT);
       for (const shot of page.items) {
-        if (!fresh && shot.id === idx.newestShotId) { hitKnown = true; break; }
+        if (!fresh && !rescan && shot.id === idx.newestShotId) { hitKnown = true; break; }
         if (now - Date.parse(shot.timestamp) > TAIL_DAYS * DAY_MS) { hitKnown = true; break; }
         foldShot(idx, shot, known);
         added++;
@@ -633,7 +652,8 @@ async function runRefresh(fetchFn: FetchLike, base: string): Promise<AnyRecord[]
       if (page.items.length === 0 || offset >= page.total) break;
     }
     // A total that does not match what we saw means a delete: reconcile against the id list, no re-page.
-    if (!fresh && probe.total !== idx.total + added) {
+    // A rescan already rebuilt the tail from live shots, so it has nothing to reconcile.
+    if (!fresh && !rescan && probe.total !== idx.total + added) {
       const res = await fetchFn(base + "/shots/ids");
       if (!res.ok) throw new Error("HTTP " + res.status + " fetching shot ids");
       pruneTail(idx, now, new Set(await res.json()));

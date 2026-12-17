@@ -19,6 +19,7 @@ import {
   applyTitleDisambiguation,
   assignSlots,
   refreshRecentFavourites,
+  noteShotsImported,
 } from '../src/utils/recent-favs.ts';
 
 function makeShot(id, timestamp, overrides) {
@@ -455,6 +456,31 @@ const scans = (calls) => calls.filter((c) => c.indexOf('/shots?limit=100') >= 0)
   assert.ok(fourth.calls.some((c) => c.indexOf('/shots/ids') >= 0), 'a total mismatch reconciles against /shots/ids');
   assert.equal(after.some((a) => a.sourceShotId === 's3'), false, 'the deleted shot is pruned');
   assert.equal(kv.shotIndex.tail.length, 2);
+}
+
+{
+  // Decaid #1388: a de1app import lands behind the newest shot. The delta scan stops at the known
+  // head and misses it; noteShotsImported rescans the window once, with no by-id fetches.
+  const shots = [shotAt('live', 0.5, 'L'), shotAt('old', 10, 'O')];
+  const kv = {};
+  await refreshRecentFavourites(makeBridge(shots, kv).fetchFn, BASE);
+  shots.splice(1, 0, shotAt('de1app-2', 2, 'I'), shotAt('de1app-1', 3, 'I'));
+  shots.push(shotAt('de1app-0', 200, 'I'));   // outside TAIL_DAYS: never indexed
+  await refreshRecentFavourites(makeBridge(shots, kv).fetchFn, BASE);
+  assert.equal(kv.shotIndex.tail.some((t) => t.id === 'de1app-2'), false, 'plain delta misses imports behind the head');
+
+  noteShotsImported();
+  const { fetchFn, calls } = makeBridge(shots, kv);
+  const autos = await refreshRecentFavourites(fetchFn, BASE);
+  assert.deepEqual(kv.shotIndex.tail.map((t) => t.id).sort(), ['de1app-1', 'de1app-2', 'live', 'old'], 'rescan folds the window once, no dupes');
+  assert.ok(autos.some((a) => a.sourceShotId === 'de1app-2'), 'imported group reaches the strip');
+  assert.ok(calls.some((c) => c.indexOf('/shots?limit=10&') >= 0), 'rescan pages 10 rows');
+  assert.equal(calls.some((c) => c.indexOf('/shots/ids') >= 0), false, 'rescan does not reconcile');
+  assert.equal(kv.shotIndex.total, shots.length);
+
+  const again = makeBridge(shots, kv);
+  await refreshRecentFavourites(again.fetchFn, BASE);
+  assert.equal(scans(again.calls) + again.calls.filter((c) => c.indexOf('/shots?limit=10&') >= 0).length, 0, 'the flag is one-shot');
 }
 
 {

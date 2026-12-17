@@ -19,7 +19,7 @@ import { renderAutoFavEditPage } from "./pages/auto-fav-edit";
 import { renderRecipeEditPage } from "./pages/recipe-edit";
 import { renderSelectRecipePage } from "./pages/select-recipe";
 import { renderBcImportPage } from "./pages/bc-import";
-import { refreshRecentFavourites, shotPatchAffectsRecents, noteShotUpdated, explicitRecipeSlot, migrateRecipeSlots, dropSuggestedRecipes, dedupeRecipeSlots, clearBeanlessRecipeWorkflows, restoreZeroGrindRecipeWorkflows, clearBeanlessFavouriteWorkflows, dedupeFavSlots, fattenFavouriteProfiles, favouritesNeedProfileRepair } from "./utils/recent-favs";
+import { refreshRecentFavourites, shotPatchAffectsRecents, noteShotUpdated, noteShotsImported, explicitRecipeSlot, migrateRecipeSlots, dropSuggestedRecipes, dedupeRecipeSlots, clearBeanlessRecipeWorkflows, restoreZeroGrindRecipeWorkflows, clearBeanlessFavouriteWorkflows, dedupeFavSlots, fattenFavouriteProfiles, favouritesNeedProfileRepair } from "./utils/recent-favs";
 import {
   deriveSelection,
   recipeIdOf,
@@ -588,6 +588,9 @@ export default function createPlugin(host: PluginHost): PluginInstance {
 
     onEvent(event: PluginEvent) {
       if (event.name === "shotStored") {
+        // Older hosts (before Decaid #1388) send one shotStored per de1app import write.
+        const id = event.payload && event.payload.id;
+        if (typeof id === "string" && id.startsWith("de1app-")) noteShotsImported();
         refreshRecents();
         if (typeof fetch === "function" && decrementBatchWeight) {
           // ponytail: serialised so an import's burst of events means one shot fetch in flight, not thousands.
@@ -596,6 +599,11 @@ export default function createPlugin(host: PluginHost): PluginInstance {
             .then((wrote) => { if (wrote) announce({ what: "workflow" }); })
             .catch((e: unknown) => log(`batch weight update failed: ${e instanceof Error ? e.message : String(e)}`));
         }
+      } else if (event.name === "shotsImported") {
+        // Decaid #1388: one event per de1app history import, replacing per-shot shotStored. Rescan
+        // the tail window once. Imported history is not a bag being used: never touch batch weight.
+        noteShotsImported();
+        refreshRecents();
       } else if (event.name === "shotUpdated") {
         // The workflow, the rpm annotation and the rating feed the recents; a note edit does not.
         // A missing or unreadable patch refreshes (fail safe). The event carries the edited shot.

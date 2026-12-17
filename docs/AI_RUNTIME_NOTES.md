@@ -37,7 +37,7 @@ Consequences that bite:
   example — can call `fetch` directly. Still guard with `typeof fetch === 'function'`:
   the permission can be absent. The dev-server's vm does pass Node's `fetch` in
   (`dev-server.mjs`'s `loadPlugin()`), so those paths really run locally.
-- `onEvent` receives `shotStored` / `shotUpdated` only with the `events.shots` permission
+- `onEvent` receives `shotStored` / `shotUpdated` / `shotsImported` only with the `events.shots` permission. Decaid 0.9.6+ (#1388) sends one `shotsImported` per de1app history import instead of a `shotStored` per shot; DYE2 rescans the recents tail window once and never decrements batch weight for it (older hosts' `de1app-*` `shotStored` get the same treatment)
   (`plugin_manager.dart:2478`); the dev server never dispatches either, so anything gated on
   them needs another trigger for local dev (a page's own explicit call, for instance).
 - Do not import browser APIs into plugin-runtime code, and do not expect a script string to

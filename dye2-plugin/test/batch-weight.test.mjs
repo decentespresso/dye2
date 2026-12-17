@@ -26,6 +26,8 @@ await run('s3');
 assert.equal(puts.length, 1, 'old shot');
 await run('s4');
 assert.equal(puts.length, 1, 'no batch');
+await run('de1app-1710510622');
+assert.equal(puts.length, 1, 'older hosts: a de1app import id never fetches or decrements');
 await run('s5');
 assert.deepEqual(puts[1], ['b2', { weightRemaining: 0 }]);
 console.log('ok   batch-weight: decrement, dedupe, age guard, no batch, clamp');

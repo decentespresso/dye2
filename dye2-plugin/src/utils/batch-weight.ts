@@ -13,6 +13,8 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 /** Resolves true when a batch was written. */
 export async function decrementBatchForShot(fetchFn: FetchLike, base: string, shotId: unknown, now: number = Date.now()): Promise<boolean> {
   if (typeof shotId !== "string" || !shotId || handled.has(shotId)) return false;
+  // Older hosts send shotStored for each de1app history import; those never drew from a bag.
+  if (shotId.startsWith("de1app-")) return false;
   handled.add(shotId);
   const sr = await fetchFn(`${base}/shots/${encodeURIComponent(shotId)}`);
   if (!sr.ok) return false;
