@@ -44,7 +44,10 @@ const INDEX_KEY = "shotIndex";
 // 2: tail rows carry `rid`, index carries `uses`. 3: tail `key` is name-keyed, not batch-keyed
 // (dye2#44) -- a stored row keeps the key it was folded with, and the delta sync only folds new
 // shots, so without this bump the old per-bag duplicates would outlive the fix by TAIL_DAYS.
-const INDEX_VERSION = 3;
+// 4: one rebuild on upgrade (Decaid #1388). An index kept by <= 0.1.49 may lack de1app imports it
+// never saw (batch ignored, or stopped behind the newest shot). A rollback writes v3, so each
+// upgrade after one rebuilds again.
+const INDEX_VERSION = 4;
 
 function norm(v: unknown): string {
   return String(v == null ? "" : v).trim().toLowerCase();

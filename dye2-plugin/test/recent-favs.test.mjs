@@ -426,7 +426,7 @@ const scans = (calls) => calls.filter((c) => c.indexOf('/shots?limit=100') >= 0)
   assert.equal(calls.some((c) => c.indexOf('POST /store/dye2.reaplugin/recipes') >= 0), false, 'the refresh never writes the recipes key');
   // 3 since dye2#44: a stored tail row keeps the key it was folded with, so the switch to
   // name-keyed groups needs the version bump to force one full rebuild.
-  assert.equal(kv.shotIndex.v, 3);
+  assert.equal(kv.shotIndex.v, 4);
   assert.equal(kv.shotIndex.total, 3);
 }
 
@@ -477,6 +477,13 @@ const scans = (calls) => calls.filter((c) => c.indexOf('/shots?limit=100') >= 0)
   assert.ok(calls.some((c) => c.indexOf('/shots?limit=10&') >= 0), 'rescan pages 10 rows');
   assert.equal(calls.some((c) => c.indexOf('/shots/ids') >= 0), false, 'rescan does not reconcile');
   assert.equal(kv.shotIndex.total, shots.length);
+
+  // Upgrade from a stale <= 0.1.49 index (v3, imports missing): one full rebuild recovers them.
+  const stale = { ...kv.shotIndex, v: 3, tail: kv.shotIndex.tail.filter((t) => t.id === 'live' || t.id === 'old') };
+  const kvUp = { shotIndex: stale };
+  await refreshRecentFavourites(makeBridge(shots, kvUp).fetchFn, BASE);
+  assert.deepEqual(kvUp.shotIndex.tail.map((t) => t.id).sort(), ['de1app-1', 'de1app-2', 'live', 'old'], 'v3 index rebuilds on upgrade');
+  assert.equal(kvUp.shotIndex.v, 4);
 
   const again = makeBridge(shots, kv);
   await refreshRecentFavourites(again.fetchFn, BASE);

@@ -1412,7 +1412,7 @@ async function uploadShotToVisualizer(shotId) {
 	var DAY_MS = 864e5;
 	var STALE_DAYS = 60;
 	var INDEX_KEY = "shotIndex";
-	var INDEX_VERSION = 3;
+	var INDEX_VERSION = 4;
 	function norm(v) {
 		return String(v == null ? "" : v).trim().toLowerCase();
 	}
