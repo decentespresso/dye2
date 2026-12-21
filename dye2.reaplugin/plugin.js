@@ -470,6 +470,16 @@ document.addEventListener('click', function (e) {
   `;
 	}
 	/**
+	* Decaid adds X-Frame-Options: SAMEORIGIN, and before 0.9.5 nothing that lets the skin, on its
+	* own port, frame a plugin page. A browser ignores that header where frame-ancestors is present.
+	*/
+	var HTML_HEADERS = {
+		"Content-Type": "text/html; charset=utf-8",
+		"Content-Security-Policy": "frame-ancestors 'self' http://localhost:* http://127.0.0.1:*"
+	};
+	var frameReadyScript = `
+if (window.parent !== window) window.parent.postMessage({ type: 'streamline:ready' }, '*');`;
+	/**
 	* Page shell for dev-style pages (Tailwind + REA CSS variables).
 	* Use this instead of pageShell() for pages ported from dev/.
 	*/
@@ -477,6 +487,7 @@ document.addEventListener('click', function (e) {
 		return html(_templateObject || (_templateObject = _taggedTemplateLiteral([
 			"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <!-- interactive-widget=overlays-content: on-screen keyboard overlays the page instead of resizing/shrinking it -->\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, interactive-widget=overlays-content\" />\n  <title>DYE2 - ",
 			"</title>\n  <!-- First in <head>, ahead of the stylesheets, so data-theme is set before first paint. -->\n  <script>",
+			"<\/script>\n  <script>",
 			"<\/script>\n  <style>",
 			"</style>\n  <style>",
 			"",
@@ -486,7 +497,7 @@ document.addEventListener('click', function (e) {
 			"<\/script>\n  ",
 			"\n  ",
 			"\n</body>\n</html>"
-		])), title, themeBootstrap, tailwind_generated_default, cssVarFallbacks(), styles, content, fitScript, pmFlashScript, scripts.map((s) => `<script>${s}<\/script>`).join("\n"), opts.echarts ? "<script src=\"echarts\" charset=\"utf-8\" onload=\"window.dispatchEvent(new Event('dye2-echarts-ready'))\"><\/script>" : "");
+		])), title, themeBootstrap, frameReadyScript, tailwind_generated_default, cssVarFallbacks(), styles, content, fitScript, pmFlashScript, scripts.map((s) => `<script>${s}<\/script>`).join("\n"), opts.echarts ? "<script src=\"echarts\" charset=\"utf-8\" onload=\"window.dispatchEvent(new Event('dye2-echarts-ready'))\"><\/script>" : "");
 	}
 	//#endregion
 	//#region src/utils/dev-api.ts
@@ -3640,7 +3651,7 @@ initializeDyeGrinders().catch(e => console.error('initializeDyeGrinders failed:'
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Grinders", content$11, styles$13, [
 				devApiScript,
 				useSortScript,
@@ -4024,7 +4035,7 @@ initializeDyeEquipment().catch(e => console.error('initializeDyeEquipment failed
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Equipment", content$10, styles$12, [
 				devApiScript,
 				dyeConfirmScript,
@@ -4331,7 +4342,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Beans", content$9, dyePickerCss + archivedCss, [
 				devApiScript,
 				useSortScript,
@@ -4844,7 +4855,7 @@ initializeDyeGrinders().catch(e => console.error('initializeDyeGrinders failed:'
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Grinder", content$8, styles$11, [
 				devApiScript,
 				useSortScript,
@@ -5366,7 +5377,7 @@ initializeDyeBaskets().catch(e => console.error('initializeDyeBaskets failed:', 
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Filter Basket", content$7, styles$10, [
 				devApiScript,
 				cardLongPressScript,
@@ -5691,7 +5702,7 @@ initializeDyeProfiles().catch(e => console.error('initializeDyeProfiles failed:'
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Profile", content$6, styles$9, [devApiScript, pageScript$10])
 		};
 	}
@@ -5922,7 +5933,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Roaster", content$5, styles$8, [
 				devApiScript,
 				useSortScript,
@@ -6679,7 +6690,7 @@ initializeDyeAddBean().catch(e => console.error('initializeDyeAddBean failed:', 
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Add New Beans", content$4, styles$7 + dyeConfirmCss, [
 				devApiScript,
 				datePickerScript(),
@@ -9835,6 +9846,8 @@ function setupExportShot() {
     if (dropdown) dropdown.classList.remove('open');
     const shot = shots[currentShotIndex];
     if (!shot) return;
+    // Decaid sets __DECENT_HOST__ in the main frame only, so a framed page asks the skin.
+    if (window.parent !== window) { window.parent.postMessage({ type: 'streamline:share-shot', shotId: shot.id }, '*'); return; }
     const path = '/share.html?shot=' + encodeURIComponent(shot.id);
     if (window.__DECENT_HOST__) window.location.assign('http://127.0.0.1:3000' + path);
     else window.open('http://' + location.hostname + ':3000' + path, '_blank');
@@ -10000,6 +10013,9 @@ function referrerBack() {
 // again. history.length is also >1 for almost any webview session, so that branch used
 // to win nearly always and the REA fallback below rarely ran.
 function leaveDashboard() {
+  // Framed by the skin: ask it to close. The URLs below would boot a second copy of the skin
+  // inside the frame once a sub-page round trip has dropped ?return=.
+  if (window.parent !== window) { window.parent.postMessage({ type: 'streamline:close' }, '*'); return; }
   const ret = new URLSearchParams(location.search).get('return');
   if (ret) {
     // dyeApplied tells Streamline which item this visit applied (see lastApplied);
@@ -10303,7 +10319,7 @@ window.addEventListener('pageshow', async function(e) {
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Dashboard", buildContent$3(), styles$6 + dyeConfirmCss + shotSearchCss, [
 				devApiScript,
 				dyeConfirmScript,
@@ -10897,7 +10913,7 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Main Page Display", content$3, styles$5, [devApiScript, pageScript$6])
 		};
 	}
@@ -12053,7 +12069,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Edit Shot", buildContent$2(), styles$4 + dyeConfirmCss + shotSearchCss, [
 				devApiScript,
 				dyeConfirmScript,
@@ -12501,7 +12517,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Auto Favourites", content$2, styles$3, [
 				devApiScript,
 				useSortScript,
@@ -13516,7 +13532,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Edit Auto Favourite", buildContent$1(), styles$2, [
 				devApiScript,
 				datePickerScript(),
@@ -15339,7 +15355,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Edit Recipes", buildContent(), styles$1 + dyeConfirmCss, [
 				devApiScript,
 				dyeConfirmScript,
@@ -15562,7 +15578,7 @@ window.addEventListener('pageshow', function(e) { if (e.persisted) window.locati
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Select Recipe", content$1, dyePickerCss + recipeCardCss, [
 				devApiScript,
 				favDateScript,
@@ -16045,7 +16061,7 @@ bcInit();
 		return {
 			requestId: request.requestId,
 			status: 200,
-			headers: { "Content-Type": "text/html; charset=utf-8" },
+			headers: HTML_HEADERS,
 			body: devPageShell("Import from Beanconqueror", content, styles, [devApiScript, pageScript])
 		};
 	}

@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { lucideIcon } from "../utils/lucide";
 import {
@@ -820,7 +820,7 @@ export function renderAutoFavEditPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Edit Auto Favourite", buildContent(), styles, [devApiScript, datePickerScript(), pageScript]),
   };
 }

@@ -377,6 +377,20 @@ function cssVarFallbacks(): string {
 }
 
 /**
+ * Decaid adds X-Frame-Options: SAMEORIGIN, and before 0.9.5 nothing that lets the skin, on its
+ * own port, frame a plugin page. A browser ignores that header where frame-ancestors is present.
+ */
+export const HTML_HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Content-Security-Policy": "frame-ancestors 'self' http://localhost:* http://127.0.0.1:*",
+};
+
+// Streamline opens DYE2 in a full-screen frame over its dashboard. This says the frame was
+// allowed; without it the skin falls back to opening the page on its own.
+const frameReadyScript = `
+if (window.parent !== window) window.parent.postMessage({ type: 'streamline:ready' }, '*');`;
+
+/**
  * Page shell for dev-style pages (Tailwind + REA CSS variables).
  * Use this instead of pageShell() for pages ported from dev/.
  */
@@ -396,6 +410,7 @@ export function devPageShell(
   <title>DYE2 - ${title}</title>
   <!-- First in <head>, ahead of the stylesheets, so data-theme is set before first paint. -->
   <script>${themeBootstrap}</script>
+  <script>${frameReadyScript}</script>
   <style>${tailwindCss}</style>
   <style>${cssVarFallbacks()}${styles}</style>
 </head>

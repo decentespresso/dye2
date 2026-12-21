@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { cardLongPressScript } from "../utils/fav-card-tap";
 import { dyeConfirmScript } from "../utils/shared-components";
@@ -517,7 +517,7 @@ export function renderBasketPickerPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Select Filter Basket", content, styles, [devApiScript, cardLongPressScript, dyeConfirmScript, pageScript]),
   };
 }

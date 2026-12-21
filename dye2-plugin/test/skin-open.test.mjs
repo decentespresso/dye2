@@ -7,7 +7,7 @@
  * skin-names.ts must only emit ids the router knows. Run: npm test
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { skinSurfaces, SKIN_LOCATIONS } from '../src/utils/skin-names.ts';
 
 const manifest = JSON.parse(readFileSync(new URL('../manifest.src.json', import.meta.url), 'utf8'));
@@ -69,3 +69,20 @@ assert.ok(/applyHere \? null : pickerReturn\(\)/.test(picker),
   'and apply=1 takes the write path instead of the hand-back path');
 
 console.log('skin-open: ok');
+
+// The skin opens DYE2 in a frame. Every page must allow it, and the dashboard must leave by
+// message there: its other exits are URLs that would boot a second skin inside the frame.
+const pages = new URL('../src/pages/', import.meta.url);
+for (const file of readdirSync(pages)) {
+  const page = readFileSync(new URL(file, pages), 'utf8');
+  assert.ok(page.includes('headers: HTML_HEADERS'), `${file} sends the frame-ancestors header`);
+}
+const shellSrc = readFileSync(new URL('../src/utils/dev-shell.ts', import.meta.url), 'utf8');
+assert.match(shellSrc, /frame-ancestors 'self' http:\/\/localhost:\*/);
+assert.match(shellSrc, /<script>\$\{frameReadyScript\}<\/script>/);
+const dash = readFileSync(new URL('dashboard.ts', pages), 'utf8');
+const leave = dash.slice(dash.indexOf('function leaveDashboard('), dash.indexOf('function setupReadNote('));
+assert.ok(leave.indexOf("'streamline:close'") > 0
+  && leave.indexOf("'streamline:close'") < leave.indexOf('referrerBack()'), 'a framed dashboard closes by message');
+
+console.log('skin-open framing: ok');

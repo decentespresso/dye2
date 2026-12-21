@@ -78,6 +78,7 @@ function leave({ search = "", referrer = "", host = "localhost", port = "8080", 
     URL, URLSearchParams, location: loc, Date: { now: () => 123 },
     window: { location: loc }, document: { referrer }, lastApplied: "recipe:2", encodeURIComponent,
   });
+  ctx.window.parent = ctx.window;
   vm.runInContext(src + "\nleaveDashboard();", ctx);
   return loc.href;
 }

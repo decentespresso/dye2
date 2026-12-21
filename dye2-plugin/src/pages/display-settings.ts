@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { SKIN_LOCATIONS, STRIP_ITEMS } from "../utils/skin-names";
 
@@ -354,7 +354,7 @@ export function renderDisplaySettingsPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Main Page Display", content, styles, [devApiScript, pageScript]),
   };
 }

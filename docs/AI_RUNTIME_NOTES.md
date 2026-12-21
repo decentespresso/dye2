@@ -109,6 +109,14 @@ Do not make it absolute.
 There is one shell and one visual language. The old `pages/layout.ts` shell, `src/components/`
 and `src/api/client.ts` were dead code and are deleted; older docs that mention them are stale.
 
+### Framed by the skin
+
+Streamline opens DYE2 in a full-screen iframe on another origin. Every page must return
+`HTML_HEADERS` (`frame-ancestors`) and use this shell, which posts `streamline:ready`; without
+either the skin falls back to a page navigation. In a frame, never navigate to a skin URL other
+than the `?return=` one: it boots a second skin. Post `streamline:close` instead, as
+`leaveDashboard()` does. `window.__DECENT_HOST__` does not exist in a frame.
+
 ## CSS Variables Are Plugin-Defined
 
 `cssVarFallbacks()` (`dev-shell.ts`) defines `--mimoja-blue`, `--box-color`, `--text-primary`

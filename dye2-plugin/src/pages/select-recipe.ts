@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { recipeUseSortScript, ratingSortScript } from "../utils/recipe-sort";
 import { favCardTapScript, cardLongPressScript } from "../utils/fav-card-tap";
@@ -219,7 +219,7 @@ export function renderSelectRecipePage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Select Recipe", content, dyePickerCss + recipeCardCss, [devApiScript, favDateScript, pageScript]),
   };
 }

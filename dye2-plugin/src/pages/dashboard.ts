@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { nameComboCss, nameComboHtml, nameComboScript } from "../utils/name-combo";
 import { shotPagingScript } from "../utils/shot-paging";
@@ -1806,6 +1806,8 @@ function setupExportShot() {
     if (dropdown) dropdown.classList.remove('open');
     const shot = shots[currentShotIndex];
     if (!shot) return;
+    // Decaid sets __DECENT_HOST__ in the main frame only, so a framed page asks the skin.
+    if (window.parent !== window) { window.parent.postMessage({ type: 'streamline:share-shot', shotId: shot.id }, '*'); return; }
     const path = '/share.html?shot=' + encodeURIComponent(shot.id);
     if (window.__DECENT_HOST__) window.location.assign('http://127.0.0.1:3000' + path);
     else window.open('http://' + location.hostname + ':3000' + path, '_blank');
@@ -1971,6 +1973,9 @@ function referrerBack() {
 // again. history.length is also >1 for almost any webview session, so that branch used
 // to win nearly always and the REA fallback below rarely ran.
 function leaveDashboard() {
+  // Framed by the skin: ask it to close. The URLs below would boot a second copy of the skin
+  // inside the frame once a sub-page round trip has dropped ?return=.
+  if (window.parent !== window) { window.parent.postMessage({ type: 'streamline:close' }, '*'); return; }
   const ret = new URLSearchParams(location.search).get('return');
   if (ret) {
     // dyeApplied tells Streamline which item this visit applied (see lastApplied);
@@ -2275,7 +2280,7 @@ export function renderDashboardPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Dashboard", buildContent(), styles + dyeConfirmCss + shotSearchCss, [devApiScript, dyeConfirmScript, shotPagingScript, shotSearchScript, chartScript, cardLongPressScript, grinderLimitsScript, grindStepScript, pageScript], { echarts: true }),
   };
 }

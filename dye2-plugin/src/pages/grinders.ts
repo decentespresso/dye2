@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { useSortScript } from "../utils/recipe-sort";
 import { buildGrinderBodyScript, grinderLimitsScript, grindStepScript } from "../utils/grinder-form";
@@ -596,7 +596,7 @@ export function renderGrindersPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Grinders", content, styles, [devApiScript, useSortScript, buildGrinderBodyScript, grinderLimitsScript, grindStepScript, cardLongPressScript, dyeConfirmScript, pageScript]),
   };
 }

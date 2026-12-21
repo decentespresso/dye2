@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { useSortScript } from "../utils/recipe-sort";
 import { grinderLimitsScript } from "../utils/grinder-form";
@@ -509,7 +509,7 @@ export function renderGrinderPickerPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Select Grinder", content, styles, [devApiScript, useSortScript, grinderLimitsScript, pageScript]),
   };
 }

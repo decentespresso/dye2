@@ -1,4 +1,4 @@
-import { devPageShell } from "../utils/dev-shell";
+import { devPageShell, HTML_HEADERS } from "../utils/dev-shell";
 import { devApiScript } from "../utils/dev-api";
 import { grindStepScript } from "../utils/grinder-form";
 import { lucideIcon } from "../utils/lucide";
@@ -1712,7 +1712,7 @@ export function renderRecipeEditPage(request: HttpRequest): HttpResponse {
   return {
     requestId: request.requestId,
     status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: HTML_HEADERS,
     body: devPageShell("Edit Recipes", buildContent(), styles + dyeConfirmCss, [devApiScript, dyeConfirmScript, grindStepScript, pageScript]),
   };
 }
