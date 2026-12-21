@@ -1051,6 +1051,7 @@ async function renderLastShot() {
       if (merged.measurements && merged.measurements.length > 0) {
         plotHistoricalShot(merged.measurements, merged.workflow);
       }
+      if (merged.id === latestShotId) snapPut('meas', { id: merged.id, measurements: merged.measurements });
       prefetchNeighbourShot(at);
     }).catch(function (e) { clearTimeout(slowChart); console.warn('Could not fetch full shot data:', e); });
   } else if (shot.measurements.length > 0) {
@@ -2134,8 +2135,78 @@ function wireDashboardControls() {
   });
 }
 
+// Paint what this page last showed, before any read. The page state goes straight back to
+// empty and the page takes no taps until the live data lands: the steppers save 500ms after a
+// tap, so one made on the copy would otherwise write a number worked out from it. Returns
+// whether Next Shot was painted.
+const setPageInert = on => { const el = document.getElementById('dye-dash-root'); if (el) el.inert = on; };
+function paintSnapshot() {
+  const pending = k => sessionStorage.getItem(k);
+  const wf = snapGet('wf'), shot = snapGet('shot'), edited = pending('dye_editShotId');
+  let painted = false;
+  try {
+    // Back from editing an older shot: that one is shown, so the newest would only flash by.
+    if (shot && (!edited || edited === String(shot.id))) {
+      shots = [withSnapMeasurements(shot)];
+      shotsTotal = snapGet('total') || 1;
+      if (!shots[0].measurements) shots[0].measurements = [];   // no fetch from here
+      const pic = snapGet('chart'), chartEl = document.getElementById('plotly-chart');
+      if (pic && chartEl && pic.key === chartPicKey(shot)) {
+        const img = new Image();
+        img.decoding = 'sync';   // in the first paint, not a frame after it
+        img.alt = '';
+        img.style.cssText = 'display:block;width:100%;height:100%;';
+        img.src = pic.src;
+        chartEl.replaceChildren(img);
+      }
+      renderLastShot();
+    }
+    // A favourite or recipe about to be applied replaces all of Next Shot.
+    if (wf && !pending('dye_selectedAutoFavId') && !pending('dye_selectedRecipeId')) {
+      currentWorkflow = wf;
+      grinders = snapGet('grinders') || [];
+      recipes = snapGet('recipes') || [];
+      painted = true;
+      setPageInert(true);
+      renderNextShot();
+    }
+  } catch (e) { console.warn('snapshot paint failed', e); }
+  shots = []; shotsTotal = 0; currentWorkflow = null; grinders = []; recipes = [];
+  return painted;
+}
+
+// A shot's measurements never change, so the newest shot's are read from the bridge only once.
+let snapMeas;
+function withSnapMeasurements(shot) {
+  if (snapMeas === undefined) snapMeas = snapGet('meas');
+  return shot && snapMeas && snapMeas.id === shot.id ? { ...shot, measurements: snapMeas.measurements } : shot;
+}
+
+// A picture of the newest shot's chart, shown on return until the real one is drawn.
+const chartPicKey = shot => shot.id + (chartIsDark() ? ':dark' : ':light');
+function onChartDrawn(measurements) {
+  (window.requestIdleCallback || setTimeout)(() => {
+    const shot = shots[currentShotIndex];
+    const canvas = document.querySelector('#plotly-chart canvas');
+    if (!canvas || !shot || shot.id !== latestShotId || shot.measurements !== measurements) return;
+    const key = chartPicKey(shot), had = snapGet('chart');
+    if (!had || had.key !== key) snapPut('chart', { key: key, src: canvas.toDataURL() });
+  });
+}
+
+window.addEventListener('pagehide', () => {
+  if (!currentWorkflow) return;   // never finished loading
+  snapPut('wf', currentWorkflow);
+  snapPut('grinders', grinders);
+  snapPut('recipes', recipes);
+  if (shotFilter || !shots[0]) { sessionStorage.removeItem('dye_snap_shot'); return; }
+  snapPut('shot', { ...shots[0], measurements: undefined });
+  snapPut('total', shotsTotal);
+});
+
 async function initializeDyeDashboard() {
   wireDashboardControls();
+  const painted = paintSnapshot();
 
   // The unfiltered KV favourites array, read in the same batch as everything else.
   let allFavs = [];
@@ -2152,7 +2223,7 @@ async function initializeDyeDashboard() {
       getAutoFavourites().catch(() => []),
     ]);
     latestShotId = latestResult ? latestResult.id : null;
-    seedLatestShot(latestResult, countResult && typeof countResult.total === 'number' ? countResult.total : null);
+    seedLatestShot(withSnapMeasurements(latestResult), countResult && typeof countResult.total === 'number' ? countResult.total : null);
     // Returning from edit-shot: land back on the shot they were editing, not the newest. That
     // needs the real window, so this one path waits for it rather than painting the newest and
     // jumping. Every other open paints from the seed.
@@ -2181,6 +2252,13 @@ async function initializeDyeDashboard() {
   } catch (e) {
     console.error('DYE Dashboard: Failed to load data:', e);
     shots = []; shotsTotal = 0; currentWorkflow = null; grinders = [];
+  }
+  if (painted) {
+    setPageInert(false);
+    const tabs = document.getElementById('dye-grinder-tabs');
+    if (tabs && !grinders.length) tabs.innerHTML = '';   // renderGrinderTabs leaves an empty list alone
+    // The machine could not be read: dashes, not old numbers over controls that do nothing.
+    if (!currentWorkflow) { currentWorkflow = {}; renderNextShot(); currentWorkflow = null; }
   }
 
   // Returning from the Auto Favourites picker: apply the chosen favourite to Next Shot.

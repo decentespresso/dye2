@@ -196,6 +196,7 @@ function chartBuildOption(traces, dtick, annotations, shapes) {
 // floats over whatever sits under the chart. Every "nothing to plot" exit calls this.
 function chartShowPlaceholder(el, text) {
   if (!el) return;
+  chartPendingPlot = null;   // a held draw must not land on top of this
   if (window.echarts) {
     var chart = echarts.getInstanceByDom(el);
     if (chart && !chart.isDisposed()) chart.dispose();
@@ -206,7 +207,7 @@ function chartShowPlaceholder(el, text) {
 
 function chartClearPlaceholder(el) {
   if (!el) return;
-  var ph = el.querySelector('.dye-chart-empty');
+  var ph = el.querySelector('.dye-chart-empty, img');
   if (ph) ph.remove();
 }
 
@@ -215,21 +216,36 @@ function chartClearPlaceholder(el) {
 // caller's .catch, leaving a blank chart that nothing redraws. Hold the draw and replay it
 // on the script's load event instead.
 var chartPendingPlot = null;
-window.addEventListener('dye2-echarts-ready', function () {
+var chartPlotted = null;   // the measurements array now drawn, and in which theme
+var chartPlottedDark = null;
+function chartPlotPending() {
   var p = chartPendingPlot;
   chartPendingPlot = null;
   if (!p) return;
   plotHistoricalShot(p[0], p[1]);
-});
+}
+window.addEventListener('dye2-echarts-ready', chartPlotPending);
 
 function plotHistoricalShot(measurements, workflow) {
   var el = document.getElementById('plotly-chart');
   if (!el) return;
   if (!window.echarts) {
+    if (!el.querySelector('img')) chartShowPlaceholder(el, 'Loading...');   // the dashboard's picture of this chart
     chartPendingPlot = [measurements, workflow];
-    chartShowPlaceholder(el, 'Loading...');
     return;
   }
+  // Drawing blocks the tablet for ~200ms, which froze the page cross-fade (dev-shell.ts
+  // @view-transition) until it looked like a cut. Draw once the fade is over. A WebView
+  // without activeViewTransition draws at once, as before.
+  var fade = document.activeViewTransition;
+  if (fade) {
+    chartPendingPlot = [measurements, workflow];
+    fade.finished.then(chartPlotPending, chartPlotPending);
+    return;
+  }
+
+  // Already on screen: the dashboard paints its snapshot, then renders the same shot live.
+  if (chartPlotted === measurements && chartPlottedDark === chartIsDark() && echarts.getInstanceByDom(el)) return;
 
   if (!measurements || measurements.length === 0) {
     chartShowPlaceholder(el, 'No shot data');
@@ -359,6 +375,9 @@ function plotHistoricalShot(measurements, workflow) {
   var chart = chartGetOrCreate(el);
   chart.setOption(option, { notMerge: true, lazyUpdate: false, silent: true });
   chartSettle(el);
+  chartPlotted = measurements;
+  chartPlottedDark = chartIsDark();
+  if (typeof onChartDrawn === 'function') onChartDrawn(measurements);
 }
 
 // echarts sizes itself from the container at draw time. The shell scales <body> by a

@@ -17,7 +17,7 @@ function shotFilterFieldHtml(field: string, label: string): string {
   return `<div>
     <div class="text-[var(--low-contrast-white)] text-[18px] mb-[6px]">${label}</div>
     <div class="dye-name-combo">
-      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" autocomplete="off" placeholder="Any ${label.toLowerCase()}">
+      <input id="dye-filter-${field}-input" class="dye-name-input" style="width:100%;padding-right:34px" autocomplete="off" enterkeyhint="done" placeholder="Any ${label.toLowerCase()}">
       <!-- Clears just this field -- shown only once it holds a pick, see setupFilterCombo. -->
       <button id="dye-filter-${field}-x" class="hidden" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--low-contrast-white);font-size:22px;line-height:1;cursor:pointer">×</button>
       <div id="dye-filter-${field}-drop" class="dye-name-drop"></div>
@@ -35,7 +35,7 @@ export function shotSearchPopupHtml(position: string): string {
         <div id="dye-search-popup" class="hidden absolute ${position} z-[45] bg-[var(--card-bg)] border border-[var(--profile-button-outline-color)] rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] px-[24px] py-[20px] flex flex-col gap-[18px]">
           <div class="flex items-center gap-[16px]">
             <div class="relative flex-1 min-w-0">
-              <input id="dye-search-input" type="text" autocomplete="off" spellcheck="false"
+              <input id="dye-search-input" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false"
                 placeholder="Coffee, roaster, profile, grinder, notes…"
                 class="w-full h-[54px] pl-[24px] pr-[44px] rounded-[23px] border-2 border-[var(--mimoja-blue)] bg-transparent text-[var(--text-primary)] text-[24px] outline-none">
               <!-- Clears just the free-text search -- shown only once something is typed. -->
@@ -62,11 +62,15 @@ export function shotSearchPopupHtml(position: string): string {
           <div class="flex justify-end">
             <button id="dye-shot-filter-clear" class="hidden text-[var(--mimoja-blue)] text-[20px] font-semibold cursor-pointer">Clear filters</button>
           </div>
-        </div>`;
+        </div>
+        <!-- Invisible, under the popup and over the rest of the page while it is open: a tap
+             outside closes the popup and does nothing else (setupShotSearch). -->
+        <div id="dye-search-backdrop" class="fixed inset-0 z-[44]"></div>`;
 }
 
 // The filter fields' combo look (dye-name-*). Dropdown matches the auto-fav-edit combo style.
 export const shotSearchCss = `
+  #dye-search-popup.hidden + #dye-search-backdrop { display: none; }
   .dye-name-combo { position: relative; }
   .dye-name-input {
     font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 400;
@@ -112,7 +116,9 @@ async function dsfGrinderRecords() {
 // one-tap shortcut outside the popup -- see setupShotNavigation -- and still resets this.
 function closeShotSearchPopup() {
   const popup = document.getElementById('dye-search-popup');
-  if (popup) popup.classList.add('hidden');
+  if (!popup) return;
+  if (popup.contains(document.activeElement)) document.activeElement.blur();   // drops the keyboard
+  popup.classList.add('hidden');
 }
 
 function setupShotSearch(btnId) {
@@ -127,6 +133,10 @@ function setupShotSearch(btnId) {
     popup.classList.toggle('hidden');
     if (!popup.classList.contains('hidden')) input.focus();
   });
+
+  // The filters are already live, so closing only has to get out of the way. A search still
+  // inside the typing delay runs when its timer does.
+  document.getElementById('dye-search-backdrop')?.addEventListener('click', closeShotSearchPopup);
 
   input.addEventListener('input', () => {
     if (xBtn) xBtn.classList.toggle('hidden', !input.value);
@@ -151,6 +161,7 @@ function setupShotSearch(btnId) {
       clearTimeout(timer);
       dsfSearchText = input.value.trim();
       applyShotFilters().catch(e => console.warn(e));
+      closeShotSearchPopup();
     }
     if (e.key === 'Escape') { clearTimeout(timer); closeShotSearchPopup(); }
   });
@@ -177,9 +188,15 @@ function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
 
   // Substring, case-insensitive, on the same label the row shows -- the bean labels are
   // "<roaster> <name>", so typing either half narrows to it.
+  let matches = [];
+  function pick(opt) {
+    setValue(opt.label);
+    drop.classList.remove('open');
+    onPick(opt);
+  }
   function paintDrop(query) {
     const q = (query || '').trim().toLowerCase();
-    const matches = q ? cache.filter(o => o.label.toLowerCase().includes(q)) : cache;
+    matches = q ? cache.filter(o => o.label.toLowerCase().includes(q)) : cache;
     drop.innerHTML = '';
     if (!matches.length) {
       drop.insertAdjacentHTML('beforeend', '<div class="dye-name-empty">No matches</div>');
@@ -190,9 +207,7 @@ function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
         row.textContent = opt.label;
         row.addEventListener('mousedown', (ev) => {
           ev.preventDefault();
-          setValue(opt.label);
-          drop.classList.remove('open');
-          onPick(opt);
+          pick(opt);
         });
         drop.appendChild(row);
       });
@@ -216,6 +231,16 @@ function setupFilterCombo(inputId, dropId, loadOptions, onPick, onClear) {
   input.addEventListener('click', () => { input.select(); openDrop(''); });
   // Each keystroke re-filters the already-loaded list -- no refetch, cache is in hand.
   input.addEventListener('input', () => openDrop(input.value));
+  // Enter closes the popup. Text typed but not picked yet takes its one match first; with
+  // several (or none) the list stays up, since closing would silently drop what was typed.
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (input.value.trim() && input.value !== picked) {
+      if (matches.length !== 1) return;
+      pick(matches[0]);
+    }
+    closeShotSearchPopup();
+  });
   input.addEventListener('blur', () => setTimeout(() => {
     drop.classList.remove('open');
     if (input.value !== picked) input.value = picked;   // typed-but-never-picked: undo it

@@ -408,6 +408,10 @@ export function devPageShell(
   <!-- interactive-widget=overlays-content: on-screen keyboard overlays the page instead of resizing/shrinking it -->
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=overlays-content" />
   <title>DYE2 - ${title}</title>
+  <!-- No paint until the page scripts have run (the marker after them). The cross-fade below
+       otherwise starts on a half-parsed page: unscaled, then empty, then filled. The old page
+       stays up meanwhile. Chromium 124+; ignored elsewhere. -->
+  <link rel="expect" href="#dye-page-ready" blocking="render" />
   <!-- First in <head>, ahead of the stylesheets, so data-theme is set before first paint. -->
   <script>${themeBootstrap}</script>
   <script>${frameReadyScript}</script>
@@ -419,6 +423,7 @@ export function devPageShell(
   <script>${fitScript}</script>
   <script>${pmFlashScript}</script>
   ${scripts.map((s) => `<script>${s}</script>`).join("\n")}
+  <i id="dye-page-ready" hidden></i>
   ${/* Last in body so the ~500 KB parse does not block the first data request; a page script that touches echarts at top level would now fail. Served by our own "echarts" route, never a CDN — the tablet is offline. Deliberately
         page-relative so it resolves under both runtimes: /api/v1/plugins/dye2.reaplugin/
         dashboard -> .../echarts on the tablet, and /dashboard -> /echarts on the dev server. */

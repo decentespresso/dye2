@@ -88,3 +88,30 @@ console.log('ok   search popup: dsfBuildFilter composes free text and picked fie
 }
 
 console.log('ok   search popup: typing narrows a combo dropdown');
+
+// Enter in a filter field: closes the popup, taking typed text's one match first. Several
+// matches keep it open, since closing would drop what was typed.
+{
+  const { shotSearchScript } = await import("../src/utils/shot-search.ts");
+  const src = shotSearchScript.slice(shotSearchScript.indexOf("function setupFilterCombo("), shotSearchScript.indexOf("async function dsfBeanRecords"));
+  const press = async (typed) => {
+    const on = {}, picks = [];
+    let closed = false;
+    const cls = { add() {}, remove() {}, toggle() {} };
+    const input = { value: "", select() {}, addEventListener: (t, f) => { on[t] = f; } };
+    const drop = { classList: cls, insertAdjacentHTML() {}, appendChild() {} };
+    const document = {
+      getElementById: id => (id === "f-input" ? input : id === "f-drop" ? drop : null),
+      createElement: () => ({ addEventListener() {} }),
+    };
+    new Function("document", "closeShotSearchPopup", src + "return setupFilterCombo;")(document, () => { closed = true; })(
+      "f-input", "f-drop", async () => [{ label: "Alpha" }, { label: "Alto" }], o => picks.push(o.label));
+    if (typed) { input.value = typed; on.input(); await new Promise(r => setTimeout(r)); }
+    on.keydown({ key: "Enter" });
+    return [closed, picks];
+  };
+  assert.deepEqual(await press(""), [true, []], "nothing typed: just closes");
+  assert.deepEqual(await press("alph"), [true, ["Alpha"]], "one match: picked, then closes");
+  assert.deepEqual(await press("al"), [false, []], "several: stays open");
+  assert.deepEqual(await press("zz"), [false, []], "none: stays open");
+}

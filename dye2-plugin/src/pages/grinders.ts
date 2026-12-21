@@ -289,6 +289,7 @@ let editingId = null;
 let editingExtras = {};
 let editingArchived = false;
 let currentSort = 'recent';
+let grinderWrite = null;   // the last tap's PUT: DONE waits, or the dashboard could read the old grinder
 let selectedGrinderId = null;
 
 
@@ -389,7 +390,7 @@ function renderGrinderCards(grid) {
         grinderSetting: d.grinderSetting != null ? d.grinderSetting : null,
         extras: { rpm: d.rpm != null ? d.rpm : null },
       };
-      updateWorkflow({ context: markDye(ctx) })
+      grinderWrite = updateWorkflow({ context: markDye(ctx) })
         .catch(e => console.warn('workflow update failed:', e));
     });
     grid.appendChild(card);
@@ -578,7 +579,7 @@ async function initializeDyeGrinders() {
     searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); renderGrinderCards(grid); });
   }
 
-  document.getElementById('dye-done-btn')?.addEventListener('click', () => window.history.back());
+  document.getElementById('dye-done-btn')?.addEventListener('click', async () => { await grinderWrite; window.history.back(); });
   document.getElementById('dye-modal-cancel')?.addEventListener('click', closeModal);
   document.getElementById('dye-modal-delete')?.addEventListener('click', deleteGrinder);
   document.getElementById('dye-modal-archive')?.addEventListener('click', toggleArchive);

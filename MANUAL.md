@@ -217,7 +217,7 @@ Tap the **magnifying glass** on the left.
 - **Narrow it down** with the boxes below: **Bean**, **Roaster**, **Grinder**, **Profile** and
   a minimum **Rating**. They all work together.
 - The **×** in the search box clears the text; **Clear filters** clears everything.
-- Tapping the glass again (or pressing Escape) **hides** the search box but **keeps the
+- Tap anywhere outside the search box, or press **Enter**, to **hide** it. That **keeps the
   search on** — the little dot on the glass reminds you. To see all shots again, open it and
   tap **Clear filters**.
 

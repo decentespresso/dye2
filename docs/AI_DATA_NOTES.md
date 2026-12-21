@@ -365,3 +365,16 @@ curl -s localhost:8080/api/v1/workflow | jq '.context | keys'
 
 For a KV schema change, re-read `docs/KV_CONTRACT.md` and update it in the same commit —
 the Streamline dashboard reads these keys and will not be updated with you.
+
+## Returning to the dashboard
+
+Decaid's WebView has the back-forward cache off, so every return is a full page load.
+
+- `apiGet` reads with `cache: 'no-store'`. Without it, `history.back()` answers from Chrome's
+  HTTP cache and the page shows values the machine no longer holds.
+- The dashboard paints first from `sessionStorage` `dye_snap_*` (`paintSnapshot`), then from the
+  live reads. The snapshot is display only: page state is emptied again straight after the paint,
+  so no edit or PUT is ever based on it. `updateWorkflow`, `updateShot` and `kvSetArray('recipes')`
+  keep it current from other pages; a new writer of that data should too.
+- The chart comes back as a picture (`dye_snap_chart`) and is redrawn live once the page
+  cross-fade ends. Drawing takes ~200ms on the tablet and froze the fade when it ran inside it.

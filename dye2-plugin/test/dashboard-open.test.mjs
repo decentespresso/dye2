@@ -16,6 +16,10 @@ const shell = readFileSync(new URL("../src/utils/dev-shell.ts", import.meta.url)
   // Source order alone would still pass with the tag moved into the head template, so pin it
   // past </head> as well: a blocking ~500 KB script in head delays every data request.
   assert.ok(tag > headEnd, "and it is outside <head>");
+  // First paint waits for the page scripts, but never for echarts.
+  const ready = shell.indexOf('id="dye-page-ready"');
+  assert.ok(shell.indexOf('href="#dye-page-ready" blocking="render"') < headEnd, "render waits for the marker");
+  assert.ok(ready > scripts && ready < tag, "marker sits between the page scripts and echarts");
 }
 
 const dash = readFileSync(new URL("../src/pages/dashboard.ts", import.meta.url), "utf8");
@@ -325,4 +329,54 @@ console.log('ok   the Last Shot beans and grinder open their pickers');
   assert.equal(await reloads(null), 1, 'the first shot ever');
   assert.equal(await reloads('a', 'INPUT'), 0);
   console.log('ok   reload only for a new shot');
+}
+
+// Returning paints what was last shown, then leaves the page state empty: a control tapped
+// before the live read lands must have nothing to edit or send. Writers keep the copy current.
+{
+  const { devApiScript } = await import("../src/utils/dev-api.ts");
+  const cut = (a, b) => dash.slice(dash.indexOf(a), dash.indexOf(b, dash.indexOf(a)));
+  const paint = cut("const setPageInert", "\nwindow.addEventListener('pagehide'");
+  const run = (store) => {
+    const sessionStorage = {
+      getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; },
+    };
+    const fetchStub = async (url, opts) => {
+      if (!opts.method) assert.equal(opts.cache, "no-store", "reads skip the HTTP cache");
+      return new Response(JSON.stringify(url.endsWith("/workflow") ? { context: { coffeeName: "new bean" } } : { id: "s1", rating: 9, measurements: [1] }));
+    };
+    return new Function("sessionStorage", "fetch", "console", devApiScript + `
+      let shots = [], shotsTotal = 0, currentWorkflow = null, grinders = [], recipes = [];
+      const root = {}, seen = {};
+      const document = { getElementById: id => (id === 'dye-dash-root' ? root : null) };
+      function renderLastShot() { seen.shot = shots[0]; seen.total = shotsTotal; }
+      function renderNextShot() { seen.wf = currentWorkflow; seen.recipes = recipes; }
+    ` + paint + `
+      return { painted: paintSnapshot(), seen, root, state: { shots, currentWorkflow, grinders, recipes }, updateWorkflow, updateShot, getWorkflow, deleteShot };`)(sessionStorage, fetchStub, { log() {}, warn() {} });
+  };
+  assert.deepEqual(run({}).seen, {}, "first open: nothing to paint");
+
+  const store = {
+    dye_snap_wf: '{"context":{"coffeeName":"old bean"}}', dye_snap_shot: '{"id":"s1"}', dye_snap_total: "7",
+    dye_snap_meas: '{"id":"s1","measurements":[1,2]}', dye_snap_recipes: '[{"id":"r1"}]',
+  };
+  const a = run(store);
+  assert.equal(a.painted, true);
+  assert.equal(a.seen.wf.context.coffeeName, "old bean");
+  assert.deepEqual([a.seen.shot.measurements, a.seen.total, a.seen.recipes], [[1, 2], 7, [{ id: "r1" }]]);
+  assert.deepEqual(a.state, { shots: [], currentWorkflow: null, grinders: [], recipes: [] }, "nothing editable is left behind");
+  assert.ok(a.root.inert, "no taps until the live data lands");
+
+  await a.getWorkflow();
+  await a.updateWorkflow({ context: { coffeeName: "new bean" } });
+  await a.updateShot("s1", {});
+  const b = run(store);
+  assert.equal(b.seen.wf.context.coffeeName, "new bean", "a pick on another page is what gets painted");
+  assert.equal(b.seen.shot.rating, 9, "and an edited rating");
+
+  assert.equal(run({ ...store, dye_editShotId: "older" }).seen.shot, undefined, "an older edited shot: the newest does not flash by");
+  const c = run({ ...store, dye_selectedRecipeId: "r1" });
+  assert.ok(!c.painted && !c.seen.wf && !c.root.inert, "a recipe about to be applied: Next Shot is not painted");
+  await b.deleteShot("s1");
+  assert.equal(run(store).seen.shot, undefined, "a deleted shot does not come back");
 }

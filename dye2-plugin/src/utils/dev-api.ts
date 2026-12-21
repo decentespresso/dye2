@@ -12,6 +12,23 @@ function esc(s) {
 
 const API_BASE_URL = '/api/v1';
 
+// Every GET. no-store because on history.back() Chrome answers a page's reads from its HTTP
+// cache however old, and Decaid sends no cache headers: the page then showed values that had
+// changed on the machine since.
+function apiGet(url) { return fetch(url, { cache: 'no-store' }); }
+
+// What the dashboard last showed (wf, shot, meas, total, grinders, recipes), so returning to it
+// paints a full page at once instead of an empty one while it reads (dashboard.ts paintSnapshot).
+// Display only: the live read always follows and is what every edit works on. The writers below
+// keep it current, so a value just picked on another page does not flash the old one.
+function snapPut(key, value) {
+  try { sessionStorage.setItem('dye_snap_' + key, JSON.stringify(value)); }
+  catch (e) { try { sessionStorage.removeItem('dye_snap_' + key); } catch (e2) {} }
+}
+function snapGet(key) {
+  try { return JSON.parse(sessionStorage.getItem('dye_snap_' + key)); } catch (e) { return null; }
+}
+
 // Every DYE2 page runs inside Decaid's skin WebView, whose console is piped to
 // webview_console.log (skin_view.dart onConsoleMessage -> WebViewLogService) and shipped in
 // the support package a user sends -- at any app log level, unlike the plugin runtime's
@@ -30,20 +47,20 @@ if (typeof location !== 'undefined') dlog('page', { at: location.pathname + loca
 
 async function getBeans(includeArchived = false) {
   const params = includeArchived ? '?includeArchived=true' : '';
-  const res = await fetch(API_BASE_URL + '/beans' + params);
+  const res = await apiGet(API_BASE_URL + '/beans' + params);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
 async function getBeanBatches(beanId, includeArchived = false) {
   const params = includeArchived ? '?includeArchived=true' : '';
-  const res = await fetch(API_BASE_URL + '/beans/' + beanId + '/batches' + params);
+  const res = await apiGet(API_BASE_URL + '/beans/' + beanId + '/batches' + params);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
 async function getBean(id) {
-  const res = await fetch(API_BASE_URL + '/beans/' + id);
+  const res = await apiGet(API_BASE_URL + '/beans/' + id);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -100,7 +117,7 @@ async function updateBeanBatch(batchId, data) {
 
 async function getGrinders(includeArchived = false) {
   const params = includeArchived ? '?includeArchived=true' : '';
-  const res = await fetch(API_BASE_URL + '/grinders' + params);
+  const res = await apiGet(API_BASE_URL + '/grinders' + params);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -126,7 +143,7 @@ async function updateGrinder(id, data) {
 }
 
 async function getWorkflow() {
-  const res = await fetch(API_BASE_URL + '/workflow');
+  const res = await apiGet(API_BASE_URL + '/workflow');
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -178,7 +195,9 @@ async function updateWorkflow(data) {
   });
   dlog('PUT /workflow ->', res.status);
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+  const live = await res.json();   // the whole merged workflow, not just what was sent
+  snapPut('wf', live);
+  return live;
 }
 
 async function getShots(opts = {}) {
@@ -195,19 +214,19 @@ async function getShots(opts = {}) {
   if (opts.search) params.set('search', opts.search);
   if (opts.minEnjoyment != null) params.set('minEnjoyment', String(opts.minEnjoyment));
   const query = params.toString() ? '?' + params.toString() : '';
-  const res = await fetch(API_BASE_URL + '/shots' + query);
+  const res = await apiGet(API_BASE_URL + '/shots' + query);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
 async function getLatestShot() {
-  const res = await fetch(API_BASE_URL + '/shots/latest');
+  const res = await apiGet(API_BASE_URL + '/shots/latest');
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
 async function getShot(id) {
-  const res = await fetch(API_BASE_URL + '/shots/' + id);
+  const res = await apiGet(API_BASE_URL + '/shots/' + id);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -215,6 +234,7 @@ async function getShot(id) {
 async function deleteShot(id) {
   const res = await fetch(API_BASE_URL + '/shots/' + id, { method: 'DELETE' });
   if (!res.ok) throw new Error('HTTP ' + res.status);
+  if ((snapGet('shot') || {}).id === id) snapPut('shot', null);
 }
 
 async function updateShot(id, data) {
@@ -224,7 +244,10 @@ async function updateShot(id, data) {
     body: JSON.stringify(data),
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+  const saved = await res.json();
+  const snap = snapGet('shot');
+  if (snap && saved && snap.id === saved.id) snapPut('shot', { ...saved, measurements: undefined });
+  return saved;
 }
 
 /* ── DYE2 plugin KV store: auto-favourites + recipes ──────────────────────────
@@ -236,7 +259,7 @@ async function updateShot(id, data) {
 const DYE_KV_NS = 'dye2.reaplugin';
 
 async function kvGetArray(key) {
-  const res = await fetch(API_BASE_URL + '/store/' + DYE_KV_NS + '/' + key);
+  const res = await apiGet(API_BASE_URL + '/store/' + DYE_KV_NS + '/' + key);
   if (res.status === 404) return [];
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const val = await res.json();
@@ -253,6 +276,7 @@ async function kvSetArray(key, arr) {
   // row count are what a lost-row report turns on.
   dlog('kv write ' + key, { rows: (arr || []).length, ids: (arr || []).map(x => x && x.id), status: res.status });
   if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (key === 'recipes') snapPut('recipes', arr);
 }
 
 function kvUpsert(arr, item) {
@@ -833,7 +857,7 @@ async function updateAutoFavourite(id, data) {
 }
 
 async function getBeanBatch(batchId) {
-  const res = await fetch(API_BASE_URL + '/bean-batches/' + batchId);
+  const res = await apiGet(API_BASE_URL + '/bean-batches/' + batchId);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -843,7 +867,7 @@ async function getProfiles(opts = {}) {
   if (opts.visibility) params.set('visibility', opts.visibility);
   if (opts.includeHidden) params.set('includeHidden', 'true');
   const query = params.toString() ? '?' + params.toString() : '';
-  const res = await fetch(API_BASE_URL + '/profiles' + query);
+  const res = await apiGet(API_BASE_URL + '/profiles' + query);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
