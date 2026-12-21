@@ -223,7 +223,7 @@ function buildContent(): string { return `
         <div class="flex flex-col gap-[14px] shrink-0">
           <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
           <div class="flex items-center gap-[24px]">
-            <div id="dye-shot-barista" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
+            <div id="dye-shot-barista" class="empty:hidden text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]"></div>
             ${starRatingHtml('dye-star-rating')}
             <button id="dye-read-note-btn" class="text-[var(--text-primary)] font-semibold text-[24px] cursor-pointer">Read Note</button>
           </div>
@@ -966,7 +966,7 @@ async function renderLastShot() {
     if (statsEl) statsEl.textContent = '—';
     if (beansEl) beansEl.textContent = '—';
     if (grinderEl) grinderEl.textContent = '—';
-    if (baristaEl) baristaEl.textContent = '—';
+    if (baristaEl) baristaEl.textContent = '';
     currentShotNote = '';
     return;
   }
@@ -1014,7 +1014,6 @@ async function renderLastShot() {
     if (barista) html += 'Barista <strong>' + barista + '</strong>';
     if (barista && drinker) html += ' &nbsp; ';
     if (drinker) html += 'Drinker <strong>' + drinker + '</strong>';
-    if (!barista && !drinker) html = '—';
     baristaEl.innerHTML = html;
   }
 
