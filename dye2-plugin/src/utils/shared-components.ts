@@ -232,13 +232,39 @@ export function segmentControlHtml(id: string, options: string[], initialIdx = 0
 
 // ── Star rating ───────────────────────────────────────────────────────────────
 
-export function starRatingHtml(id: string, count = 5, size = 36): string {
-  const stars = Array.from(
-    { length: count },
-    (_, i) =>
-      `<svg class="dye-star" data-index="${i + 1}" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+// Tap a star for a whole rating, slide across the row for quarters. The value (#<id>-value)
+// floats above the row only while sliding. With typeable, an input (#<id>-input) sits unseen
+// beside the stars until it has focus: give the row's text a <label for="<id>-input"> to open it,
+// and wire what it commits in the page. It is hidden by opacity, not display, because the
+// WebView only raises the keyboard reliably for an input that is already laid out.
+export function starRatingCss(): string {
+  return `
+  .dye-stars { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .dye-star-bubble {
+    display: none; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+    min-width: 72px; padding: 6px 14px; border-radius: 12px; text-align: center; pointer-events: none; z-index: 20;
+    background: var(--mimoja-blue); color: var(--on-accent); font-weight: 700; font-size: 26px; line-height: 1.2;
+  }
+  .dye-stars[data-drag] .dye-star-bubble { display: block; }
+  .dye-star-input:not(:focus) { opacity: 0; pointer-events: none; }
+  `;
+}
+
+export function starRatingHtml(id: string, typeable = false): string {
+  const stars = [1, 2, 3, 4, 5].map(
+    (i) =>
+      `<svg class="dye-star" data-index="${i}" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
   ).join('');
-  return `<div id="${id}" class="flex items-center gap-[8px]">${stars}</div>`;
+  // Hard-edged gradients: the fills of a quarter, half and three-quarter star.
+  const fills = [25, 50, 75].map(
+    (p) =>
+      `<linearGradient id="dye-star-fill-${p}"><stop offset="${p}%" style="stop-color:var(--mimoja-blue)"/><stop offset="${p}%" style="stop-color:var(--mimoja-blue);stop-opacity:0"/></linearGradient>`
+  ).join('');
+  const defs = `<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>${fills}</defs></svg>`;
+  const input = typeable
+    ? `<input id="${id}-input" type="text" inputmode="decimal" autocomplete="off" class="dye-stepper-val dye-star-input" value="—" />`
+    : '';
+  return `<div id="${id}" class="dye-stars flex items-center gap-[8px]">${defs}${stars}<span id="${id}-value" class="dye-star-bubble"></span></div>${input}`;
 }
 
 // ── Expandable text field (text + expand icon → picker) ───────────────────────
@@ -296,7 +322,7 @@ function isToggleOn(id) {
 // boundaries itself (decentespresso/decaid#887): its importer rescales on the
 // way in, its Visualizer plugin multiplies by 10 on the way out, and
 // PUT /api/v1/shots/<id> rejects anything outside 0-10. So DYE2's only job is
-// 0-10 <-> 5 stars, a plain halving and doubling.
+// 0-10 <-> 5 stars, a plain halving and doubling, in quarter-star (0.5) steps.
 //
 // There is deliberately no value-range heuristic here. Under the 0-10 contract
 // 1-5 are ordinary canonical ratings, so the old "an integer in [1,5] must be a
@@ -306,47 +332,100 @@ function isToggleOn(id) {
 // number, and is out of scope here.
 
 export const enjoymentScaleScript = `
+function snapStars(stars) {
+  return Math.round(Math.min(Math.max(stars, 0), 5) * 4) / 4;
+}
 function enjoymentToStars(enjoyment) {
   if (enjoyment == null || enjoyment === '') return 0;
   const n = parseFloat(enjoyment);
   if (isNaN(n)) return 0;
-  const canonical = Math.min(Math.max(n, 0), 10);
-  return Math.round(canonical / 2);
+  return snapStars(n / 2);
 }
 function starsToEnjoyment(stars) {
   const n = Number(stars);
   if (!Number.isFinite(n)) return 0;
-  const clampedStars = Math.min(Math.max(Math.round(n), 0), 5);
-  return clampedStars * 2;
+  return snapStars(n) * 2;
 }
 `;
 
 // ── Script helper: star rating wiring ────────────────────────────────────────
 
+// Needs enjoymentScaleScript (snapStars) on the same page.
+
 export const starRatingScript = `
+// The rating under screen x, given each star's on-screen box: quarters within a star, and the
+// gap between two stars holds the whole number.
+function starValueAt(x, boxes) {
+  for (let i = 0; i < boxes.length; i++) {
+    if (x < boxes[i].left) return i;
+    if (x <= boxes[i].right) return snapStars(i + (x - boxes[i].left) / (boxes[i].right - boxes[i].left));
+  }
+  return boxes.length;
+}
+
+function paintStars(container, rating) {
+  container.querySelectorAll('.dye-star').forEach(star => {
+    const part = Math.min(Math.max((rating || 0) - (star.dataset.index - 1), 0), 1);
+    star.setAttribute('fill', part === 1 ? 'var(--mimoja-blue)' : part > 0 ? 'url(#dye-star-fill-' + part * 100 + ')' : 'none');
+    star.setAttribute('stroke', part > 0 ? 'var(--mimoja-blue)' : 'var(--profile-button-outline-color)');
+  });
+  const text = rating == null ? '—' : String(rating);
+  const bubble = document.getElementById(container.id + '-value');
+  const input = document.getElementById(container.id + '-input');
+  if (bubble) bubble.textContent = text;
+  if (input) input.value = text;
+}
+
+// Show a stored rating (null = unrated). Drops a slide in progress: a render means the shot may
+// have changed under the finger, and releasing must not rate the new one.
+function showStarRating(containerId, rating) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  delete container.dataset.drag;
+  container.dataset.rating = rating == null ? '' : rating;
+  paintStars(container, rating);
+}
+
+// onRate(stars) runs once per tap or finished slide, never during the slide.
 function setupStarRating(containerId, onRate) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  function updateStars(rating) {
-    container.querySelectorAll('.dye-star').forEach(star => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      if (idx <= rating) {
-        star.setAttribute('fill', 'var(--mimoja-blue)');
-        star.setAttribute('stroke', 'var(--mimoja-blue)');
-      } else {
-        star.setAttribute('fill', 'none');
-        star.setAttribute('stroke', 'var(--profile-button-outline-color)');
-      }
-    });
-  }
-  container.querySelectorAll('.dye-star').forEach(star => {
-    star.addEventListener('click', () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      updateStars(idx);
-      if (onRate) onRate(idx);
-    });
+  let startX = null, pointer = null, value = 0, slid = false;
+  const rate = v => { showStarRating(containerId, v); onRate(v); };
+
+  container.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    startX = e.clientX; pointer = e.pointerId; slid = false;
   });
-  return updateStars;
+  container.addEventListener('pointermove', e => {
+    if (startX === null || e.pointerId !== pointer) return;
+    if (!slid) {
+      if (Math.abs(e.clientX - startX) < 6) return;
+      slid = true;
+      container.dataset.drag = '1';
+      container.setPointerCapture(pointer);
+    }
+    if (!container.dataset.drag) return;
+    value = starValueAt(e.clientX, [...container.querySelectorAll('.dye-star')].map(s => s.getBoundingClientRect()));
+    paintStars(container, value);
+  });
+  container.addEventListener('pointerup', e => {
+    if (e.pointerId !== pointer) return;
+    startX = null;
+    if (container.dataset.drag) rate(value);
+  });
+  // The browser took the gesture over (a vertical scroll): put the stored rating back.
+  container.addEventListener('pointercancel', e => {
+    if (e.pointerId !== pointer) return;
+    startX = null;
+    if (container.dataset.drag) showStarRating(containerId, container.dataset.rating === '' ? null : Number(container.dataset.rating));
+  });
+  container.addEventListener('pointerleave', () => { if (!slid) startX = null; });
+  container.addEventListener('click', e => {
+    if (slid) { slid = false; return; }   // the click that ends a slide
+    const star = e.target.closest('.dye-star');
+    if (star) rate(Number(star.dataset.index));
+  });
 }
 `;
 

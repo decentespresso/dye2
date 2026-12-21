@@ -2620,8 +2620,31 @@ function attachCardLongPress(card, onLong) {
 	function segmentControlHtml(id, options, initialIdx = 0) {
 		return `<div id="${id}" class="flex rounded-[15px] overflow-hidden border-2 border-[var(--mimoja-blue)]" style="height:72px">${options.map((opt, i) => `<button class="dye-seg-btn${i === initialIdx ? " active" : ""}" data-idx="${i}" data-for="${id}" style="flex:1;font-family:'Inter',sans-serif;font-size:24px;font-weight:600;cursor:pointer;${i === initialIdx ? "background:var(--mimoja-blue);color: var(--on-accent);" : "background:transparent;color:var(--text-primary);"}">${opt}</button>`).join("")}</div>`;
 	}
-	function starRatingHtml(id, count = 5, size = 36) {
-		return `<div id="${id}" class="flex items-center gap-[8px]">${Array.from({ length: count }, (_, i) => `<svg class="dye-star" data-index="${i + 1}" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join("")}</div>`;
+	function starRatingCss() {
+		return `
+  .dye-stars { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .dye-star-bubble {
+    display: none; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+    min-width: 72px; padding: 6px 14px; border-radius: 12px; text-align: center; pointer-events: none; z-index: 20;
+    background: var(--mimoja-blue); color: var(--on-accent); font-weight: 700; font-size: 26px; line-height: 1.2;
+  }
+  .dye-stars[data-drag] .dye-star-bubble { display: block; }
+  .dye-star-input:not(:focus) { opacity: 0; pointer-events: none; }
+  `;
+	}
+	function starRatingHtml(id, typeable = false) {
+		const stars = [
+			1,
+			2,
+			3,
+			4,
+			5
+		].map((i) => `<svg class="dye-star" data-index="${i}" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join("");
+		return `<div id="${id}" class="dye-stars flex items-center gap-[8px]">${`<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>${[
+			25,
+			50,
+			75
+		].map((p) => `<linearGradient id="dye-star-fill-${p}"><stop offset="${p}%" style="stop-color:var(--mimoja-blue)"/><stop offset="${p}%" style="stop-color:var(--mimoja-blue);stop-opacity:0"/></linearGradient>`).join("")}</defs></svg>`}${stars}<span id="${id}-value" class="dye-star-bubble"></span></div>${typeable ? `<input id="${id}-input" type="text" inputmode="decimal" autocomplete="off" class="dye-stepper-val dye-star-input" value="—" />` : ""}`;
 	}
 	function expandFieldHtml(id, label, placeholder = "—") {
 		return `<div class="flex items-center gap-[18px]">
@@ -2663,18 +2686,95 @@ function isToggleOn(id) {
 }
 `;
 	var enjoymentScaleScript = `
+function snapStars(stars) {
+  return Math.round(Math.min(Math.max(stars, 0), 5) * 4) / 4;
+}
 function enjoymentToStars(enjoyment) {
   if (enjoyment == null || enjoyment === '') return 0;
   const n = parseFloat(enjoyment);
   if (isNaN(n)) return 0;
-  const canonical = Math.min(Math.max(n, 0), 10);
-  return Math.round(canonical / 2);
+  return snapStars(n / 2);
 }
 function starsToEnjoyment(stars) {
   const n = Number(stars);
   if (!Number.isFinite(n)) return 0;
-  const clampedStars = Math.min(Math.max(Math.round(n), 0), 5);
-  return clampedStars * 2;
+  return snapStars(n) * 2;
+}
+`;
+	var starRatingScript = `
+// The rating under screen x, given each star's on-screen box: quarters within a star, and the
+// gap between two stars holds the whole number.
+function starValueAt(x, boxes) {
+  for (let i = 0; i < boxes.length; i++) {
+    if (x < boxes[i].left) return i;
+    if (x <= boxes[i].right) return snapStars(i + (x - boxes[i].left) / (boxes[i].right - boxes[i].left));
+  }
+  return boxes.length;
+}
+
+function paintStars(container, rating) {
+  container.querySelectorAll('.dye-star').forEach(star => {
+    const part = Math.min(Math.max((rating || 0) - (star.dataset.index - 1), 0), 1);
+    star.setAttribute('fill', part === 1 ? 'var(--mimoja-blue)' : part > 0 ? 'url(#dye-star-fill-' + part * 100 + ')' : 'none');
+    star.setAttribute('stroke', part > 0 ? 'var(--mimoja-blue)' : 'var(--profile-button-outline-color)');
+  });
+  const text = rating == null ? '—' : String(rating);
+  const bubble = document.getElementById(container.id + '-value');
+  const input = document.getElementById(container.id + '-input');
+  if (bubble) bubble.textContent = text;
+  if (input) input.value = text;
+}
+
+// Show a stored rating (null = unrated). Drops a slide in progress: a render means the shot may
+// have changed under the finger, and releasing must not rate the new one.
+function showStarRating(containerId, rating) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  delete container.dataset.drag;
+  container.dataset.rating = rating == null ? '' : rating;
+  paintStars(container, rating);
+}
+
+// onRate(stars) runs once per tap or finished slide, never during the slide.
+function setupStarRating(containerId, onRate) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  let startX = null, pointer = null, value = 0, slid = false;
+  const rate = v => { showStarRating(containerId, v); onRate(v); };
+
+  container.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    startX = e.clientX; pointer = e.pointerId; slid = false;
+  });
+  container.addEventListener('pointermove', e => {
+    if (startX === null || e.pointerId !== pointer) return;
+    if (!slid) {
+      if (Math.abs(e.clientX - startX) < 6) return;
+      slid = true;
+      container.dataset.drag = '1';
+      container.setPointerCapture(pointer);
+    }
+    if (!container.dataset.drag) return;
+    value = starValueAt(e.clientX, [...container.querySelectorAll('.dye-star')].map(s => s.getBoundingClientRect()));
+    paintStars(container, value);
+  });
+  container.addEventListener('pointerup', e => {
+    if (e.pointerId !== pointer) return;
+    startX = null;
+    if (container.dataset.drag) rate(value);
+  });
+  // The browser took the gesture over (a vertical scroll): put the stored rating back.
+  container.addEventListener('pointercancel', e => {
+    if (e.pointerId !== pointer) return;
+    startX = null;
+    if (container.dataset.drag) showStarRating(containerId, container.dataset.rating === '' ? null : Number(container.dataset.rating));
+  });
+  container.addEventListener('pointerleave', () => { if (!slid) startX = null; });
+  container.addEventListener('click', e => {
+    if (slid) { slid = false; return; }   // the click that ends a slide
+    const star = e.target.closest('.dye-star');
+    if (star) rate(Number(star.dataset.index));
+  });
 }
 `;
 	var segmentControlScript = `
@@ -7936,6 +8036,7 @@ function shotWeights(shot) {
 	//#region src/pages/dashboard.ts
 	var styles$6 = `
   ${nameComboCss}
+  ${starRatingCss()}
   /* The Undo and Clipboard buttons are the two legacy base64 PNGs from utils/icons.ts, so
      their near-black glyph is baked into the image and no token can reach it — in dark mode
      both buttons simply vanished. brightness(0) flattens whatever shade the PNG holds to
@@ -8146,13 +8247,7 @@ function shotWeights(shot) {
           <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
           <div class="flex items-center gap-[24px]">
             <div id="dye-shot-barista" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
-            <div class="flex items-center gap-[8px]" id="dye-star-rating">
-              <svg class="dye-star cursor-pointer" data-index="1" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="2" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="3" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="4" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="5" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
+            ${starRatingHtml("dye-star-rating")}
             <button id="dye-read-note-btn" class="text-[var(--text-primary)] font-semibold text-[24px] cursor-pointer">Read Note</button>
           </div>
         </div>
@@ -8421,6 +8516,7 @@ function shotWeights(shot) {
 	var pageScript$7 = `
 ${nameComboScript}
 ${enjoymentScaleScript}
+${starRatingScript}
 ${recordedShotScript}
 ${shotWeightsScript}
 let grinders = [];
@@ -8433,7 +8529,6 @@ let baseWorkflow = null;   // the Workflow as last read / successfully sent (dye
 // leaveDashboard's location.href abandons any fetch still in flight, so a DONE tapped before
 // the applied favourite's PUT lands would leave the live workflow on whatever it replaced.
 let dashboardReady = Promise.resolve();
-let currentStarRating = 0;
 let currentShotNote = '';
 let vizLoggedIn = false;
 let vizUsername = '';
@@ -8952,9 +9047,7 @@ async function renderLastShot() {
     baristaEl.innerHTML = html;
   }
 
-  const rating = enjoymentToStars(shot.annotations && shot.annotations.enjoyment);
-  currentStarRating = rating;
-  updateStarDisplay(rating);
+  showStarRating('dye-star-rating', enjoymentToStars(shot.annotations && shot.annotations.enjoyment));
 
   // Read Note shows the same note as Edit Shot (recorded-shot.ts).
   currentShotNote = shotNote(shot);
@@ -8996,33 +9089,12 @@ async function renderLastShot() {
   }
 }
 
-// Scoped to the Last Shot rating widget's own container: the search popup has a second,
-// unrelated row of stars (the rating filter) that must not be swept up by a bare
-// document-wide '.dye-star' query, or picking a filter threshold would also save a rating
-// onto whatever shot happens to be on screen.
-function updateStarDisplay(rating) {
-  document.querySelectorAll('#dye-star-rating .dye-star').forEach(star => {
-    const idx = parseInt(star.getAttribute('data-index'));
-    if (idx <= rating) { star.setAttribute('fill', 'var(--mimoja-blue)'); star.setAttribute('stroke', 'var(--mimoja-blue)'); }
-    else { star.setAttribute('fill', 'none'); star.setAttribute('stroke', 'var(--profile-button-outline-color)'); }
-  });
+async function rateCurrentShot(stars) {
+  const shot = shots[currentShotIndex];
+  if (!shot) return;
+  try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(stars) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
+  catch (e) { console.warn('Could not save star rating:', e); }
 }
-
-function setupStarRating() {
-  document.querySelectorAll('#dye-star-rating .dye-star').forEach(star => {
-    star.addEventListener('click', async () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      currentStarRating = idx;
-      updateStarDisplay(idx);
-      const shot = shots[currentShotIndex];
-      if (shot) {
-        try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(idx) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
-        catch (e) { console.warn('Could not save star rating:', e); }
-      }
-    });
-  });
-}
-
 
 function setupShotNavigation() {
   const prevBtn = document.getElementById('dye-prev-shot-btn');
@@ -10049,7 +10121,7 @@ function wireDashboardControls() {
   setupShotNavigation();
   setupShotSearch();
   setupShotFilterFields();
-  setupStarRating();
+  setupStarRating('dye-star-rating', rateCurrentShot);
   setupDropdownToggle('dye-edit-shot-chevron', 'dye-edit-shot-dropdown');
   document.getElementById('dye-edit-shot-go')?.addEventListener('click', () => {
     const shot = shots[currentShotIndex];
@@ -10834,6 +10906,7 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 	var styles$4 = `
   ${nameComboCss}
   ${stepperCss()}
+  ${starRatingCss()}
   .edit-divider { height: 2px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   .edit-label { font-weight: 700; font-size: 24px; color: var(--mimoja-blue); }
   .edit-value { font-size: 24px; font-weight: 400; color: var(--text-primary); }
@@ -11034,8 +11107,8 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 
       <!-- Rating -->
       <div class="flex items-center gap-[18px]">
-        <span class="dye-stepper-label" style="width:120px;flex-shrink:0">Rating</span>
-        ${starRatingHtml("es-stars")}
+        <label for="es-stars-input" class="dye-stepper-label" style="width:120px;flex-shrink:0;cursor:pointer">Rating</label>
+        ${starRatingHtml("es-stars", true)}
       </div>
     </div>
   </div>
@@ -11099,12 +11172,12 @@ initializeDisplaySettings().catch(e => console.error('initializeDisplaySettings 
 	var pageScript$5 = `
 ${nameComboScript}
 ${enjoymentScaleScript}
+${starRatingScript}
 ${recordedShotScript}
 ${shotWeightsScript}
 const PENCIL_SVG = ${JSON.stringify(lucideIcon("pencil", 20, "currentColor", 2))};
 let currentShot = null;
 let esGrinders = [];   // only for the grind stepper's highest setting
-let currentStarRating = 0;
 let allShots = [];
 let shotIndex = 0;
 // The unfiltered list while a search is on (allShots then holds the matches); null otherwise.
@@ -11596,9 +11669,7 @@ function renderShot(shot) {
   if (readMoreBtn) readMoreBtn.style.display = beanNotes.length > 200 ? 'block' : 'none';
 
   // Stars
-  const rating = enjoymentToStars(ann.enjoyment);
-  currentStarRating = rating;
-  updateStars(rating);
+  showStarRating('es-stars', ann.enjoyment == null ? null : enjoymentToStars(ann.enjoyment));
 }
 
 // The list endpoint strips measurements, and the drink-out fallback (the last scale sample)
@@ -11615,14 +11686,6 @@ async function loadFullShotAt(index) {
     allShots[index] = { ...shot, ...full };
     if (shotIndex === index) renderShot(allShots[index]);
   } catch (e) { console.warn('Could not fetch full shot:', e); }
-}
-
-function updateStars(rating) {
-  document.querySelectorAll('#es-stars .dye-star').forEach(s => {
-    const idx = parseInt(s.getAttribute('data-index'));
-    s.setAttribute('fill',   idx <= rating ? 'var(--mimoja-blue)' : 'none');
-    s.setAttribute('stroke', idx <= rating ? 'var(--mimoja-blue)' : 'var(--profile-button-outline-color)');
-  });
 }
 
 // Extract the dial-in numbers from a saved shot (annotations first, legacy dd/gd as fallback).
@@ -11739,13 +11802,13 @@ function setupControls() {
   });
 
   // Stars
-  document.querySelectorAll('#es-stars .dye-star').forEach(star => {
-    star.addEventListener('click', () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      currentStarRating = idx;
-      updateStars(idx);
-      if (currentShot) { ann().enjoyment = starsToEnjoyment(idx); }
-    });
+  const rate = stars => { if (currentShot) ann().enjoyment = starsToEnjoyment(stars); };
+  setupStarRating('es-stars', rate);
+  makeValueEditable('es-stars-input', 0, 5, v => String(snapStars(v)), v => {
+    // Opening the field and leaving it alone must not round off an imported in-between rating.
+    if (!currentShot || (ann().enjoyment != null && snapStars(v) === enjoymentToStars(ann().enjoyment))) return;
+    showStarRating('es-stars', snapStars(v));
+    rate(v);
   });
 
   // Beans card → picker (round-trips via draft; selection applied on return)

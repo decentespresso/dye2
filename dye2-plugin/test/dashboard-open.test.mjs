@@ -32,7 +32,7 @@ function stripComments(src) {
 // 3. Every text field is written before the measurements are fetched.
 {
   const fn = dash.indexOf("async function renderLastShot(");
-  const fnEnd = dash.indexOf("\nfunction updateStarDisplay", fn);
+  const fnEnd = dash.indexOf("\nasync function rateCurrentShot", fn);
   assert.ok(fn > 0 && fnEnd > fn, "renderLastShot found");
   // Comments are stripped first: they mention the very identifiers asserted on below, so a
   // check against the raw text passes on the prose alone once the code is deleted. Trailing
@@ -151,7 +151,7 @@ assert.equal(shotPatchAffectsRecents('{"annotations":{"espressoNotes":"x"}}'), f
 //    the render token stays current.
 {
   const fn = dash.indexOf("async function renderLastShot(");
-  const body = stripComments(dash.slice(fn, dash.indexOf("\nfunction updateStarDisplay", fn)));
+  const body = stripComments(dash.slice(fn, dash.indexOf("\nasync function rateCurrentShot", fn)));
   const thenAt = body.indexOf("getShot(");
   const tail = body.slice(thenAt);
   assert.ok(tail.includes("findIndex(s => s && s.id === shot.id)"),

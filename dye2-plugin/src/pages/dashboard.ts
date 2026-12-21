@@ -5,7 +5,7 @@ import { shotPagingScript } from "../utils/shot-paging";
 import { shotSearchCss, shotSearchPopupHtml, shotSearchScript } from "../utils/shot-search";
 import { chartScript } from "../utils/chart";
 import { iconHistory, iconClipboard } from "../utils/icons";
-import { enjoymentScaleScript, pmSvg, dyeConfirmCss, dyeConfirmScript } from "../utils/shared-components";
+import { enjoymentScaleScript, starRatingCss, starRatingHtml, starRatingScript, pmSvg, dyeConfirmCss, dyeConfirmScript } from "../utils/shared-components";
 import { recordedShotScript } from "../utils/recorded-shot";
 import { shotWeightsScript } from "../utils/shot-weights";
 import { cardLongPressScript } from "../utils/fav-card-tap";
@@ -13,6 +13,7 @@ import { grinderLimitsScript, grindStepScript } from "../utils/grinder-form";
 
 const styles = `
   ${nameComboCss}
+  ${starRatingCss()}
   /* The Undo and Clipboard buttons are the two legacy base64 PNGs from utils/icons.ts, so
      their near-black glyph is baked into the image and no token can reach it — in dark mode
      both buttons simply vanished. brightness(0) flattens whatever shade the PNG holds to
@@ -223,13 +224,7 @@ function buildContent(): string { return `
           <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
           <div class="flex items-center gap-[24px]">
             <div id="dye-shot-barista" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
-            <div class="flex items-center gap-[8px]" id="dye-star-rating">
-              <svg class="dye-star cursor-pointer" data-index="1" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="2" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="3" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="4" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg class="dye-star cursor-pointer" data-index="5" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--profile-button-outline-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
+            ${starRatingHtml('dye-star-rating')}
             <button id="dye-read-note-btn" class="text-[var(--text-primary)] font-semibold text-[24px] cursor-pointer">Read Note</button>
           </div>
         </div>
@@ -492,6 +487,7 @@ function buildContent(): string { return `
 const pageScript = `
 ${nameComboScript}
 ${enjoymentScaleScript}
+${starRatingScript}
 ${recordedShotScript}
 ${shotWeightsScript}
 let grinders = [];
@@ -504,7 +500,6 @@ let baseWorkflow = null;   // the Workflow as last read / successfully sent (dye
 // leaveDashboard's location.href abandons any fetch still in flight, so a DONE tapped before
 // the applied favourite's PUT lands would leave the live workflow on whatever it replaced.
 let dashboardReady = Promise.resolve();
-let currentStarRating = 0;
 let currentShotNote = '';
 let vizLoggedIn = false;
 let vizUsername = '';
@@ -1023,9 +1018,7 @@ async function renderLastShot() {
     baristaEl.innerHTML = html;
   }
 
-  const rating = enjoymentToStars(shot.annotations && shot.annotations.enjoyment);
-  currentStarRating = rating;
-  updateStarDisplay(rating);
+  showStarRating('dye-star-rating', enjoymentToStars(shot.annotations && shot.annotations.enjoyment));
 
   // Read Note shows the same note as Edit Shot (recorded-shot.ts).
   currentShotNote = shotNote(shot);
@@ -1067,33 +1060,12 @@ async function renderLastShot() {
   }
 }
 
-// Scoped to the Last Shot rating widget's own container: the search popup has a second,
-// unrelated row of stars (the rating filter) that must not be swept up by a bare
-// document-wide '.dye-star' query, or picking a filter threshold would also save a rating
-// onto whatever shot happens to be on screen.
-function updateStarDisplay(rating) {
-  document.querySelectorAll('#dye-star-rating .dye-star').forEach(star => {
-    const idx = parseInt(star.getAttribute('data-index'));
-    if (idx <= rating) { star.setAttribute('fill', 'var(--mimoja-blue)'); star.setAttribute('stroke', 'var(--mimoja-blue)'); }
-    else { star.setAttribute('fill', 'none'); star.setAttribute('stroke', 'var(--profile-button-outline-color)'); }
-  });
+async function rateCurrentShot(stars) {
+  const shot = shots[currentShotIndex];
+  if (!shot) return;
+  try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(stars) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
+  catch (e) { console.warn('Could not save star rating:', e); }
 }
-
-function setupStarRating() {
-  document.querySelectorAll('#dye-star-rating .dye-star').forEach(star => {
-    star.addEventListener('click', async () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      currentStarRating = idx;
-      updateStarDisplay(idx);
-      const shot = shots[currentShotIndex];
-      if (shot) {
-        try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(idx) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
-        catch (e) { console.warn('Could not save star rating:', e); }
-      }
-    });
-  });
-}
-
 
 function setupShotNavigation() {
   const prevBtn = document.getElementById('dye-prev-shot-btn');
@@ -2120,7 +2092,7 @@ function wireDashboardControls() {
   setupShotNavigation();
   setupShotSearch();
   setupShotFilterFields();
-  setupStarRating();
+  setupStarRating('dye-star-rating', rateCurrentShot);
   setupDropdownToggle('dye-edit-shot-chevron', 'dye-edit-shot-dropdown');
   document.getElementById('dye-edit-shot-go')?.addEventListener('click', () => {
     const shot = shots[currentShotIndex];

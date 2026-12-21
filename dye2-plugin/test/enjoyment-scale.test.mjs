@@ -28,12 +28,13 @@ for (const [enjoyment, stars] of [[0, 0], [2, 1], [4, 2], [6, 3], [8, 4], [10, 5
 
 // The old 1-5 heuristic is gone: these are ordinary canonical ratings now.
 assert.equal(enjoymentToStars(4), 2, 'a canonical 4 is 2 stars, not 4');
-assert.equal(enjoymentToStars(1), 1, 'a canonical 1 rounds to 1 star, not 1 by pass-through');
-assert.equal(enjoymentToStars(5), 3, 'a canonical 5 is half marks rounded up, not 5 stars');
+assert.equal(enjoymentToStars(1), 0.5, 'a canonical 1 is half a star, not 1 by pass-through');
+assert.equal(enjoymentToStars(5), 2.5, 'a canonical 5 is half marks, not 5 stars');
 
 // Decaid sends numbers, the DOM sends strings; both read the same.
 assert.equal(enjoymentToStars('8'), 4, 'a numeric string reads like the number');
-assert.equal(enjoymentToStars(7), 4, 'an odd value rounds to the nearest star');
+assert.equal(enjoymentToStars(7), 3.5, 'an odd value is a half star');
+assert.equal(enjoymentToStars(7.3), 3.75, 'an in-between value rounds to the nearest quarter');
 
 // Missing or unreadable values show no rating rather than throwing.
 for (const empty of [null, undefined, '', 'great', NaN]) {
@@ -55,10 +56,19 @@ assert.equal(starsToEnjoyment(9), 10, 'more stars than exist clamps to the maxim
 assert.equal(starsToEnjoyment(-1), 0, 'a negative star index clamps to zero');
 assert.equal(starsToEnjoyment('x'), 0, 'an unreadable star index writes zero');
 
-// Round-tripping a star rating through Decaid is lossless.
-for (let stars = 0; stars <= 5; stars++) {
-  assert.equal(enjoymentToStars(starsToEnjoyment(stars)), stars,
-    `${stars} stars survives a write and read back`);
+// Round-tripping every quarter star through Decaid is lossless.
+for (let stars = 0; stars <= 5; stars += 0.25) {
+  assert.equal(enjoymentToStars(starsToEnjoyment(stars)), stars, `${stars} stars survives the round trip`);
+}
+assert.equal(starsToEnjoyment(3.8), 7.5, 'a typed 3.8 snaps to 3.75');
+
+// Sliding: stars 36 wide with 8 between, as starRatingHtml lays them out.
+const rating = source.match(/export const starRatingScript = `([\s\S]*?)`;/);
+assert.ok(rating, 'starRatingScript is still an exported template literal');
+const { starValueAt } = new Function(match[1] + rating[1] + '\nreturn { starValueAt };')();
+const boxes = [0, 1, 2, 3, 4].map(i => ({ left: 100 + i * 44, right: 136 + i * 44 }));
+for (const [x, stars] of [[50, 0], [100, 0], [109, 0.25], [118, 0.5], [136, 1], [140, 1], [144, 1], [259, 3.75], [312, 5], [900, 5]]) {
+  assert.equal(starValueAt(x, boxes), stars, `x ${x} is ${stars} stars`);
 }
 
 console.log('enjoyment-scale: all checks passed');

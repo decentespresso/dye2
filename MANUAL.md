@@ -133,7 +133,7 @@ The dashboard is split down the middle:
 | The magnifying glass | Opens the **shot search** (see "…find an old shot"). A small dot appears on it while a search is active. |
 | `All Shots` / `Same Beans` | Switches between every shot and only the shots made with the same coffee as the one on screen. **The button shows the mode you are in now.** |
 | Profile, drink, time, ratio, beans, grinder, barista, drinker | A summary of that shot. To change what the shot *recorded*, use `Edit Shot`. Tapping the **beans** or the **grinder** here is a shortcut for your **next** shot: it opens that picker and what you choose goes into the right half, not into the old shot. |
-| The five stars | Tap one to rate the shot. **It saves straight away.** |
+| The five stars | Tap one for a whole-star rating, or slide across them for quarter stars. **It saves straight away**, when you lift your finger. |
 | `Read Note` | Shows the note saved with that shot. Greyed out if there's no note. |
 | `Edit Shot` | Opens the full shot editor. |
 | The `⌃` beside `Edit Shot` | `Export Shot` opens the shot's share page, where you can save it (see below). `Delete Shot` asks first and **cannot be undone**. `View Text Profile` is greyed out; it doesn't work yet. |
@@ -172,8 +172,9 @@ not undo them; use the history icon.
 ## How do I…?
 
 ### …rate the shot I just pulled
-Open the dashboard and tap a star on the left. It saves itself. To add a written note, tap
-`Edit Shot`.
+Open the dashboard and tap a star on the left, or slide across the stars to land on a quarter
+(3.25, 3.5, 3.75 …). It saves itself. To type the number (tap the word
+**Rating**), or to add a written note, tap `Edit Shot`.
 
 ### …pull the same shot again
 Find the shot on the left (with `‹ ›` or the search), tap the **clipboard icon** on the
@@ -464,7 +465,7 @@ Tap `Edit Shot` on the dashboard.
 
 - **Left** — dose, drink, TDS and extraction yield (EY), and the coffee (tap it to change it).
 - **Right** — grinder, grind setting, RPM, feed rate, basket, equipment, barista, drinker,
-  drinker notes (tap the pencil to write) and the star rating.
+  drinker notes (tap the pencil to write) and the star rating (tap, slide, or tap the word **Rating** to type a number from 0 to 5).
 - **Barista** and **Drinker** work as they do on the dashboard: tap for the names you've used
   before, or the pencil to type a new one.
 - `‹ ›` in the top right move to another shot. Unlike the dashboard, they stop at the ends.

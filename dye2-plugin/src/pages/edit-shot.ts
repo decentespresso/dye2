@@ -5,7 +5,7 @@ import { grindStepScript } from "../utils/grinder-form";
 import { lucideIcon } from "../utils/lucide";
 import {
   stepperCss, stepperHtml,
-  starRatingHtml, starRatingScript,
+  starRatingCss, starRatingHtml, starRatingScript,
   enjoymentScaleScript,
   expandFieldHtml,
   dyeConfirmCss, dyeConfirmScript,
@@ -17,6 +17,7 @@ import { shotSearchCss, shotSearchPopupHtml, shotSearchScript } from "../utils/s
 const styles = `
   ${nameComboCss}
   ${stepperCss()}
+  ${starRatingCss()}
   .edit-divider { height: 2px; background: var(--profile-button-outline-color); flex-shrink: 0; }
   .edit-label { font-weight: 700; font-size: 24px; color: var(--mimoja-blue); }
   .edit-value { font-size: 24px; font-weight: 400; color: var(--text-primary); }
@@ -215,8 +216,8 @@ function buildContent(): string {
 
       <!-- Rating -->
       <div class="flex items-center gap-[18px]">
-        <span class="dye-stepper-label" style="width:120px;flex-shrink:0">Rating</span>
-        ${starRatingHtml('es-stars')}
+        <label for="es-stars-input" class="dye-stepper-label" style="width:120px;flex-shrink:0;cursor:pointer">Rating</label>
+        ${starRatingHtml('es-stars', true)}
       </div>
     </div>
   </div>
@@ -285,12 +286,12 @@ const equipPencilSvgJs = JSON.stringify(lucideIcon('pencil', 20, 'currentColor',
 const pageScript = `
 ${nameComboScript}
 ${enjoymentScaleScript}
+${starRatingScript}
 ${recordedShotScript}
 ${shotWeightsScript}
 const PENCIL_SVG = ${equipPencilSvgJs};
 let currentShot = null;
 let esGrinders = [];   // only for the grind stepper's highest setting
-let currentStarRating = 0;
 let allShots = [];
 let shotIndex = 0;
 // The unfiltered list while a search is on (allShots then holds the matches); null otherwise.
@@ -782,9 +783,7 @@ function renderShot(shot) {
   if (readMoreBtn) readMoreBtn.style.display = beanNotes.length > 200 ? 'block' : 'none';
 
   // Stars
-  const rating = enjoymentToStars(ann.enjoyment);
-  currentStarRating = rating;
-  updateStars(rating);
+  showStarRating('es-stars', ann.enjoyment == null ? null : enjoymentToStars(ann.enjoyment));
 }
 
 // The list endpoint strips measurements, and the drink-out fallback (the last scale sample)
@@ -801,14 +800,6 @@ async function loadFullShotAt(index) {
     allShots[index] = { ...shot, ...full };
     if (shotIndex === index) renderShot(allShots[index]);
   } catch (e) { console.warn('Could not fetch full shot:', e); }
-}
-
-function updateStars(rating) {
-  document.querySelectorAll('#es-stars .dye-star').forEach(s => {
-    const idx = parseInt(s.getAttribute('data-index'));
-    s.setAttribute('fill',   idx <= rating ? 'var(--mimoja-blue)' : 'none');
-    s.setAttribute('stroke', idx <= rating ? 'var(--mimoja-blue)' : 'var(--profile-button-outline-color)');
-  });
 }
 
 // Extract the dial-in numbers from a saved shot (annotations first, legacy dd/gd as fallback).
@@ -925,13 +916,13 @@ function setupControls() {
   });
 
   // Stars
-  document.querySelectorAll('#es-stars .dye-star').forEach(star => {
-    star.addEventListener('click', () => {
-      const idx = parseInt(star.getAttribute('data-index'));
-      currentStarRating = idx;
-      updateStars(idx);
-      if (currentShot) { ann().enjoyment = starsToEnjoyment(idx); }
-    });
+  const rate = stars => { if (currentShot) ann().enjoyment = starsToEnjoyment(stars); };
+  setupStarRating('es-stars', rate);
+  makeValueEditable('es-stars-input', 0, 5, v => String(snapStars(v)), v => {
+    // Opening the field and leaving it alone must not round off an imported in-between rating.
+    if (!currentShot || (ann().enjoyment != null && snapStars(v) === enjoymentToStars(ann().enjoyment))) return;
+    showStarRating('es-stars', snapStars(v));
+    rate(v);
   });
 
   // Beans card → picker (round-trips via draft; selection applied on return)

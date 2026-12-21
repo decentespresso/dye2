@@ -254,7 +254,7 @@ visualizer.coffee's 0–100 `espresso_enjoyment`, and not a 0–5 star index. De
 those two boundaries itself (decentespresso/decaid#887): its importer rescales on the way in,
 its Visualizer plugin multiplies by 10 on the way out, and `PUT /api/v1/shots/<id>` rejects
 anything outside 0–10. So DYE2's only job is 0–10 ↔ 5 stars, a halving and a doubling
-(`shared-components.ts`), with both directions clamped.
+(`shared-components.ts`), in quarter-star (0.5) steps, with both directions clamped.
 
 This replaced an earlier 0–100 reading. Two rules are now gone and should not come back:
 
