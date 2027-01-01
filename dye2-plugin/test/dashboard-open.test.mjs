@@ -140,14 +140,6 @@ assert.equal(shotPatchAffectsRecents('{"annotations":{"espressoNotes":"x"}}'), f
   const navFn = stripComments(dash.slice(dash.indexOf("function setupShotNavigation(")));
   assert.ok(navFn.slice(0, navFn.indexOf("\n}\n")).includes("ensureShotsPage()"),
     "stepping to a newer shot waits for the real window");
-  // The Same Beans toggle is a pure flag flip: the no-bean guard must only gate turning ON,
-  // or a Same Beans view could never flip back to All Shots (the compound
-  // "!sameBeanFilter && !!ctx.coffeeName" swallowed the toggle-off).
-  const navBody = navFn.slice(0, navFn.indexOf("\n}\n"));
-  assert.ok(navBody.includes("if (!sameBeanFilter && !ctx.coffeeName) return;"),
-    "the no-bean guard only gates turning on");
-  assert.ok(navBody.includes("sameBeanFilter = !sameBeanFilter;"),
-    "the same-beans toggle is a pure flag flip");
 }
 
 // 7. The late measurements write must locate its row by id, not by a captured index: the array
@@ -292,23 +284,147 @@ console.log('ok   the recipe rail shows the whole library, slotted first');
 }
 console.log('ok   the dashboard opens the changed socket on the websocket route');
 
-// 11. The Last Shot column's Beans and Grinder readouts are tap targets into the same two
-// pages the Next Shot column links to. Both are rewritten by renderLastShot on every step,
-// so the listeners must sit on the persistent container (innerHTML replaces only children)
-// and be wired once from wireDashboardControls -- a handler no one calls is dead code.
+// 11. The Last Shot column's Beans and Grinder lines edit the shot they belong to, and holding
+// the Grinder line copies its grind -- only its grind -- to the next shot.
 {
-  const code = stripComments(dash);
-  const fn = code.slice(code.indexOf('function setupLastShotLinks()'));
-  const body = fn.slice(0, fn.indexOf('\n}\n'));
-  assert.ok(/dye-shot-beans[\s\S]*?'bean-picker'/.test(body), 'the beans readout opens the bean picker');
-  assert.ok(/dye-shot-grinder[\s\S]*?'grinders'/.test(body), 'the grinder readout opens the grinders page');
-  assert.ok(code.includes('setupLastShotLinks();'), 'and the wiring actually runs');
-  // cursor-pointer is the affordance the page's other tap targets use; without it these
-  // two read as the plain text they used to be.
-  assert.ok(/id="dye-shot-beans"[^>]*cursor-pointer/.test(dash), 'beans readout looks tappable');
-  assert.ok(/id="dye-shot-grinder"[^>]*cursor-pointer/.test(dash), 'grinder readout looks tappable');
+  const cut = (a, b) => dash.slice(dash.indexOf(a), dash.indexOf(b, dash.indexOf(a)));
+  const { recordedShotScript } = await import('../src/utils/recorded-shot.ts');
+  const { devApiScript } = await import('../src/utils/dev-api.ts');
+  const markDye = devApiScript.slice(devApiScript.indexOf('const DYE_TOP_KEYS'), devApiScript.indexOf('async function updateWorkflow('));
+  const make = (shot, next, grinders = []) => new Function('shots', 'currentWorkflow', 'grinders', recordedShotScript + markDye + `
+    const currentShotIndex = 0;
+    const log = { pushed: 0, said: [], undo: null, store: {} }, els = {};
+    const el = () => ({ on: {}, addEventListener(ev, fn) { this.on[ev] = fn; } });
+    els['dye-shot-beans'] = el(); els['dye-shot-grinder'] = el();
+    const document = { getElementById: id => els[id] };
+    const window = { location: { href: '' } };
+    const sessionStorage = { setItem: (k, v) => { log.store[k] = v; } };
+    let hold;
+    const attachCardLongPress = (e, fn) => { hold = [e, fn]; };
+    const snapshotWorkflow = () => { log.undo = JSON.stringify(currentWorkflow); };
+    const renderNextShot = () => {};
+    const pushWorkflow = async () => { log.pushed++; };
+    const showTransientMessage = t => log.said.push(t);
+  ` + cut('function openEditShot()', '// Tapping the Next Shot profile name') + `
+    setupLastShotLinks();
+    return { els, window, log, hold, wf: currentWorkflow };`)(shot ? [shot] : [], next, grinders);
+
+  const shot = { id: 's9', workflow: { profile: { title: 'P' }, context: { coffeeName: 'Old', targetDoseWeight: 20,
+    grinderId: 'g1', grinderModel: 'Niche', grinderSetting: '7.5', extras: { rpm: 800, feedRate: 'SF', basketId: 'b1' } } },
+    annotations: { extras: { rpm: 900 } } };
+  for (const id of ['dye-shot-beans', 'dye-shot-grinder']) {
+    const t = make(shot, { context: {} });
+    t.els[id].on.click();
+    assert.ok(t.window.location.href.endsWith('/edit-shot'), id + ' opens Edit Shot');
+    assert.equal(t.log.store.dye_editShotId, 's9', 'on the shot shown');
+    const none = make(null, { context: {} });
+    none.els[id].on.click();
+    assert.equal(none.window.location.href, '', 'no shot: nothing to edit');
+  }
+
+  const next = { profile: { title: 'N', steps: [1] }, context: { coffeeName: 'New', targetDoseWeight: 18,
+    grinderId: 'g2', grinderModel: 'DF64', grinderSetting: '30', extras: { rpm: 1200, basketId: 'b2', note: 'hi' } } };
+  const before = JSON.stringify(next);
+  const c = make(shot, next);
+  assert.equal(c.hold[0], c.els['dye-shot-grinder'], 'the hold is on the grinder line');
+  c.hold[1]();
+  await null; await null;
+  const { extras, ...ctx } = c.wf.context;
+  assert.deepEqual(ctx, { coffeeName: 'New', targetDoseWeight: 18, grinderId: 'g1', grinderModel: 'Niche', grinderSetting: '7.5' },
+    'the grinder and its setting, and no other field');
+  assert.deepEqual([extras.rpm, extras.feedRate, extras.basketId, extras.note], [900, 'SF', 'b2', 'hi'], 'an RPM corrected in Edit Shot wins');
+  assert.deepEqual(extras.dye, { v: 1, grinderId: true, grinderModel: true, rpm: true, feedRate: true }, 'flagged for the post-shot clear');
+  assert.deepEqual(c.wf.profile, { title: 'N', steps: [1] }, 'the profile stays');
+  assert.equal(c.log.undo, before, 'undo goes back to what was there');
+  assert.equal(c.log.pushed, 1);
+
+  // A shot without an RPM must not leave the other grinder's standing beside its setting.
+  const legacy = { id: 's1', workflow: { grinderData: { model: 'Niche', setting: 12 } } };
+  const l = make(legacy, JSON.parse(before), [{ id: 'g1', model: 'Niche' }]);
+  l.hold[1]();
+  assert.deepEqual([l.wf.context.grinderId, l.wf.context.grinderSetting, l.wf.context.extras.rpm], ['g1', '12', null]);
+
+  // On the same grinder that RPM is still the user's own, and a shot that recorded none says nothing about it.
+  const same = make({ id: 's3', workflow: { context: { grinderId: 'g2', grinderModel: 'DF64', grinderSetting: '2.6' } } }, JSON.parse(before));
+  same.hold[1]();
+  assert.deepEqual([same.wf.context.grinderSetting, same.wf.context.extras.rpm], ['2.6', 1200], 'the same grinder keeps its RPM');
+  assert.ok(!('rpm' in same.wf.context.extras.dye), 'and does not claim to have set it');
+
+  const empty = make({ id: 's2', workflow: { context: { grinderModel: 'Niche' } } }, JSON.parse(before));
+  empty.hold[1]();
+  assert.equal(JSON.stringify(empty.wf), before, 'no grind recorded: the next shot is left alone');
+  assert.equal(empty.log.pushed, 0);
 }
-console.log('ok   the Last Shot beans and grinder open their pickers');
+console.log('ok   the Last Shot beans and grinder edit that shot; a hold copies its grind');
+
+// 12. Same Beans goes by the next shot's coffee, follows it, and is remembered.
+{
+  const { shotPagingScript } = await import('../src/utils/shot-paging.ts');
+  const cut = (a, b) => dash.slice(dash.indexOf(a), dash.indexOf(b, dash.indexOf(a)));
+  const history = [
+    { id: 'a2', workflow: { context: { coffeeName: 'A', coffeeRoaster: 'R1' } } },
+    { id: 'b1', workflow: { context: { coffeeName: 'B', coffeeRoaster: 'R1' } } },
+    { id: 'a9', workflow: { context: { coffeeName: 'A', coffeeRoaster: 'R2' } } },
+    { id: 'a1', workflow: { context: { coffeeName: 'A', coffeeRoaster: 'R1' } } },
+  ];
+  const open = (saved, context) => new Function('localStorage', 'getShots', shotPagingScript + `
+    let currentWorkflow = ${JSON.stringify({ context })}, latestShotId = 'a2', latestShotContext = ${JSON.stringify(history[0].workflow.context)};
+    let dsfSearchText = '', said = [], drawn = [];
+    const dsfBuildFilter = t => (t ? { search: t } : null);
+    const span = {}, btn = { addEventListener(ev, fn) { this.tap = fn; } };
+    const document = { getElementById: id => (id === 'dye-same-beans-btn' ? btn : null), querySelector: () => span };
+    const closeShotSearchPopup = () => {}, clearShotFilters = () => { dsfSearchText = ''; };
+    const showTransientMessage = t => said.push(t);
+    async function renderLastShot() { updateSameBeansLabel(); drawn.push(shots.map(s => s.id).join()); }
+  ` + cut('const SAME_BEANS_KEY', 'function setupDropdownToggle(') + `
+    setupShotNavigation();
+    const settle = () => new Promise(r => setTimeout(r, 5));
+    return {
+      said, drawn, follow: async () => { followNextBeans(); await settle(); }, tap: async () => { btn.tap(); await settle(); },
+      pick: async c => { currentWorkflow = { context: c }; followNextBeans(); await settle(); },
+      search: async t => { dsfSearchText = t; await onShotFilter(dsfBuildFilter(t)); },
+      ids: () => shots.map(s => s.id).join(), label: () => span.textContent,
+    };`)(
+    { getItem: k => saved[k] ?? null, setItem: (k, v) => { saved[k] = v; } },
+    async o => {
+      const items = o.search ? [history[1]] : history.filter(s => ['coffeeName', 'coffeeRoaster'].every(k => !o[k] || s.workflow.context[k] === o[k]));
+      return { items, total: items.length };
+    });
+
+  const A = { coffeeName: 'A', coffeeRoaster: 'R1' }, B = { coffeeName: 'B', coffeeRoaster: 'R1' };
+  const saved = {};
+  let d = open(saved, B);
+  await d.follow();
+  assert.equal(d.drawn.length, 0, 'off: a Next Shot render loads nothing');
+  await d.tap();
+  assert.deepEqual([d.ids(), d.label()], ['b1', 'Same Beans'], "the next shot's coffee, not the shown shot's");
+  await d.pick(A);
+  assert.equal(d.ids(), 'a2,a1', 'a new pick moves the left column, same roaster only');
+  const loads = d.drawn.length;
+  await d.follow();
+  assert.equal(d.drawn.length, loads, 'an unchanged coffee does not reload');
+  await d.pick({ coffeeName: 'Never pulled' });
+  assert.deepEqual([d.ids(), d.label()], ['', 'Same Beans'], 'a new coffee has no shots');
+  await d.pick({});
+  assert.equal(d.ids(), 'a2,a1', 'no coffee picked: goes by the newest shot');
+
+  await d.search('x');
+  assert.deepEqual([d.ids(), d.label()], ['b1', 'All Shots'], 'a search covers it, and the label says so');
+  await d.pick(B);
+  assert.equal(d.label(), 'All Shots', 'a pick does not throw the search away');
+  await d.search('');
+  assert.deepEqual([d.ids(), d.label()], ['b1', 'Same Beans'], 'clearing the search goes back to it');
+
+  d = open(saved, A);
+  await d.follow();
+  assert.deepEqual([d.ids(), d.label()], ['a2,a1', 'Same Beans'], 'still on at the next visit');
+  await d.tap();
+  assert.deepEqual([d.ids(), d.label()], ['a2,b1,a9,a1', 'All Shots'], 'until the user taps it off');
+  d = open(saved, A);
+  await d.follow();
+  assert.deepEqual([d.drawn.length, d.label()], [0, 'All Shots'], 'and off is remembered too');
+}
+console.log('ok   Same Beans follows the next shot and is remembered');
 
 // A push reloads for a new shot only once the first load knows the latest one, and not mid-typing.
 {
@@ -337,7 +453,7 @@ console.log('ok   the Last Shot beans and grinder open their pickers');
   const { devApiScript } = await import("../src/utils/dev-api.ts");
   const cut = (a, b) => dash.slice(dash.indexOf(a), dash.indexOf(b, dash.indexOf(a)));
   const paint = cut("const setPageInert", "\nwindow.addEventListener('pagehide'");
-  const run = (store) => {
+  const run = (store, sameBeans = false) => {
     const sessionStorage = {
       getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; },
     };
@@ -351,6 +467,8 @@ console.log('ok   the Last Shot beans and grinder open their pickers');
       const document = { getElementById: id => (id === 'dye-dash-root' ? root : null) };
       function renderLastShot() { seen.shot = shots[0]; seen.total = shotsTotal; }
       function renderNextShot() { seen.wf = currentWorkflow; seen.recipes = recipes; }
+      let sameBeanFilter = ${sameBeans}, latestShotContext = {};
+    ` + cut("function sameBeansFilter(", "\n// A search from the popup covers") + `
     ` + paint + `
       return { painted: paintSnapshot(), seen, root, state: { shots, currentWorkflow, grinders, recipes }, updateWorkflow, updateShot, getWorkflow, deleteShot };`)(sessionStorage, fetchStub, { log() {}, warn() {} });
   };
@@ -373,6 +491,11 @@ console.log('ok   the Last Shot beans and grinder open their pickers');
   const b = run(store);
   assert.equal(b.seen.wf.context.coffeeName, "new bean", "a pick on another page is what gets painted");
   assert.equal(b.seen.shot.rating, 9, "and an edited rating");
+
+  const snapOf = coffeeName => ({ ...store, dye_snap_shot: JSON.stringify({ id: "s1", workflow: { context: { coffeeName } } }) });
+  assert.equal(run(snapOf("new bean"), true).seen.shot.id, "s1", "Same Beans on: a shot of the picked coffee is painted");
+  assert.equal(run(snapOf("old bean"), true).seen.shot, undefined, "but not one of the coffee just replaced");
+  assert.equal(run(snapOf("old bean"), false).seen.shot.id, "s1", "All Shots paints it whatever the coffee");
 
   assert.equal(run({ ...store, dye_editShotId: "older" }).seen.shot, undefined, "an older edited shot: the newest does not flash by");
   const c = run({ ...store, dye_selectedRecipeId: "r1" });

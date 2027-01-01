@@ -13,7 +13,7 @@ var createPlugin = (function() {
 	}
 	//#endregion
 	//#region src/styles/tailwind.generated.css?inline
-	var tailwind_generated_default = "*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:\"\"}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-\\[38px\\]{left:38px}.right-0{right:0}.right-\\[38px\\]{right:38px}.top-0{top:0}.top-\\[118px\\]{top:118px}.top-\\[122px\\]{top:122px}.isolate{isolation:isolate}.z-\\[44\\]{z-index:44}.z-\\[45\\]{z-index:45}.mb-\\[14px\\]{margin-bottom:14px}.mb-\\[6px\\]{margin-bottom:6px}.mb-\\[8px\\]{margin-bottom:8px}.ml-\\[16px\\]{margin-left:16px}.ml-auto{margin-left:auto}.mt-\\[20px\\]{margin-top:20px}.mt-\\[4px\\]{margin-top:4px}.mt-\\[6px\\]{margin-top:6px}.mt-auto{margin-top:auto}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.\\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-\\[110px\\]{height:110px}.h-\\[124px\\]{height:124px}.h-\\[12px\\]{height:12px}.h-\\[134px\\]{height:134px}.h-\\[150px\\]{height:150px}.h-\\[165px\\]{height:165px}.h-\\[2px\\]{height:2px}.h-\\[40px\\]{height:40px}.h-\\[54px\\]{height:54px}.h-\\[60px\\]{height:60px}.h-\\[62px\\]{height:62px}.h-\\[70px\\]{height:70px}.h-\\[72px\\]{height:72px}.h-\\[76px\\]{height:76px}.h-\\[82px\\]{height:82px}.h-\\[90px\\]{height:90px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-\\[330px\\]{min-height:330px}.w-1\\/2{width:50%}.w-\\[1200px\\]{width:1200px}.w-\\[12px\\]{width:12px}.w-\\[180px\\]{width:180px}.w-\\[1px\\]{width:1px}.w-\\[240px\\]{width:240px}.w-\\[2px\\]{width:2px}.w-\\[300px\\]{width:300px}.w-\\[310px\\]{width:310px}.w-\\[520px\\]{width:520px}.w-\\[54px\\]{width:54px}.w-\\[60px\\]{width:60px}.w-\\[69px\\]{width:69px}.w-\\[720px\\]{width:720px}.w-\\[72px\\]{width:72px}.w-\\[75px\\]{width:75px}.w-\\[820px\\]{width:820px}.w-\\[900px\\]{width:900px}.w-\\[960px\\]{width:960px}.w-full{width:100%}.min-w-0{min-width:0}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-text{cursor:text}.resize{resize:both}.auto-cols-\\[225px\\]{grid-auto-columns:225px}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-rows-\\[repeat\\(2\\2c 60px\\)\\]{grid-template-rows:repeat(2,60px)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-\\[10px\\]{gap:10px}.gap-\\[12px\\]{gap:12px}.gap-\\[14px\\]{gap:14px}.gap-\\[15px\\]{gap:15px}.gap-\\[16px\\]{gap:16px}.gap-\\[18px\\]{gap:18px}.gap-\\[20px\\]{gap:20px}.gap-\\[22px\\]{gap:22px}.gap-\\[24px\\]{gap:24px}.gap-\\[27px\\]{gap:27px}.gap-\\[28px\\]{gap:28px}.gap-\\[30px\\]{gap:30px}.gap-\\[38px\\]{gap:38px}.gap-\\[45px\\]{gap:45px}.gap-\\[48px\\]{gap:48px}.gap-\\[4px\\]{gap:4px}.gap-\\[60px\\]{gap:60px}.gap-\\[8px\\]{gap:8px}.gap-\\[90px\\]{gap:90px}.gap-x-\\[24px\\]{-moz-column-gap:24px;column-gap:24px}.gap-y-\\[18px\\]{row-gap:18px}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\\[12px\\]{border-radius:12px}.rounded-\\[15px\\]{border-radius:15px}.rounded-\\[16px\\]{border-radius:16px}.rounded-\\[23px\\]{border-radius:23px}.rounded-\\[68px\\]{border-radius:68px}.rounded-\\[8px\\]{border-radius:8px}.rounded-\\[9999px\\],.rounded-full{border-radius:9999px}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\\[var\\(--box-color\\)\\]{border-color:var(--box-color)}.border-\\[var\\(--card-bg\\)\\]{border-color:var(--card-bg)}.border-\\[var\\(--mimoja-blue\\)\\]{border-color:var(--mimoja-blue)}.border-\\[var\\(--profile-button-outline-color\\)\\]{border-color:var(--profile-button-outline-color)}.bg-\\[var\\(--bgmain-color\\)\\]{background-color:var(--bgmain-color)}.bg-\\[var\\(--box-color\\)\\]{background-color:var(--box-color)}.bg-\\[var\\(--card-bg\\)\\]{background-color:var(--card-bg)}.bg-\\[var\\(--mimoja-blue\\)\\]{background-color:var(--mimoja-blue)}.bg-\\[var\\(--profile-button-outline-color\\)\\]{background-color:var(--profile-button-outline-color)}.bg-\\[var\\(--stepper-btn-bg\\)\\]{background-color:var(--stepper-btn-bg)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-\\[30px\\]{padding:30px}.px-\\[14px\\]{padding-left:14px;padding-right:14px}.px-\\[16px\\]{padding-left:16px;padding-right:16px}.px-\\[20px\\]{padding-left:20px;padding-right:20px}.px-\\[24px\\]{padding-left:24px;padding-right:24px}.px-\\[30px\\]{padding-left:30px;padding-right:30px}.px-\\[37px\\]{padding-left:37px;padding-right:37px}.px-\\[38px\\]{padding-left:38px;padding-right:38px}.px-\\[40px\\]{padding-left:40px;padding-right:40px}.px-\\[48px\\]{padding-left:48px;padding-right:48px}.py-\\[12px\\]{padding-top:12px;padding-bottom:12px}.py-\\[1px\\]{padding-top:1px;padding-bottom:1px}.py-\\[20px\\]{padding-top:20px;padding-bottom:20px}.py-\\[27px\\]{padding-top:27px;padding-bottom:27px}.py-\\[28px\\]{padding-top:28px;padding-bottom:28px}.py-\\[32px\\]{padding-top:32px;padding-bottom:32px}.py-\\[36px\\]{padding-top:36px;padding-bottom:36px}.py-\\[40px\\]{padding-top:40px;padding-bottom:40px}.pb-\\[20px\\]{padding-bottom:20px}.pb-\\[28px\\]{padding-bottom:28px}.pb-\\[40px\\]{padding-bottom:40px}.pl-\\[24px\\]{padding-left:24px}.pl-\\[37px\\]{padding-left:37px}.pr-\\[20px\\]{padding-right:20px}.pr-\\[30px\\]{padding-right:30px}.pr-\\[44px\\]{padding-right:44px}.pt-\\[20px\\]{padding-top:20px}.pt-\\[23px\\]{padding-top:23px}.pt-\\[28px\\]{padding-top:28px}.pt-\\[30px\\]{padding-top:30px}.pt-\\[32px\\]{padding-top:32px}.text-center{text-align:center}.font-\\[\\'Inter\\'\\2c sans-serif\\]{font-family:Inter,sans-serif}.text-\\[16px\\]{font-size:16px}.text-\\[18px\\]{font-size:18px}.text-\\[20px\\]{font-size:20px}.text-\\[21px\\]{font-size:21px}.text-\\[22px\\]{font-size:22px}.text-\\[24px\\]{font-size:24px}.text-\\[26px\\]{font-size:26px}.text-\\[30px\\]{font-size:30px}.text-\\[36px\\]{font-size:36px}.text-\\[38px\\]{font-size:38px}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.2\\]{line-height:1.2}.text-\\[var\\(--danger-text\\)\\]{color:var(--danger-text)}.text-\\[var\\(--low-contrast-white\\)\\]{color:var(--low-contrast-white)}.text-\\[var\\(--mimoja-blue\\)\\]{color:var(--mimoja-blue)}.text-\\[var\\(--on-accent\\)\\]{color:var(--on-accent)}.text-\\[var\\(--text-primary\\)\\]{color:var(--text-primary)}.underline{text-decoration-line:underline}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{--tw-shadow:0 8px 24px rgba(0,0,0,.12);--tw-shadow-colored:0 8px 24px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.\\!filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)!important}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.empty\\:hidden:empty{display:none}";
+	var tailwind_generated_default = "*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:\"\"}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-\\[38px\\]{left:38px}.right-0{right:0}.right-\\[38px\\]{right:38px}.top-0{top:0}.top-\\[118px\\]{top:118px}.top-\\[122px\\]{top:122px}.isolate{isolation:isolate}.z-\\[44\\]{z-index:44}.z-\\[45\\]{z-index:45}.mb-\\[14px\\]{margin-bottom:14px}.mb-\\[6px\\]{margin-bottom:6px}.mb-\\[8px\\]{margin-bottom:8px}.ml-\\[16px\\]{margin-left:16px}.ml-auto{margin-left:auto}.mt-\\[20px\\]{margin-top:20px}.mt-\\[4px\\]{margin-top:4px}.mt-\\[6px\\]{margin-top:6px}.mt-auto{margin-top:auto}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.\\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-\\[110px\\]{height:110px}.h-\\[124px\\]{height:124px}.h-\\[12px\\]{height:12px}.h-\\[134px\\]{height:134px}.h-\\[150px\\]{height:150px}.h-\\[165px\\]{height:165px}.h-\\[2px\\]{height:2px}.h-\\[40px\\]{height:40px}.h-\\[54px\\]{height:54px}.h-\\[60px\\]{height:60px}.h-\\[62px\\]{height:62px}.h-\\[70px\\]{height:70px}.h-\\[72px\\]{height:72px}.h-\\[76px\\]{height:76px}.h-\\[82px\\]{height:82px}.h-\\[90px\\]{height:90px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-\\[330px\\]{min-height:330px}.w-1\\/2{width:50%}.w-\\[1200px\\]{width:1200px}.w-\\[12px\\]{width:12px}.w-\\[180px\\]{width:180px}.w-\\[1px\\]{width:1px}.w-\\[240px\\]{width:240px}.w-\\[2px\\]{width:2px}.w-\\[300px\\]{width:300px}.w-\\[310px\\]{width:310px}.w-\\[520px\\]{width:520px}.w-\\[54px\\]{width:54px}.w-\\[60px\\]{width:60px}.w-\\[69px\\]{width:69px}.w-\\[720px\\]{width:720px}.w-\\[72px\\]{width:72px}.w-\\[75px\\]{width:75px}.w-\\[820px\\]{width:820px}.w-\\[900px\\]{width:900px}.w-\\[960px\\]{width:960px}.w-full{width:100%}.min-w-0{min-width:0}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-text{cursor:text}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.auto-cols-\\[225px\\]{grid-auto-columns:225px}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-rows-\\[repeat\\(2\\2c 60px\\)\\]{grid-template-rows:repeat(2,60px)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-\\[10px\\]{gap:10px}.gap-\\[12px\\]{gap:12px}.gap-\\[14px\\]{gap:14px}.gap-\\[15px\\]{gap:15px}.gap-\\[16px\\]{gap:16px}.gap-\\[18px\\]{gap:18px}.gap-\\[20px\\]{gap:20px}.gap-\\[22px\\]{gap:22px}.gap-\\[24px\\]{gap:24px}.gap-\\[27px\\]{gap:27px}.gap-\\[28px\\]{gap:28px}.gap-\\[30px\\]{gap:30px}.gap-\\[38px\\]{gap:38px}.gap-\\[45px\\]{gap:45px}.gap-\\[48px\\]{gap:48px}.gap-\\[4px\\]{gap:4px}.gap-\\[60px\\]{gap:60px}.gap-\\[8px\\]{gap:8px}.gap-\\[90px\\]{gap:90px}.gap-x-\\[24px\\]{-moz-column-gap:24px;column-gap:24px}.gap-y-\\[18px\\]{row-gap:18px}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\\[12px\\]{border-radius:12px}.rounded-\\[15px\\]{border-radius:15px}.rounded-\\[16px\\]{border-radius:16px}.rounded-\\[23px\\]{border-radius:23px}.rounded-\\[68px\\]{border-radius:68px}.rounded-\\[8px\\]{border-radius:8px}.rounded-\\[9999px\\],.rounded-full{border-radius:9999px}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\\[var\\(--box-color\\)\\]{border-color:var(--box-color)}.border-\\[var\\(--card-bg\\)\\]{border-color:var(--card-bg)}.border-\\[var\\(--mimoja-blue\\)\\]{border-color:var(--mimoja-blue)}.border-\\[var\\(--profile-button-outline-color\\)\\]{border-color:var(--profile-button-outline-color)}.bg-\\[var\\(--bgmain-color\\)\\]{background-color:var(--bgmain-color)}.bg-\\[var\\(--box-color\\)\\]{background-color:var(--box-color)}.bg-\\[var\\(--card-bg\\)\\]{background-color:var(--card-bg)}.bg-\\[var\\(--mimoja-blue\\)\\]{background-color:var(--mimoja-blue)}.bg-\\[var\\(--profile-button-outline-color\\)\\]{background-color:var(--profile-button-outline-color)}.bg-\\[var\\(--stepper-btn-bg\\)\\]{background-color:var(--stepper-btn-bg)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-\\[30px\\]{padding:30px}.px-\\[14px\\]{padding-left:14px;padding-right:14px}.px-\\[16px\\]{padding-left:16px;padding-right:16px}.px-\\[20px\\]{padding-left:20px;padding-right:20px}.px-\\[24px\\]{padding-left:24px;padding-right:24px}.px-\\[30px\\]{padding-left:30px;padding-right:30px}.px-\\[37px\\]{padding-left:37px;padding-right:37px}.px-\\[38px\\]{padding-left:38px;padding-right:38px}.px-\\[40px\\]{padding-left:40px;padding-right:40px}.px-\\[48px\\]{padding-left:48px;padding-right:48px}.py-\\[12px\\]{padding-top:12px;padding-bottom:12px}.py-\\[1px\\]{padding-top:1px;padding-bottom:1px}.py-\\[20px\\]{padding-top:20px;padding-bottom:20px}.py-\\[27px\\]{padding-top:27px;padding-bottom:27px}.py-\\[28px\\]{padding-top:28px;padding-bottom:28px}.py-\\[32px\\]{padding-top:32px;padding-bottom:32px}.py-\\[36px\\]{padding-top:36px;padding-bottom:36px}.py-\\[40px\\]{padding-top:40px;padding-bottom:40px}.pb-\\[20px\\]{padding-bottom:20px}.pb-\\[28px\\]{padding-bottom:28px}.pb-\\[40px\\]{padding-bottom:40px}.pl-\\[24px\\]{padding-left:24px}.pl-\\[37px\\]{padding-left:37px}.pr-\\[20px\\]{padding-right:20px}.pr-\\[30px\\]{padding-right:30px}.pr-\\[44px\\]{padding-right:44px}.pt-\\[20px\\]{padding-top:20px}.pt-\\[23px\\]{padding-top:23px}.pt-\\[28px\\]{padding-top:28px}.pt-\\[30px\\]{padding-top:30px}.pt-\\[32px\\]{padding-top:32px}.text-center{text-align:center}.font-\\[\\'Inter\\'\\2c sans-serif\\]{font-family:Inter,sans-serif}.text-\\[16px\\]{font-size:16px}.text-\\[18px\\]{font-size:18px}.text-\\[20px\\]{font-size:20px}.text-\\[21px\\]{font-size:21px}.text-\\[22px\\]{font-size:22px}.text-\\[24px\\]{font-size:24px}.text-\\[26px\\]{font-size:26px}.text-\\[30px\\]{font-size:30px}.text-\\[36px\\]{font-size:36px}.text-\\[38px\\]{font-size:38px}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.2\\]{line-height:1.2}.text-\\[var\\(--danger-text\\)\\]{color:var(--danger-text)}.text-\\[var\\(--low-contrast-white\\)\\]{color:var(--low-contrast-white)}.text-\\[var\\(--mimoja-blue\\)\\]{color:var(--mimoja-blue)}.text-\\[var\\(--on-accent\\)\\]{color:var(--on-accent)}.text-\\[var\\(--text-primary\\)\\]{color:var(--text-primary)}.underline{text-decoration-line:underline}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_8px_24px_rgba\\(0\\2c 0\\2c 0\\2c 0\\.12\\)\\]{--tw-shadow:0 8px 24px rgba(0,0,0,.12);--tw-shadow-colored:0 8px 24px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.\\!filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)!important}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.empty\\:hidden:empty{display:none}";
 	/** Inline in <head>, before the stylesheet, so the attribute is set before first paint. */
 	var themeBootstrap = `
 (function () {
@@ -6996,8 +6996,8 @@ const SHOT_PAGE = 20;   // see the note above: the bridge's cost is linear in th
 let shots = [];              // the loaded window of history, newest first
 let shotsTotal = 0;          // how many the bridge holds for the current filter
 let currentShotIndex = 0;
-let sameBeanFilter = false;
-let shotFilter = null;       // {coffeeName, coffeeRoaster} while Same Beans is on
+let sameBeanFilter = false;  // Same Beans is on (dashboard.ts, which also remembers it)
+let shotFilter = null;       // what the loaded window is filtered to: Same Beans' coffee, or a search
 let loadingShots = false;
 let shotsPageLoaded = false; // has a real page replaced the one-shot seed?
 let shotsPagePromise = null;
@@ -8318,13 +8318,13 @@ function shotWeights(shot) {
         <div class="flex flex-col gap-[14px] shrink-0">
           <div id="dye-shot-profile" class="text-[var(--text-primary)] font-semibold text-[24px] leading-[1.2] truncate">—</div>
           <div id="dye-shot-stats" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
-          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate cursor-pointer" title="Choose beans for the next shot">—</div>
+          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate cursor-pointer" title="Edit this shot">—</div>
         </div>
 
         <div class="h-[2px] bg-[var(--profile-button-outline-color)] shrink-0"></div>
 
         <div class="flex flex-col gap-[14px] shrink-0">
-          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
+          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer select-none" title="Tap to edit this shot, hold to copy its grind to the next shot">—</div>
           <div class="flex items-center gap-[24px]">
             <div id="dye-shot-barista" class="empty:hidden text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]"></div>
             ${starRatingHtml("dye-star-rating")}
@@ -8702,6 +8702,7 @@ function refreshDerivedSelection() {
 // A shot pulled while this page is open: the plugin pushes once it has recorded it. Not while
 // the user is typing, which a reload would throw away.
 let latestShotId;   // undefined until the first load knows it; null is "no shots yet"
+let latestShotContext = {};
 async function reloadOnNewShot() {
   const latest = await getLatestShot().catch(() => null);
   if (!latest || latestShotId === undefined || latest.id === latestShotId) return;
@@ -9057,6 +9058,7 @@ function prefetchNeighbourShot(idx) {
 async function renderLastShot() {
   const renderToken = ++shotRenderToken;
   updateSearchCount();
+  updateSameBeansLabel();
   const idx = currentShotIndex;
   const shot = shots[idx];
   const labelEl = document.getElementById('dye-last-shot-label');
@@ -9069,14 +9071,18 @@ async function renderLastShot() {
 
   if (!shot) {
     if (labelEl) labelEl.textContent = 'Last Shot: —';
-    if (dateEl) dateEl.textContent = shotFilter ? 'No matching shots' : 'No shots recorded';
+    if (dateEl) dateEl.textContent = !shotFilter ? 'No shots recorded'
+      : sameBeansShown() ? 'No shots with these beans yet' : 'No matching shots';
     chartShowPlaceholder(document.getElementById('plotly-chart'), 'No shot data');
     if (profileEl) profileEl.textContent = '—';
     if (statsEl) statsEl.textContent = '—';
     if (beansEl) beansEl.textContent = '—';
     if (grinderEl) grinderEl.textContent = '—';
     if (baristaEl) baristaEl.textContent = '';
+    showStarRating('dye-star-rating', null);
     currentShotNote = '';
+    const noteBtn = document.getElementById('dye-read-note-btn');
+    if (noteBtn) noteBtn.style.opacity = '0.4';
     return;
   }
 
@@ -9171,12 +9177,60 @@ async function renderLastShot() {
 
 async function rateCurrentShot(stars) {
   const shot = shots[currentShotIndex];
-  if (!shot) return;
+  if (!shot) { showStarRating('dye-star-rating', null); return; }
   try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(stars) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
   catch (e) { console.warn('Could not save star rating:', e); }
 }
 
+// Same Beans: the left column holds only shots made with the coffee picked for the next shot,
+// and follows it. The mode is kept across visits until the user taps back to All Shots.
+const SAME_BEANS_KEY = 'dye_sameBeans';
+try { sameBeanFilter = localStorage.getItem(SAME_BEANS_KEY) === '1'; } catch (e) {}
+
+// The shot filter for Same Beans, or null when it is off or there is no coffee to go by. With
+// no coffee on the next shot (Clear, or Streamline's own clear after a shot) it goes by the
+// newest shot's, so the shot just pulled stays in view.
+function sameBeansFilter(ctx) {
+  if (!sameBeanFilter) return null;
+  const next = ctx || (currentWorkflow && currentWorkflow.context) || {};
+  const src = next.coffeeName ? next : latestShotContext;
+  if (!src.coffeeName) return null;
+  // Roaster too: the same coffee name from two roasters is two different coffees.
+  const filter = { coffeeName: src.coffeeName };
+  if (src.coffeeRoaster) filter.coffeeRoaster = src.coffeeRoaster;
+  return filter;
+}
+
+const hasBeans = (ctx, filter) => Object.keys(filter).every(k => filter[k] === ctx[k]);
+
+// A search from the popup covers Same Beans for as long as it lasts.
+function sameBeansShown() {
+  return sameBeanFilter && !dsfBuildFilter(dsfSearchText) && (!!shotFilter || latestShotId === undefined);
+}
+
+// Label shows the CURRENT state being viewed, not the action.
+function updateSameBeansLabel() {
+  const el = document.querySelector('#dye-same-beans-btn span');
+  if (el) el.textContent = sameBeansShown() ? 'Same Beans' : 'All Shots';
+}
+
+// Load the left column and draw it, unless a newer load took over meanwhile.
+async function showShots(filter) {
+  const loading = loadShots(filter);
+  const gen = shotsGen;
+  await loading;
+  if (gen === shotsGen) await renderLastShot();
+}
+
+// Runs on every Next Shot render, so any way of changing its coffee moves the left column.
+function followNextBeans() {
+  if (!sameBeanFilter || latestShotId === undefined || dsfBuildFilter(dsfSearchText)) return;
+  const filter = sameBeansFilter();
+  if (JSON.stringify(filter) !== JSON.stringify(shotFilter)) showShots(filter).catch(e => console.warn(e));
+}
+
 function setupShotNavigation() {
+  updateSameBeansLabel();
   const prevBtn = document.getElementById('dye-prev-shot-btn');
   const nextBtn = document.getElementById('dye-next-shot-btn');
   const sameBeansBtn = document.getElementById('dye-same-beans-btn');
@@ -9195,35 +9249,28 @@ function setupShotNavigation() {
     renderLastShot().catch(e => console.warn(e));
   });
 
-  if (sameBeansBtn) sameBeansBtn.addEventListener('click', async () => {
+  if (sameBeansBtn) sameBeansBtn.addEventListener('click', () => {
     closeShotSearchPopup();
-    const shot = shots[currentShotIndex];
-    const ctx = (shot && shot.workflow && shot.workflow.context) || {};
-    // Can't filter "same beans" if the current shot has no bean — stay in All Shots. Only
-    // gates turning ON: toggling OFF from an existing Same Beans view must still work.
+    const was = sameBeanFilter;
+    sameBeanFilter = !sameBeansShown();
+    const filter = sameBeansFilter();
+    // Nothing to match on. Only gates turning ON: going back to All Shots must always work.
     // Before clearShotFilters, which leaves the list unreloaded on the promise that we reload it.
-    if (!sameBeanFilter && !ctx.coffeeName) return;
-    clearShotFilters(false);
-    sameBeanFilter = !sameBeanFilter;
-    // Label shows the CURRENT state being viewed, not the action.
-    if (sameBeanFilter) {
-      // Roaster too: the same coffee name from two roasters is two different coffees.
-      const filter = { coffeeName: ctx.coffeeName };
-      if (ctx.coffeeRoaster) filter.coffeeRoaster = ctx.coffeeRoaster;
-      await loadShots(filter);
-      sameBeansBtn.querySelector('span').textContent = 'Same Beans';
-    } else {
-      await loadShots(null);
-      sameBeansBtn.querySelector('span').textContent = 'All Shots';
+    if (sameBeanFilter && !filter) {
+      sameBeanFilter = was;
+      if (currentWorkflow) showTransientMessage('Pick beans for the next shot first');
+      return;
     }
-    renderLastShot().catch(e => console.warn(e));
+    try { localStorage.setItem(SAME_BEANS_KEY, sameBeanFilter ? '1' : '0'); } catch (e) {}
+    clearShotFilters(false);
+    showShots(filter).catch(e => console.warn(e));
   });
 }
 
-// shot-search.ts's hook: the popup's filter (null = none) becomes the shot window on the left.
+// shot-search.ts's hook: the popup's filter becomes the shot window on the left. Null = the
+// search was cleared, which goes back to Same Beans if that is on.
 async function onShotFilter(filter) {
-  await loadShots(filter);
-  renderLastShot().catch(e => console.warn(e));
+  await showShots(filter || sameBeansFilter());
 }
 
 function setupDropdownToggle(btnId, dropdownId) {
@@ -9319,6 +9366,7 @@ function renderNextShot() {
   setNameCombo('dye-next-drinker', ctx.drinkerName || ctx.drinker || '');
 
   renderRecipePills(wf);
+  followNextBeans();
 }
 
 // Burr info in parentheses so two burr sets on the same model (e.g. "EK43") don't render
@@ -9963,20 +10011,61 @@ function setupBeanCard() {
   });
 }
 
-// The Last Shot column's Beans and Grinder readouts open the same two pages the Next Shot
-// column's Beans card and Grind label do -- they were the only coffee/grinder names on the
-// page that weren't tappable, which reads as inconsistent when the ones opposite them are.
-// Both pages write the LIVE workflow (next shot), not the shot being reviewed: bean-picker's
-// confirm PUTs context.coffeeName/coffeeRoaster/beanBatchId, a grinder tap on /grinders PUTs
-// context.grinderId/grinderModel/grinderSetting + extras.rpm. Returning re-reads it either
-// way -- bean-picker routes to 'dashboard' (full load), /grinders' DONE does history.back()
-// and the pageshow 'wake' handler below re-reads the workflow on a bfcache restore.
-// No ?return= for the same reason setupBeanCard needs none.
+function openEditShot() {
+  const shot = shots[currentShotIndex];
+  if (!shot) return;   // without an id Edit Shot opens the newest, which is not what is shown
+  sessionStorage.setItem('dye_editShotId', shot.id);
+  window.location.href = '/api/v1/plugins/dye2.reaplugin/edit-shot';
+}
+
+// The Last Shot column's Beans and Grinder readouts belong to that shot, so a tap edits that
+// shot: Edit Shot holds its beans, grinder, setting and RPM. (They used to open the next shot's
+// pickers, which read as editing the old shot while changing the new one.) Holding the Grinder
+// line copies its grind to the next shot.
 function setupLastShotLinks() {
-  document.getElementById('dye-shot-beans')
-    ?.addEventListener('click', () => { window.location.href = 'bean-picker'; });
-  document.getElementById('dye-shot-grinder')
-    ?.addEventListener('click', () => { window.location.href = 'grinders'; });
+  const grinderEl = document.getElementById('dye-shot-grinder');
+  if (grinderEl) attachCardLongPress(grinderEl, copyGrindToNextShot);
+  [document.getElementById('dye-shot-beans'), grinderEl].forEach(el => {
+    if (el) el.addEventListener('click', openEditShot);
+  });
+}
+
+// The shown shot's grind onto the next shot, and nothing else (the clipboard icon copies the
+// whole shot). The grinder goes with its numbers: a dial position means nothing on another one.
+// A value the shot does not have is left alone, unless the grinder changes: then it is cleared,
+// or the old grinder's number would stand in for it.
+function copyGrindToNextShot() {
+  const shot = shots[currentShotIndex];
+  if (!shot || !currentWorkflow) return;
+  const wf = shot.workflow || {};
+  const src = wf.context || {};
+  const gd = wf.grinderData || {};   // legacy shape, only on old shots
+  const setting = src.grinderSetting != null ? src.grinderSetting : gd.setting;
+  const rpm = shotBasketRpm(shot).rpm;
+  if (setting == null && rpm == null) { showTransientMessage('This shot has no grind recorded'); return; }
+  snapshotWorkflow();
+  const ctx = currentWorkflow.context = currentWorkflow.context || {};
+  const model = src.grinderModel || gd.model || gd.name || null;
+  const wrote = [];
+  let switched = false;
+  if (src.grinderId || model) {   // a shot naming no grinder leaves the picked one
+    const known = src.grinderId ? null : grinders.find(g => g && (g.model || g.name) === model);
+    const id = src.grinderId || (known ? known.id : null);
+    switched = id && ctx.grinderId ? id !== ctx.grinderId : model !== ctx.grinderModel;
+    ctx.grinderId = id;
+    ctx.grinderModel = model;
+    wrote.push('grinderId', 'grinderModel');
+  }
+  if (setting != null || switched) ctx.grinderSetting = setting != null ? String(setting) : null;
+  const feedRate = shotFeedRate(shot);
+  ctx.extras = { ...(ctx.extras || {}) };
+  if (rpm != null || switched) { ctx.extras.rpm = rpm; wrote.push('rpm'); }
+  if (feedRate != null || switched) { ctx.extras.feedRate = feedRate; wrote.push('feedRate'); }
+  markDye(ctx, wrote);
+  renderNextShot();
+  pushWorkflow()
+    .then(() => showTransientMessage('Grind copied to the next shot'))
+    .catch(e => { console.warn(e); showTransientMessage('Could not save the grind'); });
 }
 
 // Tapping the Next Shot profile name opens the full picker. No ?return= — the picker's
@@ -10208,11 +10297,7 @@ function wireDashboardControls() {
   setupShotFilterFields();
   setupStarRating('dye-star-rating', rateCurrentShot);
   setupDropdownToggle('dye-edit-shot-chevron', 'dye-edit-shot-dropdown');
-  document.getElementById('dye-edit-shot-go')?.addEventListener('click', () => {
-    const shot = shots[currentShotIndex];
-    if (shot) sessionStorage.setItem('dye_editShotId', shot.id);
-    window.location.href = '/api/v1/plugins/dye2.reaplugin/edit-shot';
-  });
+  document.getElementById('dye-edit-shot-go')?.addEventListener('click', openEditShot);
   setupDropdownToggle('dye-settings-btn', 'dye-settings-dropdown');
   document.getElementById('dye-settings-favourites')?.addEventListener('click', () => { window.location.href = '/api/v1/plugins/dye2.reaplugin/auto-favs'; });
   document.getElementById('dye-settings-recipes')?.addEventListener('click', openRecipes);
@@ -10255,7 +10340,11 @@ function paintSnapshot() {
   let painted = false;
   try {
     // Back from editing an older shot: that one is shown, so the newest would only flash by.
-    if (shot && (!edited || edited === String(shot.id))) {
+    // Nor a shot of the beans just replaced, while Same Beans is on.
+    const beans = sameBeansFilter((wf || {}).context);
+    const shotCtx = (shot && shot.workflow && shot.workflow.context) || {};
+    if (shot && (!edited || edited === String(shot.id)) &&
+        (!beans || hasBeans(shotCtx, beans))) {
       shots = [withSnapMeasurements(shot)];
       shotsTotal = snapGet('total') || 1;
       if (!shots[0].measurements) shots[0].measurements = [];   // no fetch from here
@@ -10308,7 +10397,7 @@ window.addEventListener('pagehide', () => {
   snapPut('wf', currentWorkflow);
   snapPut('grinders', grinders);
   snapPut('recipes', recipes);
-  if (shotFilter || !shots[0]) { sessionStorage.removeItem('dye_snap_shot'); return; }
+  if ((shotFilter && !sameBeansShown()) || !shots[0]) { sessionStorage.removeItem('dye_snap_shot'); return; }
   snapPut('shot', { ...shots[0], measurements: undefined });
   snapPut('total', shotsTotal);
 });
@@ -10332,7 +10421,9 @@ async function initializeDyeDashboard() {
       getAutoFavourites().catch(() => []),
     ]);
     latestShotId = latestResult ? latestResult.id : null;
-    seedLatestShot(withSnapMeasurements(latestResult), countResult && typeof countResult.total === 'number' ? countResult.total : null);
+    latestShotContext = (latestResult && latestResult.workflow && latestResult.workflow.context) || {};
+    const sameBeans = sameBeansFilter((workflowResult || {}).context);
+    if (!sameBeans || hasBeans(latestShotContext, sameBeans)) seedLatestShot(withSnapMeasurements(latestResult), countResult && typeof countResult.total === 'number' ? countResult.total : null);
     // Returning from edit-shot: land back on the shot they were editing, not the newest. That
     // needs the real window, so this one path waits for it rather than painting the newest and
     // jumping. Every other open paints from the seed.
@@ -10344,6 +10435,10 @@ async function initializeDyeDashboard() {
     // Editing the newest shot is the common case and the seed already is that shot, so only a
     // deeper one pays for the window. edit-shot lists more shots than SHOT_PAGE, so page until
     // the id turns up rather than silently landing on the newest.
+    // Same Beans is never drawn from the seed, whose total counts every shot: its own page loads
+    // behind the paint, unless an edited shot needs it now.
+    if (sameBeans && editedId) await loadShots(sameBeans);
+    else if (sameBeans) showShots(sameBeans).catch(e => console.warn(e));
     if (editedId && !(shots[0] && String(shots[0].id) === editedId)) {
       await ensureShotsPage();
       let editedIdx = shots.findIndex(s => String(s.id) === editedId);
@@ -10404,13 +10499,14 @@ async function initializeDyeDashboard() {
     } catch (e) { console.warn('Could not apply selected recipe:', e); }
   }
 
-  await renderLastShot();
+  // A Same Beans page still on its way draws itself when it lands.
+  if (shotsPageLoaded || !shotFilter) await renderLastShot();
 
   // Not awaited: the text is already up. This only widens the loaded window so navigation can
   // move, and the counter was already correct from the cheap total, so there is normally nothing
   // to redraw. Re-render only if the page put a different shot on screen, which happens when a
   // shot is stored between the two reads, or when the seed was empty and the page is not.
-  if (!shotsPageLoaded) {
+  if (!shotsPageLoaded && !shotFilter) {
     const seededId = shots[0] && shots[0].id;
     const seededTotal = shotsTotal;
     ensureShotsPage()
@@ -10427,9 +10523,9 @@ async function initializeDyeDashboard() {
   // Recompute recents from the latest shot history in the background — same round
   // trip the Auto Favourites picker takes — then refresh just the pill row once it
   // lands. Never blocks first paint on this round trip.
-  // Skipped when the newest loaded shot already represents a recent: pages are newest-first
-  // and each group is represented by its newest shot, so the stored recents already include it.
-  if (!shots[0] || !allFavs.some(f => f && f.auto && f.sourceShotId === shots[0].id)) {
+  // Skipped when the newest shot already represents a recent: each group is represented by its
+  // newest shot, so the stored recents already include it.
+  if (!latestShotId || !allFavs.some(f => f && f.auto && f.sourceShotId === latestShotId)) {
     refreshRecentsFromHistory();
   }
 }
@@ -10456,7 +10552,8 @@ window.addEventListener('pageshow', async function(e) {
   if (!e.persisted) return;
   if (['dye_editShotId', 'dye_selectedAutoFavId', 'dye_selectedRecipeId'].some(k => sessionStorage.getItem(k))) { window.location.reload(); return; }
   const latest = await getLatestShot().catch(() => null);
-  if (latest && shots[0] && latest.id !== shots[0].id) { window.location.reload(); return; }
+  // Not shots[0]: under a filter that is some older shot, and a reload would drop a search.
+  if (latest && latest.id !== latestShotId) { window.location.reload(); return; }
   await refreshWorkflow().catch(() => {});
   if (currentWorkflow) renderNextShot();
 });

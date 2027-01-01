@@ -215,13 +215,13 @@ function buildContent(): string { return `
         <div class="flex flex-col gap-[14px] shrink-0">
           <div id="dye-shot-profile" class="text-[var(--text-primary)] font-semibold text-[24px] leading-[1.2] truncate">—</div>
           <div id="dye-shot-stats" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]">—</div>
-          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate cursor-pointer" title="Choose beans for the next shot">—</div>
+          <div id="dye-shot-beans" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] truncate cursor-pointer" title="Edit this shot">—</div>
         </div>
 
         <div class="h-[2px] bg-[var(--profile-button-outline-color)] shrink-0"></div>
 
         <div class="flex flex-col gap-[14px] shrink-0">
-          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer" title="Choose a grinder for the next shot">—</div>
+          <div id="dye-shot-grinder" class="text-[var(--text-primary)] font-normal text-[24px] leading-[1.2] cursor-pointer select-none" title="Tap to edit this shot, hold to copy its grind to the next shot">—</div>
           <div class="flex items-center gap-[24px]">
             <div id="dye-shot-barista" class="empty:hidden text-[var(--text-primary)] font-normal text-[24px] leading-[1.2]"></div>
             ${starRatingHtml('dye-star-rating')}
@@ -593,6 +593,7 @@ function refreshDerivedSelection() {
 // A shot pulled while this page is open: the plugin pushes once it has recorded it. Not while
 // the user is typing, which a reload would throw away.
 let latestShotId;   // undefined until the first load knows it; null is "no shots yet"
+let latestShotContext = {};
 async function reloadOnNewShot() {
   const latest = await getLatestShot().catch(() => null);
   if (!latest || latestShotId === undefined || latest.id === latestShotId) return;
@@ -948,6 +949,7 @@ function prefetchNeighbourShot(idx) {
 async function renderLastShot() {
   const renderToken = ++shotRenderToken;
   updateSearchCount();
+  updateSameBeansLabel();
   const idx = currentShotIndex;
   const shot = shots[idx];
   const labelEl = document.getElementById('dye-last-shot-label');
@@ -960,14 +962,18 @@ async function renderLastShot() {
 
   if (!shot) {
     if (labelEl) labelEl.textContent = 'Last Shot: —';
-    if (dateEl) dateEl.textContent = shotFilter ? 'No matching shots' : 'No shots recorded';
+    if (dateEl) dateEl.textContent = !shotFilter ? 'No shots recorded'
+      : sameBeansShown() ? 'No shots with these beans yet' : 'No matching shots';
     chartShowPlaceholder(document.getElementById('plotly-chart'), 'No shot data');
     if (profileEl) profileEl.textContent = '—';
     if (statsEl) statsEl.textContent = '—';
     if (beansEl) beansEl.textContent = '—';
     if (grinderEl) grinderEl.textContent = '—';
     if (baristaEl) baristaEl.textContent = '';
+    showStarRating('dye-star-rating', null);
     currentShotNote = '';
+    const noteBtn = document.getElementById('dye-read-note-btn');
+    if (noteBtn) noteBtn.style.opacity = '0.4';
     return;
   }
 
@@ -1062,12 +1068,60 @@ async function renderLastShot() {
 
 async function rateCurrentShot(stars) {
   const shot = shots[currentShotIndex];
-  if (!shot) return;
+  if (!shot) { showStarRating('dye-star-rating', null); return; }
   try { const ann = { ...(shot.annotations || {}), enjoyment: starsToEnjoyment(stars) }; await updateShot(shot.id, { annotations: ann }); shot.annotations = ann; }
   catch (e) { console.warn('Could not save star rating:', e); }
 }
 
+// Same Beans: the left column holds only shots made with the coffee picked for the next shot,
+// and follows it. The mode is kept across visits until the user taps back to All Shots.
+const SAME_BEANS_KEY = 'dye_sameBeans';
+try { sameBeanFilter = localStorage.getItem(SAME_BEANS_KEY) === '1'; } catch (e) {}
+
+// The shot filter for Same Beans, or null when it is off or there is no coffee to go by. With
+// no coffee on the next shot (Clear, or Streamline's own clear after a shot) it goes by the
+// newest shot's, so the shot just pulled stays in view.
+function sameBeansFilter(ctx) {
+  if (!sameBeanFilter) return null;
+  const next = ctx || (currentWorkflow && currentWorkflow.context) || {};
+  const src = next.coffeeName ? next : latestShotContext;
+  if (!src.coffeeName) return null;
+  // Roaster too: the same coffee name from two roasters is two different coffees.
+  const filter = { coffeeName: src.coffeeName };
+  if (src.coffeeRoaster) filter.coffeeRoaster = src.coffeeRoaster;
+  return filter;
+}
+
+const hasBeans = (ctx, filter) => Object.keys(filter).every(k => filter[k] === ctx[k]);
+
+// A search from the popup covers Same Beans for as long as it lasts.
+function sameBeansShown() {
+  return sameBeanFilter && !dsfBuildFilter(dsfSearchText) && (!!shotFilter || latestShotId === undefined);
+}
+
+// Label shows the CURRENT state being viewed, not the action.
+function updateSameBeansLabel() {
+  const el = document.querySelector('#dye-same-beans-btn span');
+  if (el) el.textContent = sameBeansShown() ? 'Same Beans' : 'All Shots';
+}
+
+// Load the left column and draw it, unless a newer load took over meanwhile.
+async function showShots(filter) {
+  const loading = loadShots(filter);
+  const gen = shotsGen;
+  await loading;
+  if (gen === shotsGen) await renderLastShot();
+}
+
+// Runs on every Next Shot render, so any way of changing its coffee moves the left column.
+function followNextBeans() {
+  if (!sameBeanFilter || latestShotId === undefined || dsfBuildFilter(dsfSearchText)) return;
+  const filter = sameBeansFilter();
+  if (JSON.stringify(filter) !== JSON.stringify(shotFilter)) showShots(filter).catch(e => console.warn(e));
+}
+
 function setupShotNavigation() {
+  updateSameBeansLabel();
   const prevBtn = document.getElementById('dye-prev-shot-btn');
   const nextBtn = document.getElementById('dye-next-shot-btn');
   const sameBeansBtn = document.getElementById('dye-same-beans-btn');
@@ -1086,35 +1140,28 @@ function setupShotNavigation() {
     renderLastShot().catch(e => console.warn(e));
   });
 
-  if (sameBeansBtn) sameBeansBtn.addEventListener('click', async () => {
+  if (sameBeansBtn) sameBeansBtn.addEventListener('click', () => {
     closeShotSearchPopup();
-    const shot = shots[currentShotIndex];
-    const ctx = (shot && shot.workflow && shot.workflow.context) || {};
-    // Can't filter "same beans" if the current shot has no bean — stay in All Shots. Only
-    // gates turning ON: toggling OFF from an existing Same Beans view must still work.
+    const was = sameBeanFilter;
+    sameBeanFilter = !sameBeansShown();
+    const filter = sameBeansFilter();
+    // Nothing to match on. Only gates turning ON: going back to All Shots must always work.
     // Before clearShotFilters, which leaves the list unreloaded on the promise that we reload it.
-    if (!sameBeanFilter && !ctx.coffeeName) return;
-    clearShotFilters(false);
-    sameBeanFilter = !sameBeanFilter;
-    // Label shows the CURRENT state being viewed, not the action.
-    if (sameBeanFilter) {
-      // Roaster too: the same coffee name from two roasters is two different coffees.
-      const filter = { coffeeName: ctx.coffeeName };
-      if (ctx.coffeeRoaster) filter.coffeeRoaster = ctx.coffeeRoaster;
-      await loadShots(filter);
-      sameBeansBtn.querySelector('span').textContent = 'Same Beans';
-    } else {
-      await loadShots(null);
-      sameBeansBtn.querySelector('span').textContent = 'All Shots';
+    if (sameBeanFilter && !filter) {
+      sameBeanFilter = was;
+      if (currentWorkflow) showTransientMessage('Pick beans for the next shot first');
+      return;
     }
-    renderLastShot().catch(e => console.warn(e));
+    try { localStorage.setItem(SAME_BEANS_KEY, sameBeanFilter ? '1' : '0'); } catch (e) {}
+    clearShotFilters(false);
+    showShots(filter).catch(e => console.warn(e));
   });
 }
 
-// shot-search.ts's hook: the popup's filter (null = none) becomes the shot window on the left.
+// shot-search.ts's hook: the popup's filter becomes the shot window on the left. Null = the
+// search was cleared, which goes back to Same Beans if that is on.
 async function onShotFilter(filter) {
-  await loadShots(filter);
-  renderLastShot().catch(e => console.warn(e));
+  await showShots(filter || sameBeansFilter());
 }
 
 function setupDropdownToggle(btnId, dropdownId) {
@@ -1210,6 +1257,7 @@ function renderNextShot() {
   setNameCombo('dye-next-drinker', ctx.drinkerName || ctx.drinker || '');
 
   renderRecipePills(wf);
+  followNextBeans();
 }
 
 // Burr info in parentheses so two burr sets on the same model (e.g. "EK43") don't render
@@ -1854,20 +1902,61 @@ function setupBeanCard() {
   });
 }
 
-// The Last Shot column's Beans and Grinder readouts open the same two pages the Next Shot
-// column's Beans card and Grind label do -- they were the only coffee/grinder names on the
-// page that weren't tappable, which reads as inconsistent when the ones opposite them are.
-// Both pages write the LIVE workflow (next shot), not the shot being reviewed: bean-picker's
-// confirm PUTs context.coffeeName/coffeeRoaster/beanBatchId, a grinder tap on /grinders PUTs
-// context.grinderId/grinderModel/grinderSetting + extras.rpm. Returning re-reads it either
-// way -- bean-picker routes to 'dashboard' (full load), /grinders' DONE does history.back()
-// and the pageshow 'wake' handler below re-reads the workflow on a bfcache restore.
-// No ?return= for the same reason setupBeanCard needs none.
+function openEditShot() {
+  const shot = shots[currentShotIndex];
+  if (!shot) return;   // without an id Edit Shot opens the newest, which is not what is shown
+  sessionStorage.setItem('dye_editShotId', shot.id);
+  window.location.href = '/api/v1/plugins/dye2.reaplugin/edit-shot';
+}
+
+// The Last Shot column's Beans and Grinder readouts belong to that shot, so a tap edits that
+// shot: Edit Shot holds its beans, grinder, setting and RPM. (They used to open the next shot's
+// pickers, which read as editing the old shot while changing the new one.) Holding the Grinder
+// line copies its grind to the next shot.
 function setupLastShotLinks() {
-  document.getElementById('dye-shot-beans')
-    ?.addEventListener('click', () => { window.location.href = 'bean-picker'; });
-  document.getElementById('dye-shot-grinder')
-    ?.addEventListener('click', () => { window.location.href = 'grinders'; });
+  const grinderEl = document.getElementById('dye-shot-grinder');
+  if (grinderEl) attachCardLongPress(grinderEl, copyGrindToNextShot);
+  [document.getElementById('dye-shot-beans'), grinderEl].forEach(el => {
+    if (el) el.addEventListener('click', openEditShot);
+  });
+}
+
+// The shown shot's grind onto the next shot, and nothing else (the clipboard icon copies the
+// whole shot). The grinder goes with its numbers: a dial position means nothing on another one.
+// A value the shot does not have is left alone, unless the grinder changes: then it is cleared,
+// or the old grinder's number would stand in for it.
+function copyGrindToNextShot() {
+  const shot = shots[currentShotIndex];
+  if (!shot || !currentWorkflow) return;
+  const wf = shot.workflow || {};
+  const src = wf.context || {};
+  const gd = wf.grinderData || {};   // legacy shape, only on old shots
+  const setting = src.grinderSetting != null ? src.grinderSetting : gd.setting;
+  const rpm = shotBasketRpm(shot).rpm;
+  if (setting == null && rpm == null) { showTransientMessage('This shot has no grind recorded'); return; }
+  snapshotWorkflow();
+  const ctx = currentWorkflow.context = currentWorkflow.context || {};
+  const model = src.grinderModel || gd.model || gd.name || null;
+  const wrote = [];
+  let switched = false;
+  if (src.grinderId || model) {   // a shot naming no grinder leaves the picked one
+    const known = src.grinderId ? null : grinders.find(g => g && (g.model || g.name) === model);
+    const id = src.grinderId || (known ? known.id : null);
+    switched = id && ctx.grinderId ? id !== ctx.grinderId : model !== ctx.grinderModel;
+    ctx.grinderId = id;
+    ctx.grinderModel = model;
+    wrote.push('grinderId', 'grinderModel');
+  }
+  if (setting != null || switched) ctx.grinderSetting = setting != null ? String(setting) : null;
+  const feedRate = shotFeedRate(shot);
+  ctx.extras = { ...(ctx.extras || {}) };
+  if (rpm != null || switched) { ctx.extras.rpm = rpm; wrote.push('rpm'); }
+  if (feedRate != null || switched) { ctx.extras.feedRate = feedRate; wrote.push('feedRate'); }
+  markDye(ctx, wrote);
+  renderNextShot();
+  pushWorkflow()
+    .then(() => showTransientMessage('Grind copied to the next shot'))
+    .catch(e => { console.warn(e); showTransientMessage('Could not save the grind'); });
 }
 
 // Tapping the Next Shot profile name opens the full picker. No ?return= — the picker's
@@ -2099,11 +2188,7 @@ function wireDashboardControls() {
   setupShotFilterFields();
   setupStarRating('dye-star-rating', rateCurrentShot);
   setupDropdownToggle('dye-edit-shot-chevron', 'dye-edit-shot-dropdown');
-  document.getElementById('dye-edit-shot-go')?.addEventListener('click', () => {
-    const shot = shots[currentShotIndex];
-    if (shot) sessionStorage.setItem('dye_editShotId', shot.id);
-    window.location.href = '/api/v1/plugins/dye2.reaplugin/edit-shot';
-  });
+  document.getElementById('dye-edit-shot-go')?.addEventListener('click', openEditShot);
   setupDropdownToggle('dye-settings-btn', 'dye-settings-dropdown');
   document.getElementById('dye-settings-favourites')?.addEventListener('click', () => { window.location.href = '/api/v1/plugins/dye2.reaplugin/auto-favs'; });
   document.getElementById('dye-settings-recipes')?.addEventListener('click', openRecipes);
@@ -2146,7 +2231,11 @@ function paintSnapshot() {
   let painted = false;
   try {
     // Back from editing an older shot: that one is shown, so the newest would only flash by.
-    if (shot && (!edited || edited === String(shot.id))) {
+    // Nor a shot of the beans just replaced, while Same Beans is on.
+    const beans = sameBeansFilter((wf || {}).context);
+    const shotCtx = (shot && shot.workflow && shot.workflow.context) || {};
+    if (shot && (!edited || edited === String(shot.id)) &&
+        (!beans || hasBeans(shotCtx, beans))) {
       shots = [withSnapMeasurements(shot)];
       shotsTotal = snapGet('total') || 1;
       if (!shots[0].measurements) shots[0].measurements = [];   // no fetch from here
@@ -2199,7 +2288,7 @@ window.addEventListener('pagehide', () => {
   snapPut('wf', currentWorkflow);
   snapPut('grinders', grinders);
   snapPut('recipes', recipes);
-  if (shotFilter || !shots[0]) { sessionStorage.removeItem('dye_snap_shot'); return; }
+  if ((shotFilter && !sameBeansShown()) || !shots[0]) { sessionStorage.removeItem('dye_snap_shot'); return; }
   snapPut('shot', { ...shots[0], measurements: undefined });
   snapPut('total', shotsTotal);
 });
@@ -2223,7 +2312,9 @@ async function initializeDyeDashboard() {
       getAutoFavourites().catch(() => []),
     ]);
     latestShotId = latestResult ? latestResult.id : null;
-    seedLatestShot(withSnapMeasurements(latestResult), countResult && typeof countResult.total === 'number' ? countResult.total : null);
+    latestShotContext = (latestResult && latestResult.workflow && latestResult.workflow.context) || {};
+    const sameBeans = sameBeansFilter((workflowResult || {}).context);
+    if (!sameBeans || hasBeans(latestShotContext, sameBeans)) seedLatestShot(withSnapMeasurements(latestResult), countResult && typeof countResult.total === 'number' ? countResult.total : null);
     // Returning from edit-shot: land back on the shot they were editing, not the newest. That
     // needs the real window, so this one path waits for it rather than painting the newest and
     // jumping. Every other open paints from the seed.
@@ -2235,6 +2326,10 @@ async function initializeDyeDashboard() {
     // Editing the newest shot is the common case and the seed already is that shot, so only a
     // deeper one pays for the window. edit-shot lists more shots than SHOT_PAGE, so page until
     // the id turns up rather than silently landing on the newest.
+    // Same Beans is never drawn from the seed, whose total counts every shot: its own page loads
+    // behind the paint, unless an edited shot needs it now.
+    if (sameBeans && editedId) await loadShots(sameBeans);
+    else if (sameBeans) showShots(sameBeans).catch(e => console.warn(e));
     if (editedId && !(shots[0] && String(shots[0].id) === editedId)) {
       await ensureShotsPage();
       let editedIdx = shots.findIndex(s => String(s.id) === editedId);
@@ -2295,13 +2390,14 @@ async function initializeDyeDashboard() {
     } catch (e) { console.warn('Could not apply selected recipe:', e); }
   }
 
-  await renderLastShot();
+  // A Same Beans page still on its way draws itself when it lands.
+  if (shotsPageLoaded || !shotFilter) await renderLastShot();
 
   // Not awaited: the text is already up. This only widens the loaded window so navigation can
   // move, and the counter was already correct from the cheap total, so there is normally nothing
   // to redraw. Re-render only if the page put a different shot on screen, which happens when a
   // shot is stored between the two reads, or when the seed was empty and the page is not.
-  if (!shotsPageLoaded) {
+  if (!shotsPageLoaded && !shotFilter) {
     const seededId = shots[0] && shots[0].id;
     const seededTotal = shotsTotal;
     ensureShotsPage()
@@ -2318,9 +2414,9 @@ async function initializeDyeDashboard() {
   // Recompute recents from the latest shot history in the background — same round
   // trip the Auto Favourites picker takes — then refresh just the pill row once it
   // lands. Never blocks first paint on this round trip.
-  // Skipped when the newest loaded shot already represents a recent: pages are newest-first
-  // and each group is represented by its newest shot, so the stored recents already include it.
-  if (!shots[0] || !allFavs.some(f => f && f.auto && f.sourceShotId === shots[0].id)) {
+  // Skipped when the newest shot already represents a recent: each group is represented by its
+  // newest shot, so the stored recents already include it.
+  if (!latestShotId || !allFavs.some(f => f && f.auto && f.sourceShotId === latestShotId)) {
     refreshRecentsFromHistory();
   }
 }
@@ -2347,7 +2443,8 @@ window.addEventListener('pageshow', async function(e) {
   if (!e.persisted) return;
   if (['dye_editShotId', 'dye_selectedAutoFavId', 'dye_selectedRecipeId'].some(k => sessionStorage.getItem(k))) { window.location.reload(); return; }
   const latest = await getLatestShot().catch(() => null);
-  if (latest && shots[0] && latest.id !== shots[0].id) { window.location.reload(); return; }
+  // Not shots[0]: under a filter that is some older shot, and a reload would drop a search.
+  if (latest && latest.id !== latestShotId) { window.location.reload(); return; }
   await refreshWorkflow().catch(() => {});
   if (currentWorkflow) renderNextShot();
 });

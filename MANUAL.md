@@ -131,8 +131,8 @@ The dashboard is split down the middle:
 | The graph | How the shot went: pressure (green), flow (blue), temperature (red) and weight. Dotted lines show what the profile *asked for*; solid lines show what really happened. |
 | `‹` and `›` | Step to older (`‹`) and newer (`›`) shots. Your whole history is reachable; older shots load as you get to them, so there may be a short pause now and then. The ends loop round: past the oldest you're back at the newest, and the other way. |
 | The magnifying glass | Opens the **shot search** (see "…find an old shot"). A small dot appears on it while a search is active. |
-| `All Shots` / `Same Beans` | Switches between every shot and only the shots made with the same coffee as the one on screen. **The button shows the mode you are in now.** |
-| Profile, drink, time, ratio, beans, grinder, barista, drinker | A summary of that shot. To change what the shot *recorded*, use `Edit Shot`. Tapping the **beans** or the **grinder** here is a shortcut for your **next** shot: it opens that picker and what you choose goes into the right half, not into the old shot. |
+| `All Shots` / `Same Beans` | Switches between every shot and only the shots made with the coffee picked for your **next** shot. In `Same Beans`, picking another coffee on the right shows the latest shot with that coffee. It stays on until you tap back to `All Shots`. **The button shows the mode you are in now.** |
+| Profile, drink, time, ratio, beans, grinder, barista, drinker | A summary of that shot. Tap the **beans** or the **grinder** to open `Edit Shot` and change what this shot *recorded*. **Press and hold the grinder line** to copy its grinder, grind setting and RPM to your next shot. |
 | The five stars | Tap one for a whole-star rating, or slide across them for quarter stars. **It saves straight away**, when you lift your finger. |
 | `Read Note` | Shows the note saved with that shot. Greyed out if there's no note. |
 | `Edit Shot` | Opens the full shot editor. |
@@ -159,7 +159,7 @@ next shot.
 | `Add Note` | A note for the **next** shot. After you pull it, `Read Note` on the left shows it. |
 | History icon (top right) | **Undo.** Puts back the values you had before your last change. Tap again to redo. |
 | Clipboard icon (top right) | **Copy the shot on the left** into this panel — the quickest way to repeat a shot. |
-| `Clear` | Empties the panel and the next shot's setup. Undo brings it back. |
+| `Clear` | Empties the panel and the next shot's setup. Undo brings it back. The left side keeps its `All Shots` or `Same Beans` mode; with no coffee picked, `Same Beans` shows the coffee of your newest shot. |
 | `CANCEL` / `DONE` | Both leave the dashboard. `DONE` saves first. |
 
 **What saves when?**
@@ -179,6 +179,18 @@ Open the dashboard and tap a star on the left, or slide across the stars to land
 ### …pull the same shot again
 Find the shot on the left (with `‹ ›` or the search), tap the **clipboard icon** on the
 right. It saves at once; press **DONE** to leave.
+
+### …use an old shot's grind, but keep everything else
+Find the shot on the left, then **press and hold its grinder line** until you see "Grind copied
+to the next shot". Its grinder, grind setting, RPM and feed rate go to the next shot; your
+beans, dose, drink and profile stay as they are. The history icon undoes it.
+
+If the old shot has no RPM saved, the RPM you have now stays. It is emptied only when the copy
+switches you to another grinder, because the old number belonged to the other one.
+
+### …fix the beans or grinder on an old shot
+Find the shot on the left and tap its **beans** or **grinder** line. `Edit Shot` opens on that
+shot. Change what's wrong, then tap **SAVE SHOT DATA**. Your next shot is not touched.
 
 ### …change dose, drink, grind or RPM
 Use `−` / `+`, or tap the number and type a new one. **Enter** accepts, **Escape** cancels.
@@ -218,13 +230,22 @@ Tap the **magnifying glass** on the left.
   a minimum **Rating**. They all work together.
 - The **×** in the search box clears the text; **Clear filters** clears everything.
 - Tap anywhere outside the search box, or press **Enter**, to **hide** it. That **keeps the
-  search on** — the little dot on the glass reminds you. To see all shots again, open it and
-  tap **Clear filters**.
+  search on** — the little dot on the glass reminds you. To end the search, open it and tap
+  **Clear filters**. You go back to `All Shots` or `Same Beans`, whichever was on.
 
 The search asks the machine directly, so it finds shots from months ago instantly.
 
 ### …see only shots with this coffee
-Tap **All Shots** so it changes to **Same Beans**. Tap again to go back.
+Pick the coffee on the right, then tap **All Shots** so it changes to **Same Beans**. The left
+side now shows only shots made with that coffee, and follows along when you pick another one. If
+you have never pulled a shot with it, it says "No shots with these beans yet".
+
+- **Same coffee** means the same name and the same roaster. All its bags and roast dates count.
+- **No coffee picked**, for example after **Clear**: it shows the coffee of your newest shot,
+  until you pick one.
+- **It stays on**, even after you leave the page. Tap **Same Beans** to go back to **All Shots**.
+
+To see another coffee's shots without changing your next shot, use the search.
 
 ### …save a shot as a file
 Show the shot on the left, then `⌃` beside `Edit Shot` → **Export Shot**. The tablet's web
@@ -461,7 +482,7 @@ date, grinder, basket, equipment, grind setting, dose, drink, barista, drinker a
 
 ![The shot editor](docs/manual-images/edit-shot.jpg)
 
-Tap `Edit Shot` on the dashboard.
+Tap `Edit Shot` on the dashboard, or tap the shot's beans or grinder line there.
 
 - **Left** — dose, drink, TDS and extraction yield (EY), and the coffee (tap it to change it).
 - **Right** — grinder, grind setting, RPM, feed rate, basket, equipment, barista, drinker,
@@ -532,7 +553,8 @@ and the minimum shot length and tap **Save Settings**, or tap **Log Out**.
 ## Handy habits
 
 - **Tap a number to type it.** Much faster than holding `+` when you're far off.
-- **Long press means "edit"** on favourites and recipes, and "rewrite" on recipe chips.
+- **Long press means "edit"** on favourites and recipes, and "rewrite" on recipe chips. On an
+  old shot's grinder line it means "copy this grind to my next shot".
 - **The undo button toggles.** Press it twice and you're back where you started.
 - **Use search instead of tapping `‹` fifty times.**
 - **Rate your shots.** Stars decide which favourites DYE2 suggests and power the `Rating`
